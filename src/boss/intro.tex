@@ -17,13 +17,13 @@ which
 greatly improves
 communication privacy but also explicitly prevents a moderator from reading messages. Ergo, encrypted messengers need a different way \cite{pfefferkorn2022content,PoPETS:SchMay23} to report unwanted content and reveal serial (re)posters of unwanted content.
 
-This chapter, like FACTS (\Cref{sec:facts}) and many other prior works, takes a crowdsourcing approach in which a recipient, who can see the message, can choose to report it as unwanted content.
+This chapter, like FACTS (\Cref{sec:facts-chapter}) and many other prior works, takes a crowdsourcing approach in which a recipient, who can see the message, can choose to report it as unwanted content.
 Most prior works study the setting of targeted abusive or harassing messages, in which the reporter explicitly seeks personal assistance to deal with abuse.
 As a result, these systems only require a \emph{single} report for the moderator to learn the message contents and the identity of the sender \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b}, original source \cite{CCS:PeaEskBon21,USENIX:IssAlhVar22}, or everyone in the forwarding graph \cite{CCS:TyaMieRis19,ESORICS:KenTanWu22}.
 
 In cases of unwanted content, by contrast, we can strive for even stronger privacy by providing less information to the moderator, concretely by revealing information only after a large \emph{threshold} of reports have been received.
 Prior threshold reporting schemes are designed to reveal the
-original source of messages that have gone viral and received many complaints, including FACTS (\Cref{sec:facts}) and \cite{PoPETS:BelEsk24,EPRINT:BGHJK25}.
+original source of messages that have gone viral and received many complaints, including FACTS (\Cref{sec:facts-chapter}) and \cite{PoPETS:BelEsk24,EPRINT:BGHJK25}.
 Source tracking is most useful when originators propagate unwanted content to a large audience.
 
 \paragraph{Viral supersharers.}
