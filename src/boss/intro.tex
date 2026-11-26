@@ -1,0 +1,138 @@
+\subsection{Introduction}
+
+A major challenge to the operation and safety of social networks and messaging systems is the spread of unwanted content like
+spam, fraud, phishing and malware campaigns, impersonation and astroturfing, hateful and extremist messages, low-credibility content, and other messages that violate community standards and social norms.
+Unwanted content can ``endanger online ecosystems as well as our society'' \cite{ferrara2016rise}
+by
+rendering
+``personal information and financial transactions\ldots vulnerable to cybercriminals'' \cite{alkhalil2021phishing},
+eliciting recipients into ``exacerbating social conflict online'' \cite{stella2018bots},
+and precipitating serious real-world harms \cite{pbs_india,bbc_mexico,bbc_covid} when ``lies spread faster than the truth'' \cite{vosoughi2018spread}.
+
+\paragraph{Encrypted messaging.}
+This work examines unwanted content
+in end-to-end encrypted messaging apps like Signal \cite{signal}, WhatsApp \cite{whatsapp}, iMessage \cite{imessage}, Facebook Messenger \cite{messenger}, and others.
+Encrypted messengers are widely used by many communities to share information \cite{signal-accounts,whatsapp-accounts,whatsapp-messages},
+which
+greatly improves
+communication privacy but also explicitly prevents a moderator from reading messages. Ergo, encrypted messengers need a different way \cite{pfefferkorn2022content,PoPETS:SchMay23} to report unwanted content and reveal serial (re)posters of unwanted content.
+
+This paper and many prior works take a crowdsourcing approach in which a recipient, who can see the message, can choose to report it as unwanted content.
+Most prior works study the setting of targeted abusive or harassing messages, in which the reporter explicitly seeks personal assistance to deal with abuse.
+As a result, these systems only require a \emph{single} report for the moderator to learn the message contents and the identity of the sender \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b}, original source \cite{CCS:PeaEskBon21,USENIX:IssAlhVar22}, or everyone in the forwarding graph \cite{CCS:TyaMieRis19,ESORICS:KenTanWu22}.
+
+In cases of unwanted content, by contrast, we can strive for even stronger privacy by providing less information to the moderator, concretely by revealing information only after a large \emph{threshold} of reports have been received.
+Prior threshold reporting schemes are designed to reveal the
+original source of messages that have gone viral and received many reports \cite{NDSS:LRTY22,PoPETS:BelEsk24,EPRINT:BGHJK25}.
+Source tracking is most useful when originators propagate unwanted content to a large audience.
+
+\paragraph{Viral supersharers.}
+But studies have shown that in many settings, a different and potentially more potent group can be responsible for viral messages:
+supersharer
+accounts that repost and amplify other people's content rather than creating their own.
+This phenomenon has been observed for ordinary (wanted) messages that become viral organically. Studies of social media posts and reposts show that ``most of the influential source[s]\ldots
+are not influential 
+[supersharers]
+(and vice versa)'' \cite{ICWSM:TsuWat23}
+and the supersharers are ``a small group of highly influential users [that] account for approximately half of the information flow within repost cascades'' \cite{niitsuma2025prestige}.
+
+Supersharers have also been observed in several studies of unwanted content, where sharers may also have an incentive to promote the content of others \cite{arxiv:FFWX25}.
+With financial spam, Cresci et al.~\cite{ICWSM:CLRTT18} find that ``the large discussion spikes about low-value stocks are due to mass, synchronized retweets.''
+With low-credibility content, Baribi-Bartov et al.~\cite{SCIENCE:BSG24} show that ``[80\%] of fake news [was] shared by the supersharers (0.3\% of the population),'' who ``were highly active and persistent retweeters.''
+Additionally, Vosoughi et al.~\cite{vosoughi2018spread} find that ``falsehood reached more people at every depth of a [message forwarding tree] than the truth.''
+
+\newcommand{\alicetag}[1]{\ensuremath{a_{#1}}}
+\newcommand{\bobtag}[1]{\ensuremath{b_{#1}}}
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[
+  ->, >=Stealth, line width=0.5pt,
+  every node/.style={font=\footnotesize, inner sep=1.5pt, text depth=0pt}
+]
+ 
+\node (alice) at (3,  2) {Alice};
+ 
+\node (bob)   at (0.5,  1) {Bob};
+\node (carol) at (3,  1) {Carol};
+\node (eve)   at (5.5,  1) {Eve};
+ 
+\node (dana) at (-0.75,  0) {Dana};
+\node (doug) at ( 0.5,  0) {Doug};
+\node (drew) at ( 1.75,  0) {Drew};
+ 
+\node (evan) at (4.25,  0) {Evan};
+\node (evel) at (5.5,  0) {Evel};
+\node (evie) at (6.75,  0) {Evie};
+ 
+\draw (alice) -- node[above=2pt] {\scriptsize{\alicetag{1}}} (bob);
+\draw (alice) -- node[left] {\scriptsize{\alicetag{2}}} (carol);
+\draw (alice) -- node[above=2pt] {\scriptsize{\alicetag{3}}} (eve);
+ 
+\draw (bob) -- node[red, above,sloped] {\scriptsize{\alicetag{1},\bobtag{1}}} (dana);
+\draw (bob) -- node[red, midway, fill=white, inner sep=2pt, yshift=2pt] {\scriptsize{\alicetag{1},\bobtag{2}}} (doug);
+\draw (bob) -- node[above,sloped] {\scriptsize{\alicetag{1},\bobtag{3}}} (drew);
+ 
+\draw[dotted] (eve) -- (evan);
+\draw[dotted] (eve) -- (evel);
+\draw[dotted] (eve) -- (evie);
+
+ 
+\end{tikzpicture}
+\caption{Example of message forwarding. Nodes denote clients and arrow labels show a simplified depiction of the tags (e.g., $\alicetag{1}$, $\alicetag{2}$, and $\alicetag{3}$ identify Alice). If Dana and Doug report their tags (shown in red), then this adds 2 to Bob's tally and 1 to Alice's tally. This rule thwarts sybil attacks: if malicious Eve forwards to her sybils Evan, Evel, and Evie and they all report, then we only add 1 to Alice's tally.}
+\label{boss:fig:forwarding-example}
+\end{figure}
+
+\paragraph{Threshold reporting of supersharers.}
+Hence, this work initiates the study of a new kind of threshold reporting mechanism---one that \emph{identifies repeated sharers of content that is later reported}.
+Concretely, a content moderator specifies a threshold $t$, and a party $P$'s identity is revealed to the moderator if and only if $t$ or more (immediate or downstream) recipients of $P$'s messages later report them. % as unwanted content.
+
+We emphasize that \emph{messages} are reported by recipients as unwanted, whereas \emph{identities} are revealed to the moderator as supersharers.
+Indeed, we never reveal message contents to the moderator, though this work could be combined with known methods to do so if desired \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b,CCS:PeaEskBon21,USENIX:IssAlhVar22}.
+Note that our supersharer reporting is fundamentally different and more privacy-preserving than 
+impact tracing \cite{NDSS:WXLCYMD25}, which reveals the sharers of a single reported message.
+
+Some care is required to define this threshold reporting mechanism in a way that is not game-able.
+First, the report tally for a party $P$ is incremented both by multiple reports by recipients of the same message and by reports on different messages. This rule stops a supersharer from evading our threshold by originating new messages for each recipient.
+Second, the tally for a party $P$ is only incremented once if there are multiple reports from the same subtree rooted at a single recipient.
+This rule ensures that receivers cannot run a sybil attack to game the report count, as shown in \cref{boss:fig:forwarding-example}.
+
+We also desire the usual security guarantees of reporting for encrypted messengers.
+Our integrity requirements are that true supersharers cannot be able to keep their identity hidden or cast blame on others. Our confidentiality requirement is that the moderator cannot learn the identity of benign accounts who shared no or few pieces of unwanted content.
+Our construction also maintains the privacy properties of the underlying messaging system for benign users.
+
+\paragraph{Protocol and participants.}
+
+Our construction works on top of any (encrypted) messaging service $\Fmsg$, specified in \cref{boss:fig:fmsg}, that allows many clients to send and receive messages.
+If a client wishes to use a moderation service, then our construction appends extra cryptographic \emph{tags} to outgoing messages, which are sent via the messaging service $\Fmsg$.
+
+Our design allows moderation to be optional and also supports multiple distinct moderation services. This feature was also recently and concurrently studied by Gregoire et al.~\cite{EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b} for abuse reporting (i.e., with threshold 1).
+
+Each message contains $k$ tags that encode identities on the forwarding graph (\cref{boss:fig:forwarding-example}), where $k$ denotes the longest forwarding depth supported. The source of a new message creates one tag with their own identity and several dummy tags. Forwarders replace a dummy tag with a real one, and then rerandomize the tags for unlinkability.
+
+\paragraph{Threat model.}
+
+Our construction uses two servers to process reports: specifically, to deduplicate report tags and calculate report tallies.
+Like prior works in the two-server model \cite{PoPETS:BelEsk24,NDSS:WXLYCJ26}, one server can be the moderator and the other can be the encrypted messaging platform, a regulator, or any other entity.
+Our construction provides malicious security against a corrupted server, withstands collusion between server and clients, and never reveals anything about unreported messages or parties.
+Hence, we achieve the goal of `minimal trust' defined in the recent work of Wang et al.~\cite{NDSS:WXLYCJ26}.
+
+Malicious clients can truncate earlier tags when they forward a message of the forwarding graph by deleting tags corresponding to earlier senders of the message.
+However, malicious clients cannot remove their own role in spreading the message: each report from an (immediate or downstream) recipient is guaranteed to implicate at least one malicious client. Moreover, because the tags are connected in a hash chain, malicious clients must leave intact a connected forwarding (sub)chain.
+
+While the adversary can collude with several clients, we assume that there is some limit to the number of client accounts that the adversary can create or compromise.
+In particular, because the tally is calculated per account, supersharer reporting is only viable if the adversary cannot simply create a new account for each message it sends.
+We note that in practice, encrypted messaging services like Signal and WhatsApp require a telephone number during registration \cite{signal-register,whatsapp-register} in order to limit new account creation.
+
+\paragraph{Contributions.}
+In summary, we make three contributions.
+\begin{itemize}
+\item We formally specify the correctness and security requirements of supersharer complaint tracking ($\Ftrack$, \cref{boss:func:track}) and of an encrypted messaging system with 
+supersharer moderation ($\Fsys$, \cref{boss:fig:fsys})
+using the simplified UC security framework.
+
+\item We construct a supersharer moderation protocol $\Piboss$ in the two-server setting 
+and provide a modular security analysis that it realizes $\Ftrack$.
+
+\item We build a prototype of our supersharer moderation protocol and show that it is feasible (in time and cost) for a commercial encrypted messenger to operate.
+\end{itemize}

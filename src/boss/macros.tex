@@ -1,0 +1,184 @@
+% =========================================================
+% Macros for the BoSS chapter (Chapter "BoSS").
+% Loaded once from universalmacro.tex (PDF build). The same
+% definitions are mirrored in main.tex's \ifdefined\pandoc block
+% for the HTML build.
+%
+% Names that already exist thesis-wide are NOT redefined here:
+%   \Sim \pk \sk \Enc \Dec \F \Z \mc \A \csecparam \tag
+% and the thesis-wide definitions are used instead.
+% The BoSS command "Audit" uses \bossAudit, because \audit is
+% the FACTS command \textsf{Audit}.
+% =========================================================
+\newcommand{\esk}{\ensuremath{\mathsf{esk}}}
+\newcommand{\epk}{\ensuremath{\mathsf{epk}}}
+\newcommand{\nonce}{\ensuremath{\mathsf{nonce}}}
+\newcommand{\stamp}{\ensuremath{\mathsf{stamp}}}
+\newcommand{\ctr}{\ensuremath{\mathsf{ctr}}}
+\newcommand{\tracker}{\ensuremath{\mathsf{tracker}}}
+\newcommand{\chash}{\ensuremath{\mathsf{chash}}}
+\newcommand{\sid}{\ensuremath{\mathsf{sid}}\xspace}
+\newcommand{\ssid}{\ensuremath{\mathsf{ssid}}\xspace}
+\newcommand{\pid}{\ensuremath{\mathsf{pid}}\xspace}
+\newcommand{\Send}{\ensuremath{\mathrm{send}}\xspace}
+\newcommand{\Sent}{\ensuremath{\mathrm{sent}}\xspace}
+\newcommand{\Deliver}{\ensuremath{\mathrm{deliver}}\xspace}
+\newcommand{\register}{\ensuremath{\mathrm{register}}\xspace}
+\newcommand{\registered}{\ensuremath{\mathrm{registered}}\xspace}
+\newcommand{\lookup}{\ensuremath{\mathrm{lookup}}\xspace}
+\newcommand{\response}{\ensuremath{\mathrm{response}}\xspace}
+\newcommand{\Fsmpc}[1]{\ensuremath{\F_{\mathsf{2PC}}^{\mathit{#1}}}\xspace}
+\newcommand{\Fmpc}{\Fsmpc{f}}
+\newcommand{\inputtext}{\ensuremath{\mathrm{input}}\xspace}
+\newcommand{\compute}{\ensuremath{\mathrm{compute}}\xspace}
+\newcommand{\outputtext}{\ensuremath{\mathrm{output}}\xspace}
+\newcommand{\abort}{\ensuremath{\mathsf{abort}}\xspace}
+\newcommand{\processreports}{\mathrm{ProcessReports}}
+\newcommand{\sidkr}{\sid||\mathsf{kr}}
+\newcommand{\sidreg}{\sid||\mathsf{reg}}
+\newcommand{\sidregsig}{\sid||\mathsf{reg\text{-}sigs}}
+\newcommand{\sidinit}{\sid||\mathsf{init}}
+\newcommand{\sidreports}{\sid||\mathsf{reports}}
+\newcommand{\sidmpc}{\sid||\mathsf{2pc}}
+\newcommand{\sendcmd}{\mathrm{Send}}
+\newcommand{\payload}{\mathsf{payload}}
+\newcommand{\history}{\mathsf{history}}
+\newcommand{\fleak}{f_{\mathrm{leak}}}
+\newcommand{\msgleakage}{\mathrm{MsgLeakage}}
+\newcommand{\corruptsend}{\mathrm{CorruptedSend}}
+\newcommand{\honestsend}{\mathrm{HonestSend}}
+\newcommand{\corruptrecv}{\mathrm{CorruptedReceive}}
+\newcommand{\tsid}{\mathsf{tsid}}
+\newcommand{\tsids}{\mathsf{tsids}}
+\newcommand{\initok}{\mathsf{InitOK}}
+\newcommand{\registerok}{\mathsf{RegisterOK}}
+\newcommand{\originate}{\mathrm{Originate}}
+\newcommand{\recv}{\mathrm{Recv}}
+\newcommand{\forward}{\mathrm{Forward}}
+\newcommand{\reportcmd}{\mathrm{Report}}
+\newcommand{\corruptinfo}{\mathsf{corruptInfo}}
+\newcommand{\pathlength}{\mathsf{pathLength}}
+\newcommand{\pathlengths}{\mathsf{pathLengths}}
+\newcommand{\wasreceived}{\mathsf{wasReceived}}
+\newcommand{\inbox}{\mathsf{inbox}}
+\newcommand{\nomessages}{\mathsf{NoMessages}}
+\newcommand{\messagecmd}{\mathsf{Message}}
+\newcommand{\savedreports}{\mathsf{savedReports}}
+\newcommand{\parent}{\mathsf{parent}}
+\newcommand{\init}{\mathrm{init}}
+\newcommand{\initialized}{\mathrm{initialized}}
+\newcommand{\audited}{\mathrm{audited}}
+\newcommand{\createedge}{\mathrm{CreateMsgLabel}}
+\newcommand{\recipient}{\mathsf{recipient}}
+\newcommand{\sender}{\mathsf{sender}}
+\newcommand{\contents}{\mathsf{contents}}
+\newcommand{\forwardof}{\mathsf{forwardOf}}
+\newcommand{\checkedge}{\mathrm{CheckMsgLabel}}
+\newcommand{\labeltext}{\mathsf{label}}
+\newcommand{\sct}{\sigma_{\ct}}
+\newcommand{\ctrs}{\mathrm{CTRS}}
+\newcommand{\labelbad}{\mathsf{LabelBad}}
+\newcommand{\labelok}{\mathsf{LabelOK}}
+\newcommand{\client}{\mathsf{client}}
+\newcommand{\createreport}{\mathrm{CreateReport}}
+\newcommand{\report}{\mathsf{report}}
+\newcommand{\reports}{\mathsf{reports}}
+\newcommand{\auditresult}{\mathrm{AuditResult}}
+\newcommand{\reportedclients}{\mathsf{reportedClients}}
+\newcommand{\ids}{\mathsf{ids}}
+\newcommand{\clientreport}{\mathrm{ClientReport}}
+\newcommand{\tracklabel}{\mathsf{trackLabel}}
+\newcommand{\prevtracklabel}{\mathsf{prevTrackLabel}}
+\newcommand{\msid}{\mathsf{msid}}
+\newcommand{\tracks}{\mathsf{tracks}}
+\newcommand{\received}{\mathsf{received}}
+\newcommand{\bossAudit}{\mathrm{Audit}}
+\newcommand{\Piboss}{\Pi_{\mathsf{BoSS}}}
+
+% ---- primitives, keys, and boxed environments ----
+
+\newcounter{protocolbox}
+\newenvironment{protocolbox}[2]{%
+  \begin{figure}[htbp]%
+  \refstepcounter{protocolbox}%
+  \begin{lrbox}{\protocolsavebox}%
+  \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
+  \footnotesize\raggedright
+  \setlist[enumerate]{nosep,leftmargin=*}%
+  \textbf{Protocol \theprotocolbox: #1}\csname label\endcsname{#2}\par\smallskip
+}{\par\end{minipage}\end{lrbox}%
+  \noindent\fbox{\usebox{\protocolsavebox}}%
+  \end{figure}}
+\newsavebox{\protocolsavebox}
+\newenvironment{protocolsteps}{\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]}{\end{enumerate}}
+
+\newcommand{\kem}{\mathsf{KEM}}
+\newcommand{\aead}{\mathsf{AEAD}}
+\newcommand{\KeyGen}{\mathsf{KeyGen}}
+\newcommand{\Sign}{\mathsf{Sign}}
+\newcommand{\Vfy}{\mathsf{Verify}}
+\newcommand{\Decaps}{\mathsf{Decaps}}
+\newcommand{\Encaps}{\mathsf{Encaps}}
+\newcommand{\spk}{\mathsf{spk}}
+\newcommand{\ssk}{\mathsf{ssk}}
+\newcommand{\kpk}{\mathsf{kpk}}
+\newcommand{\ksk}{\mathsf{ksk}}
+\newcommand{\mods}{\mathsf{mod}}
+\newcommand{\cid}{\mathsf{cid}}
+\newcommand{\ct}{\mathsf{ct}}
+\newcommand{\ckem}{{c_{\kem}}}
+\newcommand{\kaead}{k_{\aead}}
+\newcommand{\pttag}{\mathsf{pt\text{-}tag}}
+\newcommand{\flimit}{f_{\mathsf{limit}}}
+\newcommand{\Fauth}{\F_{\mathsf{auth}}}
+\newcommand{\Fkr}{\F_{\mathsf{KR}}}
+\newcommand{\ctrv}{\ctr_{\recipient}}
+\newcommand{\rcv}{\mathsf{rcv}}
+\newcommand{\sedge}{\sigma_{\mathsf{edge}}}
+\newcommand{\sauth}[1]{\sigma_{\mathsf{auth}_{#1}}}
+\newcommand{\sspk}[1]{\sigma_{\spk_{#1}}}
+
+\newcommand{\msgtag}{\mathsf{tag}}
+
+\newcommand{\Ftrack}{\F_{\mathsf{TRACK}}}
+\newcommand{\Fsys}{\F_{\mathsf{SYS}}}
+\newcommand{\Fmsg}{\F_{\mathsf{MSG}}}
+\newcommand{\routermsg}{\mathrm{RouterMsg}}
+\newcommand{\corruptmsg}{\mathrm{CorruptMsg}}
+\newcommand{\reporting}{\mathrm{Reporting}}
+\newcommand{\followcorrupttags}{\mathrm{FollowCorruptTags}}
+
+\newcounter{simulatorbox}
+\newenvironment{simulatorbox}[2]{%
+  \begin{figure}[htbp]%
+  \refstepcounter{simulatorbox}%
+  \begin{lrbox}{\protocolsavebox}%
+  \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
+  \footnotesize\raggedright
+  \setlist[enumerate]{nosep,leftmargin=*}%
+  \textbf{Simulator \thesimulatorbox: #1}\csname label\endcsname{#2}\par\smallskip
+}{\par\end{minipage}\end{lrbox}%
+  \noindent\fbox{\usebox{\protocolsavebox}}%
+  \end{figure}}
+
+\newcounter{functionalitybox}
+\newenvironment{functionalitybox}[2]{%
+  \refstepcounter{functionalitybox}%
+  \begin{tcolorbox}[float=htbp,
+    title={Functionality \thefunctionalitybox: #1},
+    colback=white,colframe=black,fonttitle=\bfseries,
+    fontupper=\footnotesize\raggedright]
+  \setlist[enumerate]{nosep,leftmargin=*}%
+  \csname label\endcsname{#2}%
+}{\end{tcolorbox}}
+
+\newcommand{\Pisys}{\Pi_{\mathsf{SYS}}}
+\crefname{protocolbox}{Protocol}{Protocols}
+\Crefname{protocolbox}{Protocol}{Protocols}
+\crefname{simulatorbox}{Simulator}{Simulators}
+\Crefname{simulatorbox}{Simulator}{Simulators}
+\crefname{functionalitybox}{Functionality}{Functionalities}
+\Crefname{functionalitybox}{Functionality}{Functionalities}
+
+% ---- figure/table helpers used in the experiments ----
+\providecommand{\fitwidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}

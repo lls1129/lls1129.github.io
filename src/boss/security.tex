@@ -1,0 +1,107 @@
+\subsection{Security statement and proof summary}
+\label{boss:sec:proof-overview}
+
+Besides the use of ideal sub-functionalities, the BoSS protocol (\cref{boss:sec:boss-protocol})
+relies on a few non-interactive algorithms, each of which carries
+specific cryptographic assumptions, as shown in Table~\ref{boss:tab:crypto-assumptions}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.31\columnwidth}p{0.64\columnwidth}@{}}
+\toprule
+\textbf{Algorithm} & \textbf{Security Requirement} \\
+\midrule
+$H$ (Hash function) & Collision resistance (CR)~\cite{FSE:RogShr04} \\
+$\Sign$ (Signature) & Strong existential unforgeability under chosen-message attack (SUF-CMA)~\cite{GolMicRiv88,PKC:BonSheWat06} \\
+$\Enc$ (Public-key enc.) & Indistinguishability and key-privacy under chosen-ciphertext attack (IND-CCA~\cite{C:BDPR98}, IK-CCA~\cite{AC:BBDP01}) \\
+$\kem$ (Key encaps.) & Indistinguishability under chosen-ciphertext attack (IND-CCA)~\cite{CraSho03} \\
+$\aead$ (Auth.\ enc.) & Indistinguishability under chosen-plaintext attack and integrity of ciphertexts (IND-CPA, INT-CTXT)~\cite{AC:BelNam00,CCS:Rogaway02} \\
+\bottomrule
+\end{tabular}
+\caption{Cryptographic primitives and security requirements for the BoSS protocol.}
+\label{boss:tab:crypto-assumptions}
+\end{table}
+
+\begin{theorem}\label{boss:thm:boss-track}
+Under the cryptographic assumptions in \cref{boss:tab:crypto-assumptions}, the BoSS protocol (\cref{boss:prot:init,boss:prot:register,boss:prot:originate,boss:prot:check,boss:prot:report,boss:prot:audit}) securely realizes $\Ftrack$ (\cref{boss:func:track}) in the $(\Fkr, \Fsmpc{\cdot})$-hybrid SUC model against static corruptions in which at most one of the two moderators is corrupted.
+\end{theorem}
+
+\paragraph{Proof overview.}
+The proof depends on an ideal-world simulator $\Sim$ that interacts with
+$\Ftrack$ as the ideal-world adversary and on behalf of corrupted
+parties, and interacts with the real adversary $\A$ as a simulator for
+the sub-functionalities $\Fkr$ and $\Fsmpc{\cdot}$ and on behalf of
+honest parties running the real protocol.
+The full description of $\Sim$ is given in 
+the Supplemental Material (Appendix~\ref{boss:sec:simulator}) \cite{anonymous-repo}.
+Here we summarize a few main ideas from the simulator and proof:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Cryptographic binding of tag chains.}
+Each tag or stamp is tied to a signature $\sedge$ under $\spk_{\sender}$ on $(\ckem, \nonce, H(\contents), \spk_{\recipient})$.
+Because $\ckem$ encapsulates the symmetric key $\kaead$ used to
+$\aead$-encrypt the entire list of previous tags $(\msgtag_0, \ldots,
+\msgtag_{\flimit-2})$ with $\spk_{\sender}$ as associated data, $\sedge$
+and the $\aead$ integrity inductively bind the entire
+preceding tag chain as well as both $\spk_{\sender}$ and
+$\spk_{\recipient}$ at every hop.
+Consequently, corrupted parties cannot reuse, splice, or reorder tags (or redirect a tag to a different recipient) without invalidating all earlier tags in the chain.
+
+\item \textbf{Moderator secret keys.}
+Because at least one moderator in $\{\mods_0, \mods_1\}$ is honest and
+key generation is performed via the ideal sub-functionalities
+$\Fsmpc{\Sign.\KeyGen}$ and $\Fsmpc{\kem.\KeyGen}$ (\cref{boss:prot:init}),
+the simulator $\Sim$ learns the full moderator secret keys $\ssk_\mods$
+and $\ksk_\mods$, while $\A$ learns at most a single secret-key share.
+
+\item \textbf{Simulating outgoing labels from honest parties.}
+When an honest sender sends to a corrupted recipient, $\Ftrack$ leaks
+$(\recipient, \contents)$ to $\Sim$; $\Sim$ then runs the origination
+protocol (\cref{boss:prot:originate}) to construct the $\stamp$ honestly
+(which is the only part the recipient can view and verify) and fills the
+tags $(\msgtag_0, \ldots, \msgtag_{\flimit-2})$ with fresh random
+$\aead$ encryptions of zeros.
+
+\item \textbf{Extracting graph edges from corrupted labels and reports.}
+The most involved task of $\Sim$ is to interpret labels and reports sent
+by corrupted parties.
+Because $\Sim$ holds $\ksk_\mods$, it
+can immediately decapsulate each $\ckem$, decrypt the nested $\aead$ tag
+ciphertexts, and check the validity of the chain in the exact same way
+that $\Fsmpc{\processreports}$ will during an eventual audit.
+Any valid tag in the chain that $\Sim$
+did not generate itself must be signed by a corrupted party whose
+signing key $\spk_{\sender}$ was certified during registration.
+This allows $\Sim$ to reconstruct the forwarding path and invoke
+$\createedge$ and $\checkedge$ on $\Ftrack$ on behalf of the
+corresponding corrupted parties to insert matching messages into
+$\Ftrack$'s messaging graph.
+
+\item \textbf{Simulating the audit.}
+Just before an $\bossAudit$ begins, $\Sim$ sees the list
+of submitted $\reports$, decrypts each report with $\ksk_\mods$, and
+again adds any missing messages and $\createreport$ calls from corrupted
+parties so that $\Ftrack$'s state reflects all valid reported chains.
+$\Sim$ then allows $\Ftrack$ to compute the ideal audit result and
+intercepts the output $\reportedclients$ just before it is released.
+$\Sim$ can then simulate the
+$\Fsmpc{\processreports}$ audit computation by formatting
+$\reportedclients$ as a randomly shuffled, zero-padded list of public
+keys $L$ and forcing $L$ as the 2PC output.
+\end{itemize}
+
+Finally, combining $\Ftrack$ with the underlying messaging platform
+$\Fmsg$ (\cref{boss:fig:fmsg}) via the manager protocol
+$\Pisys$ (\cref{boss:fig:fmanager1}) yields the full messaging
+and moderation functionality $\Fsys$ (\cref{boss:fig:fsys}).
+Because $\Pisys$ simply forwards inputs and outputs between
+$\Fmsg$ and $\Ftrack$ using client-local bookkeeping, its
+security proof is completely routine and we omit the details.
+
+\begin{theorem}\label{boss:thm:boss-sys}
+The manager protocol $\Pisys$ securely realizes
+$\Fsys$ in the $(\Fmsg, \Ftrack)$-hybrid SUC
+model against static corruptions.
+\end{theorem}

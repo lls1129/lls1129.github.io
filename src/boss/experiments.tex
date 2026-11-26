@@ -1,0 +1,138 @@
+\subsection{Experiments}
+\label{boss:sec:experiments}
+
+We evaluate the performance and feasibility of BoSS on both server and client side of the system. On the \emph{server} side, we measure the cost of running the full malicious-secure 2-party BoSS on modern AWS servers over an epoch of up to $2^{21}$ tags, under several inter-server network conditions: LAN, $30$\,ms (within the same region) and $60$\,ms roundtrip latency (across different regions). The latter two approximate RTTs observed in
+preliminary network measurements between
+Boston and Washington, DC, and between
+California and Washington, DC, respectively. An epoch of 1 million tags, which is $10^5$ reports, takes ${\sim}9.1$\,min end to end on a LAN, ${\sim}11.7$\,min at $30$\,ms RTT and ${\sim}14.3$\,min at $60$\,ms RTT. On the \emph{client} side, we measure the cost of sending, receiving and reporting a Signal message with BoSS, relative to a plain-Signal baseline, over a modern 5G network and a 4G LTE network: receiving and verifying a message takes $0.59$\,ms, and sending or forwarding a message in the iPhone~12 setting adds about $6$\,ms over 5G ($3.3$\,ms of computation and $2.8$\,ms to transfer the $4.6$\,KB label), which is around $13\%$ of sending a plain Signal message.
+
+\subsubsection{Implementation and parameters}
+\label{boss:sec:impl}\label{boss:sec:params}
+
+We implemented both the BoSS client and server. Code, raw measurements, scripts that reproduce every experiment, and our supplementary material are available at \cite{anonymous-repo}.
+
+In our implementation, the two moderators run a malicious secure two-party computation using MASCOT in MP-SPDZ. We measure its two components separately: \emph{tag validation}, which decrypts each report and verifies its tags, and \emph{threshold tag aggregation}, which runs once per epoch over the tags of all reports; \emph{end to end} refers to the two together. The client is a Rust library on top of \texttt{libsignal} that implements originating, receiving, forwarding and reporting a message; it reproduces the moderators' reference test vectors bit for bit, matching the servers' data formats exactly. 
+
+Table~\ref{boss:tab:params} lists the protocol and the workload parameters. Figure~\ref{boss:fig:client-data} shows the bytes the client places on the wire. A report carries ten tags: the nine wrapped tags of a message and the stamp of its last sender. An epoch of $10^5$ reports therefore yields $N=10^6$ tags; we measure epochs of up to $N=2^{21}$ tags.
+
+\begin{table}[!tb]\centering
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\fitwidth{\begin{tabular}{l l}
+\toprule
+Parameter & Value \\
+\midrule
+Recovery threshold $t$         & 10 distinct tags \\
+Chain length                   & 10 tags per report \\
+Complaints per epoch           & ${\le}\,2.1\cdot10^5$ (measured) \\
+Tags per epoch $N$             & ${\le}\,2^{21}$ (measured) \\
+Statistical security $\kappa$  & 40 \\
+Message body (baseline)        & 2\,KB \\
+\midrule
+Tag group                      & Ed25519 curve \\
+Tag signatures                 & $2\times$ Poseidon-Schnorr \\
+Algebraic hash                 & Poseidon, $t{=}4$, $R_F{=}8$, $R_P{=}56$ \\
+Tag KEM                        & Diffie--Hellman in the tag group \\
+Tag AEAD                       & Poseidon, $t{=}12$, $R_F{=}8$, $R_P{=}57$ \\
+Label (sender to recipient)    & X25519 $+$ AES-256-GCM; Ed25519 \\
+\bottomrule
+\end{tabular}}
+\caption{Protocol and workload parameters.}
+\label{boss:tab:params}
+\end{table}
+
+\subsubsection{Experimental setup}
+\label{boss:sec:setup}
+
+For the server experiments, a single AWS host simulates both servers over a loopback interface, with the inter-server latency added in software. Table~\ref{boss:tab:specs} describes the machine specs, the network settings, and the cost. We measure only the \emph{online} computation: the input-independent, trusted-dealer preprocessing is produced ahead of time and excluded. Tag validation and threshold tag aggregation are measured separately, the end-to-end time is their sum, and each configuration was measured once.
+
+The client experiments run \texttt{libsignal} on a laptop (Apple M1) in two settings: 4 threads, one per performance core of the M1, and 2 threads with the clock frequency limited to $3.0$\,GHz as an estimate of an iPhone~12, whose A14 has two performance cores of the same design at $3.0$\,GHz rather than $3.2$\,GHz.
+
+Computation times are Criterion medians over $50$ to $100$ samples. The time to send $B$ bytes is modeled as $T_{\mathrm{net}} = L + 8B/R_{\mathrm{up}} + 8B/R_{\mathrm{down}}$: one path latency $L$ for the two legs of a store-and-forward delivery, plus the transfer at the uplink and downlink rates. The default profile is 5G: $L=44$\,ms, $13.57$\,Mbps up and $309.41$\,Mbps down, as Ookla reports for T-Mobile US in the second half of 2025~\cite{ookla2025h2}. The 4G LTE profile is $L=58$\,ms, $20$\,Mbps up and $50$\,Mbps down~\cite{narayanan2020firstlook}. We also measure deliveries through a relay that emulates these profiles (Section~\ref{boss:sec:client-results}).
+
+\begin{table}[!tb]\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\fitwidth{\begin{tabular}{@{}l p{6.3cm}@{}}
+\toprule
+Machine     & AWS \texttt{r7a.48xlarge}, $2\times96$ cores (AMD EPYC 9R14), up to 3.7\,GHz \\
+Per server  & one socket: 96 cores, 768\,GiB \\
+Peak memory & at $10^6$ tags, per server: ${\sim}620$\,GiB (validation), ${\sim}160$\,GiB (aggregation) \\
+Framework   & MP-SPDZ 0.4.3 (MASCOT) \\
+Latency     & loopback with \texttt{tc netem}; RTT $0$ (LAN), $30$ and $60$\,ms \\
+Bandwidth   & not limited; peak ${\sim}13$\,Gbit/s (a $37.5$\,Gbit/s cap changes nothing) \\
+Cost        & \$7.30 / hr / server (\texttt{r7a.24xlarge}, on demand) \\
+\bottomrule
+\end{tabular}}
+\caption{Server hardware and network. One AWS host simulates both servers, one socket each.}
+\label{boss:tab:specs}
+\end{table}
+
+\subsubsection{Server results}
+\label{boss:sec:server-results}
+
+Our main feasibility result is that an epoch of $N=10^6$ tags is processed online in $549$\,s (${\sim}9.1$\,min) on a LAN, $699$\,s (${\sim}11.7$\,min) at $30$\,ms RTT and $859$\,s (${\sim}14.3$\,min) at $60$\,ms, for $\$2.2$ to $\$3.5$ of computation on two servers. Figure~\ref{boss:fig:scaling} plots the times at $0$ and $60$\,ms and Figure~\ref{boss:fig:comm} the communication; plots with all three round-trip latency times and the full table of results are in the Supplementary Material \cite{anonymous-repo}.
+
+\paragraph{Time.}
+With a small number of tags, network latency dominates the run time. At $10^6$ tags, tag validation takes only $25\,\%$ longer between the LAN and $60$\,ms, whereas threshold tag aggregation, which needs more than twice as many rounds, almost doubles the run time from $249$ to $485$\,s. 
+
+\paragraph{Communication and cost.}
+The amount of data transfer is independent of network latency. A server sends $307$\,GB for $10^6$ tags, $259$\,GB ($84\,\%$) of them in tag validation, which sends $259$\,KB per tag at every size; threshold tag aggregation sends $44$ to $48$\,KB per tag around one million tags. At the on-demand price of the two instances, the computation for $10^6$ tags costs $\$2.23$ on a LAN and $\$3.49$ at $60$\,ms. Data transfer, where it is billed, costs more: about $\$12$ at the AWS rate between two availability zones of one region. % $55 outbound cost not verified. 
+
+\paragraph{Feasibility.}
+Our results suggest that the server-side online computation of BoSS is practical in both time and cost. It is feasible for a commercial messaging service to operate. Two commodity servers which are comparable to our experimental setup could process one million tags in under fifteen minutes of online computation even when they sit in different regions (across the country), at an estimate cost below $\$4$. Time and communication grow almost linearly, and the largest epoch we measured, two million tags, completes in $18$ to $25$ minutes. The communication cost is substantial: servers transfer about $3$\,MB per report. In total the cost is about $\$12$ per epoch for one million tags between two availability zones, this gives an estimation of server's total online cost about $\$16$ per epoch. 
+
+\begin{figure*}[!t]\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{src/boss/exp_plots/sweep_time_rtt0_60.pdf}
+\caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), and $60$\,ms (across the country). End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags. The full plots, with a round-trip time of $0$, $30$ and $60$\,ms, are in the supplementary material \cite{anonymous-repo}.}
+\label{boss:fig:scaling}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{src/boss/exp_plots/sweep_traffic.pdf}
+\caption{Data sent by one server versus the number of tags $N$; it is the same at every latency.}
+\label{boss:fig:comm}
+\end{minipage}
+\end{figure*}
+
+\subsubsection{Optimization of server-side 2PC computation}
+\label{boss:sec:improvements}
+
+We make several protocol optimizations to reduce the cost of server side computation. 
+
+\paragraph{Primitives in the field of the curve.}
+The hashes and authenticated encryption that the servers evaluate are built from the Poseidon permutation over $\mathbb{F}_p$, the base field of the curve, so their inputs are already shared in the right field. In a micro-benchmark, decrypting a single AES-GCM layer of a single tag costs $594$\,KB and $237$ rounds of communication. In contrast, the Poseidon-based scheme decrypts all ten layers of a tag with only $150$\,KB of communication. The Poseidon-based AEAD uses counter mode with a polynomial MAC, instead of a sponge duplex, allowing all blocks of a layer to be evaluated in parallel.
+
+\paragraph{Cheap group operations.}
+We use group sharing for curve points with group based MAC in the same group, as $\bigl([P],\,[\alpha P]\bigr)$ under the global MAC key $\alpha$. So, lifting a shared scalar to the curve, adding shared points, and multiplying by a public scalar require no interaction. The only interactive curve operation, a secret scalar times a secret point, takes one round with a \emph{mixed Beaver triple} $\bigl(a,\,bG,\,abG\bigr)$.
+
+\paragraph{Sorting by shuffle-then-reveal.}
+A data-oblivious sorting network needs $O(N\log^2 N)$ secure comparisons, about $4\times10^8$ at $N=10^6$. We shuffle the records obliviously first and open the comparison outcomes of an ordinary quicksort; this costs $O(N\log N)\approx2\times10^7$ comparisons in expectation.
+
+\begin{figure}[!tb]\centering
+\includegraphics[width=0.8\textwidth]{src/boss/exp_plots/sending_5g_with_4g.pdf}
+\caption{Time of each client operation including sending, over 5G and
+4G LTE.}
+\label{boss:fig:client-sending}
+
+\medskip
+\includegraphics[width=0.8\textwidth]{src/boss/exp_plots/data_sent.pdf}
+\caption{Bytes on the wire of a bare Signal message, a message with its
+label, and a report.}
+\label{boss:fig:client-data}
+\end{figure}
+
+\subsubsection{Client results}
+\label{boss:sec:client-results}
+
+Figure~\ref{boss:fig:client-sending} shows the time of each client operation including sending and Figure~\ref{boss:fig:client-data} the bytes that each operation sends.
+The full table, with the computation, the total with the modeled sending time and the measured delivery between two clients for each operation, is in \Cref{boss:app:experiments}.
+
+Receiving and verifying a message costs $0.59$\,ms on both MacBook M1 and in the iPhone~12 setting.  Sending costs $2.05$\,ms on the MacBook M1 and $3.35$\,ms in the iPhone~12 setting, the same for a new message and a forward, because both wrap nine tags, real or dummy. Building a report costs $1.15$\,ms on Macbook M1 and $1.80$\,ms in the iPhone~12 setting.
+
+Over 5G, sending a message with its label takes $50.2$\,ms on the MacBook M1 against $45.4$\,ms for a bare Signal message: $+4.8$\,ms ($11\,\%$), of which $2.0$\,ms is computation and $2.8$\,ms the transfer of the $4.6$\,KB label. In the iPhone~12 setting it takes $51.5$\,ms, $+6.1$\,ms or $13\,\%$. The label's own encryption and signatures take $0.10$\,ms to send, $0.14$\,ms to receive and cost $208$\,B data transfer. 
+
+\paragraph{Validating the network model.}
+To check whether the model captures the overhead of our implementation, we also measure delivery times over an emulated network: a sender thread and a receiver thread joined by a kernel TCP socket, with a relay between them that holds every message for the path latency plus its transfer time. A delivery runs from the start of the sender's computation to the end of the recipient's checks; we take the
+median of 40 per path. The model, which is the computation plus the modeled sending time, plus the recipient's $0.59$\,ms for a send, agrees with the measured deliveries to within $0.2$--$0.5$\,ms over 5G and $0.4$--$2.9$\,ms over 4G LTE. The 4G LTE profile is measured in a separate session. The measured overhead of a forwarded message over the baseline is $1.12\times$ ($+5.5$\,ms) on 5G and $1.10\times$ ($+6.1$\,ms) on 4G LTE.

@@ -1,0 +1,391 @@
+\subsection{The BoSS Protocol}
+\label{boss:sec:boss-protocol}
+
+We now describe the main BoSS protocol
+to realize $\Ftrack$ on top of a messaging platform $\Fmsg$.
+The BoSS protocol assumes two non-colluding moderators who work together to enable detection of unwanted information.  
+The protocol proceeds in epochs, where reports are evaluated by the end of the current epoch.
+In this section, we describe the procedures for a single epoch.
+
+At a high level: each epoch begins with the moderators creating a threshold signature scheme and a shared KEM (\S \ref{boss:sub:moderator}) and each client registering with the moderators (\S \ref{boss:sub:client-registration}).
+Each received message contains metadata that encodes the identity of prior senders (\S \ref{boss:sub:message-structure}).
+Senders of original and forwarded messages append new metadata, albeit in different ways (\S \ref{boss:sub:sending}) after first checking that the metadata for messages they receive is valid (\S \ref{boss:sub:check}).  Clients can then report received messages as unwanted content (\S \ref{boss:sub:report}) and, at the end of the epoch, the moderators can use these reports to securely identify clients who have received more than a threshold of reports (\S \ref{boss:sub:audit}).
+
+\subsubsection{Moderator setup}
+\label{boss:sub:moderator}
+
+At the beginning of every epoch, the moderators $\mods_0$, $\mods_1$ use secure 2-PC protocols to create a public signing key $\spk_\mods$ together with a secret shared signing key $(\ssk_{\mods_0},\ssk_{\mods_1})$ and a public encapsulation key for a key-encapsulation mechanism (KEM) $\kpk_\mods$ along with a secret shared decapsulation key $(\ksk_{\mods_0},\ksk_{\mods_1})$.  The moderators then register the public keys with $\Fkr$.  Details of this procedure are given in Protocol~\ref{boss:prot:init} in \Cref{boss:app:modinit-clientregister}. 
+
+\subsubsection{Client registration}
+\label{boss:sub:client-registration}
+
+In order to be able to issue complaints about messages sent in an epoch, each client $c$ must register with the moderators.  
+To do so, $c$ generates a signature key pair $(\spk_c,\ssk_c)$ and asks the moderators to produce a signature $\sspk{c}$ on $\spk_c$ 
+used to authenticate his signature verification key and a second signature $\sauth{c}$ on the tuple $(c,\spk_c)$ used to tie his identity to the verification key.  Client $c$ additionally generates a key pair $(\epk_c,\esk_c)$ for a public key encryption schemes, and then registers the public keys together with the moderators' signature with $\Fkr$.  Details are provided in Protocol~\ref{boss:prot:register} in \Cref{boss:app:modinit-clientregister}.
+
+\subsubsection{Message structure}
+\label{boss:sub:message-structure}
+
+Before describing how clients exchange messages, complain about unwanted content, and how the moderators process these complaints, we first describe the structure of the messages that are sent through the messaging system.
+
+In BoSS, a client who originates or forwards a message must create a message label containing an (encrypted) history of the message.  Specifically, such a label consists of:
+\begin{itemize}
+  \item A list of $\flimit-1$ (encrypted) \emph{tags} -- used to (obliviously) track the prior forwards of this message, and
+  \item A final, unencrypted, \emph{stamp} -- used to validate the received message before forwarding.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \filldraw[fill=blue!7,draw=black,rounded corners=3pt]
+    (1,0) rectangle (15,3.6);
+  \node[anchor=west] at (1.2,3.23)
+    {$\msgtag_a^{(a+3)}=\aead.\Enc_{k_{\aead,a+3}}\bigl(\msgtag_a^{(a+2)};\spk_{a+3}\bigr)$};
+  \node[anchor=east,font=\footnotesize] at (14.8,3.23) {latest forwarding layer};
+  \filldraw[fill=blue!13,draw=black,rounded corners=3pt]
+    (1.3,.25) rectangle (14.7,2.85);
+  \node[anchor=west] at (1.5,2.48)
+    {$\msgtag_a^{(a+2)}=\aead.\Enc_{k_{\aead,a+2}}\bigl(\msgtag_a^{(a+1)};\spk_{a+2}\bigr)$};
+  \filldraw[fill=blue!20,draw=black,rounded corners=3pt]
+    (1.6,.5) rectangle (14.4,2.1);
+  \node[anchor=west] at (1.8,1.73)
+    {$\msgtag_a^{(a+1)}=\aead.\Enc_{k_{\aead,a+1}}\bigl(\pttag_a;\spk_{a+1}\bigr)$};
+  \node[anchor=east,font=\footnotesize] at (14.2,1.73) {stamp converted into a tag};
+  \filldraw[fill=white,draw=black,rounded corners=2pt]
+    (1.9,.75) rectangle (14.1,1.35);
+  \node at (8,1.05)
+    {$\pttag_a=
+      \bigl(c_{\kem,a},\ \nonce_a,\
+      \sigma_{\mathsf{edge},a},\ \spk_a,\ \sigma_{\spk_a}\bigr)$};
+
+\end{tikzpicture}
+\caption{
+Recursive structure of one real tag in BoSS (three encryption layers shown).
+\label{boss:fig:recursive-single-tag}}
+\end{figure*}
+
+\paragraph{Tag plaintext.}
+
+The key cryptographic element of message labels (and reports, as we will
+see later) is a \emph{tag}. A single tag contains the information used
+to recover a single forwarder's identity within a chain of forwards, as
+well as cryptographic protections to protect against leakage or
+tampering, and to ensure this tag can only be reused or spliced into a
+different chain.
+
+The full tag structure is shown in \cref{boss:fig:recursive-single-tag}.
+Tags come in \emph{chains}, corresponding to each potential identity in
+the list of forwarders for a given message; this figure shows just a
+single tag at index $a$. You can see that it consists of a 5-tuple of
+plaintext values, wrapped in multiple layers of AEAD encryption.
+
+We will start by describing this single tag structure from the inside
+out, then explain how the tags relate to their neighboring tags in a
+chain, and give insights on the purpose of all the cryptographic
+components along the way.
+
+Within the inner plaintext tag $\pttag$ is a 5-tuple:
+\begin{itemize}
+    \item $\ckem$: A KEM encapsulation of an AEAD key that
+        is used to encrypt \emph{all prior tags} in the chain.
+    \item $\nonce$: A per-message nonce that will never be reused%
+        , computed as $\nonce=H(\sender, \recipient, \ctr)$
+    \item $\sedge$: A per-message signature, under the sender's key
+        $\spk_{\sender}$, on the tuple
+        $$(\ckem, \nonce, H(\contents), \spk_{\recipient})$$
+    \item $\spk_{\sender}$: The sender's public key, to verify $\sedge$
+    \item $\sspk{\sender}$: The moderator signature on the
+        sender's public key, used to ensure that the $\sedge$ comes from a
+        registered client
+\end{itemize}
+
+The lynchpin of this structure is $\sedge$, the per-message signature
+created by the sender. It binds together the $\ckem$ and therefore the
+entire list of prior tags, with the contents of the message itself
+(preventing forwarders from altering the message contents),
+and the recipient's public key
+(preventing reuse with a different recipient).
+
+Looking ahead, the $\sedge$ values will be used inside the audit
+protocol to uniquely identify a valid edge in the messaging graph and
+tally complaints for the sender.
+
+\paragraph{Layered tag encryption.}
+
+As shown in \cref{boss:fig:recursive-single-tag},
+each tag is encrypted multiple times with layered AEAD encryption.
+
+Specifically, each $\ckem$ in a single tag is used in a single layer of
+encryption for \emph{all} earlier tags in the chain.
+
+This accomplishes a few important goals:
+
+\begin{itemize}
+    \item No single party holds the moderator's decryption key,
+        so the tag contents cannot be decrypted except inside the
+        moderators' 2PC computation.
+    \item The associated data for each AEAD encryption is the
+        $\spk_{\sender}$ for a later tag, preventing tags from being
+        re-forwarded under a different sender without adding another
+        layer.
+    \item The oldest tag can be dropped on each forward, maintaining a
+        constant size of all tags for every message (providing the
+        initial origination starts with some properly-sized dummy tags).
+\end{itemize}
+
+Note that with standard AEAD encryption with a block cipher such as AES,
+each layer adds essentially one additional block for the authentication
+piece.
+
+\paragraph{Tag chain.}
+
+A sequence of tags forms a \emph{chain} that can only be modified by
+removing older tags.
+
+Specifically, the signed $\ckem$ uniquely links any $\sedge$ to a fixed
+sequence of prior tags, corresponding to the edge parents in the
+messaging graph.
+
+And furthermore, the associated data $\spk_{\sender}$ in each layered
+AEAD encryption links those tags \emph{ahead} to the specific party
+that added that encryption layer upon forwarding.
+
+\paragraph{Stamp.}
+
+The $\stamp$ is a 4-tuple $(\ctr, \ckem, \sedge, \sspk{\sender})$ that
+is sent in the clear to the recipient of a message. It serves two
+purposes.
+
+First, the message recipient uses $\ctr$ to recompute the nonce and
+validate the message is properly signed by the sender.
+
+Second, the recipient can use this $\stamp$ to compute the next $\pttag$
+for use when forwarding this message to others.
+
+Notice that each tag must contain the full nonce, since when the
+moderators validate each encrypted tag in 2PC, they do not know the
+sender and recipient identities. But the recipient obviously does know
+those, so it only needs to ensure the $\ctr$ is not reused for the given
+$\sender$.
+
+\subsubsection{Creating a message label for origination or forwarding}\label{boss:sub:sending}
+
+When a client $\sender$ originates or forwards a message $\contents$ to
+$\recipient$, it constructs a message label $\labeltext$ containing
+$\flimit-1$ encrypted tags and a plaintext $\stamp$. For a new message,
+$\sender$ generates a fresh key $\kaead$ and creates $\flimit-1$ dummy
+tags by encrypting all-zero payloads of the appropriate lengths. For a
+forwarded message, $\sender$ decrypts the parent label, converts its
+$\stamp$ into a plaintext tag $\pttag$, drops the oldest tag
+$\msgtag_0$, and wraps the remaining tags and $\pttag$ in a new layer
+of $\aead$ encryption under $\kaead$ with $\spk_{\sender}$ as
+associated data.
+
+Next, $\sender$ looks up and verifies $\recipient$'s public keys in
+$\Fkr$, increments its per-recipient counter $\ctrv$, and encapsulates
+$\kaead$ under $\kpk_{\mods}$ to obtain $\ckem'$. It then signs
+$(\ckem',\nonce,H(\contents),\spk_{\recipient})$ to form the new
+$\stamp$, encrypts the tags and $\stamp$ under $\epk_{\recipient}$, and
+signs the resulting ciphertext to produce $\labeltext$. Details are
+given in Protocol~\ref{boss:prot:originate}.
+
+\begin{protocolbox}{CreateMsgLabel}{boss:prot:originate}
+This creates the necessary tags for originating or forwarding a message.
+
+\medskip
+\textbf{Client.} Upon input $(\createedge,\sid;\recipient,\contents,\forwardof,\bot)$ from $\Z$ on behalf of client $\sender$:
+
+\begin{protocolsteps}
+\item Ensure that $\sender$ is registered.
+\item Generate $\kaead\gets\aead.\KeyGen$.
+\item If $\forwardof = \bot$ (Origination):
+\begin{enumerate}
+\item Create dummy tags
+$\msgtag_i\gets\aead.\Enc_{\kaead}(0^{|\pttag| + (\flimit - 2 - i)\tau}; \spk_{\sender})$ for $i=0,\ldots,\flimit-2$.
+\end{enumerate}
+
+\item Else (Forwarding):
+\begin{enumerate}
+\item Look up $\forwardof = (\labeltext,\sender',\contents')$ from the set of verified edges and verify that $\contents=\contents'$; if not found or $\contents \ne \contents'$, end this activation.
+\item Parse $\labeltext=(\ct,\sct,\spk_{\sender'},\sauth{\sender'})$ and decrypt $(\msgtag_0,\ldots,\msgtag_{\flimit-2},\stamp)\gets\Dec_{\esk_{\sender}}(\ct)$.
+\item Convert the $\stamp$ to a $\msgtag$ and add it to the list of tags:
+\begin{enumerate}
+    \item Parse $\stamp=(\ctr,\ckem,\sedge,\sspk{\sender'})$ and recompute $\nonce \gets H(\sender',\sender,\ctr)$.
+    \item Construct $\pttag \gets (\ckem,\nonce,\sedge,\spk_{\sender'},\sspk{\sender'})$.
+    \item For $i=1,\ldots,\flimit-2$, set $\msgtag_{i-1}\gets\aead.\Enc_{\kaead}(\msgtag_i; \spk_{\sender})$.
+    \item Encrypt $\msgtag_{\flimit-2}\gets\aead.\Enc_{\kaead}(\pttag; \spk_{\sender})$.
+\end{enumerate}
+\end{enumerate}
+
+\item Send $(\lookup,\sidkr;\recipient)$ to $\Fkr$ and wait to receive response $(\response,\sidkr;(\epk_\recipient,\spk_\recipient,\sauth{\recipient}))$ from $\Fkr$. Ensure that the response is not $\bot$ and verify $\Sign.\Vfy_{\spk_\mods}(\spk_\recipient||\recipient,\sauth{\recipient})$.
+\item Set $\ctrv \gets 0$ if not set, else $\ctrv \gets \ctrv+1$, and create the $\stamp$:
+\begin{enumerate}
+    \item Encapsulate $\ckem'\gets \kem.\Encaps_{\kpk_{\mods}}(\kaead)$.
+    \item Compute $\nonce\gets H(\sender,\recipient,\ctrv)$.
+    \item Sign $\sedge\gets \Sign_{\ssk_{\sender}}(\ckem',\nonce,H(\contents),\spk_{\recipient})$.
+    \item Set $\stamp \gets (\ctrv,\ckem',\sedge,\sspk{\sender})$.
+\end{enumerate}
+
+\item Encrypt $\ct\gets\Enc_{\epk_{\recipient}}(\msgtag_0,\ldots,\msgtag_{\flimit-2},\stamp)$ and sign the ciphertext $\sct \gets \Sign_{\ssk_{\sender}}(\ct)$.
+\item Output $\labeltext=(\ct,\sct,\spk_\sender,\sauth{\sender})$ to $\Z$.
+\end{protocolsteps}
+\end{protocolbox}
+
+\subsubsection{Checking a message label after receiving it}\label{boss:sub:check}
+
+Upon receiving a message $\contents$ from $\sender$ with a label
+$\labeltext$, $\recipient$ checks that the outer label and the latest
+hop's $\stamp$ are valid before accepting the message for forwarding or
+reporting. Specifically, $\recipient$ verifies the moderators'
+signature $\sauth{\sender}$ binding $\spk_{\sender}$ to $\sender$,
+verifies $\sender$'s signature $\sct$ on the ciphertext $\ct$, and
+decrypts $\ct$ using $\esk_{\recipient}$ to recover the encrypted tags
+and $\stamp$.
+
+Using the counter $\ctrv$ in $\stamp$, $\recipient$ recomputes
+$\nonce = H(\sender,\recipient,\ctrv)$ and verifies both the moderator
+certificate $\sspk{\sender}$ and the sender's edge signature $\sedge$
+on $(\ckem,\nonce,H(\contents),\spk_{\recipient})$. Finally,
+$\recipient$ checks that $\ctrv$ has not been seen in any earlier
+message from $\sender$, records the verified message tuple and counter,
+and outputs $(\labelok)$. Details are given in
+Protocol~\ref{boss:prot:check}.
+
+\begin{protocolbox}{CheckMsgLabel}{boss:prot:check}
+This checks that the last hop in the label of a received message is correct.  I.e., that the $\stamp$ is generated validly.
+
+\medskip
+\textbf{Client.} Upon input $(\checkedge, \sid; \labeltext, \sender, \contents)$ from $\Z$ on behalf of client $\recipient$:
+
+\begin{protocolsteps}
+\item If $(\labeltext,\sender,\contents)$ is already stored as verified, output $(\labelok)$ to $\Z$ and end this activation.
+\item Look up the moderators' signing key $\spk_{\mods}$.
+\item Parse $\labeltext=(\ct,\sct,\spk_\sender,\sauth{\sender})$.
+\item Verify $\Sign.\Vfy_{\spk_{\mods}}(\spk_{\sender}||\sender,\sauth{\sender})$.
+\item Verify $\Sign.\Vfy_{\spk_{\sender}}(\ct,\sct)$.
+\item Decrypt $(\msgtag_0,\ldots,\msgtag_{\flimit-2},\stamp)\gets\Dec_{\esk_{\recipient}}(\ct)$.
+\item Parse $\stamp=(\ctrv,\ckem,\sedge,\sspk{\sender})$
+and recompute $\nonce \gets H(\sender,\recipient,\ctrv)$.
+\item Verify $\Sign.\Vfy_{\spk_{\mods}}(\spk_{\sender},\sspk{\sender})$.
+\item Verify $\Sign.\Vfy_{\spk_{\sender}}((\ckem,\nonce,H(\contents),\spk_{\recipient}),\sedge)$.
+\item Check that $\ctrv$ is not in the set of already received counters for $\sender$.
+\item If any of the above steps fail, output $(\labelbad)$ to $\Z$.
+\item Store $(\labeltext,\sender,\contents)$ as verified and store $\ctrv$ in the set of received counters from $\sender$. 
+\item Output $(\labelok)$ to $\Z$.
+\end{protocolsteps}
+\end{protocolbox}
+
+\subsubsection{Creating a report}\label{boss:sub:report}
+
+To report a previously verified message as unwanted, a client $\client$ retrieves
+the stored tuple $(\labeltext,\sender,\contents)$ and decrypts
+$\labeltext$ to recover the encrypted tag list
+$(\msgtag_0,\ldots,\msgtag_{\flimit-2})$ and the $\stamp$.
+The client then recomputes $\nonce = H(\sender,\client,\ctr)$ and
+converts $\stamp$ into a plaintext tag $\pttag$ representing the final
+hop to $\client$.
+
+Next, $\client$ bundles $(\msgtag_0,\ldots,\msgtag_{\flimit-2},\pttag)$
+together with the content hash $H(\contents)$ and its own certified
+signing key $(\spk_{\client},\sspk{\client})$. It encrypts this bundle
+under a fresh key $\kaead$, encapsulates $\kaead$ under the moderators'
+public key $\kpk_{\mods}$ to obtain $\ckem'$, and outputs the report
+$\report = (\ct,\ckem')$. Details are provided in
+Protocol~\ref{boss:prot:report}.
+
+\begin{protocolbox}{CreateReport}{boss:prot:report}
+Create a report to report a received message.  This assumes that the received message has already been checked.
+
+\medskip
+\textbf{Client.} Upon input $(\createreport, \sid; \labeltext, \bot)$ from $\Z$ on behalf of client $\client$:
+
+\begin{protocolsteps}
+\item Look up the stored tuple $(\labeltext,\sender,\contents)$ by $\labeltext$.
+\item Parse $\labeltext=(\ct,\sct,\spk_{\sender},\sauth{\sender})$ and decrypt $(\msgtag_0,\ldots,\msgtag_{\flimit-2},\stamp) \gets \Dec_{\esk_{\client}}(\ct)$.
+\item Convert the $\stamp$ to a $\msgtag$ and add it to the list of tags:
+\begin{enumerate}
+    \item Parse $\stamp=(\ctr,\ckem,\sedge,\sspk{\sender})$ and recompute $\nonce \gets H(\sender,\client,\ctr)$.
+    \item Construct $\pttag \gets (\ckem,\nonce,\sedge,\spk_{\sender},\sspk{\sender})$.
+\end{enumerate}
+\item Generate $\kaead\gets\aead.\KeyGen$.
+\item Encrypt all tags in a single ciphertext:
+$\ct\gets\aead.\Enc_{\kaead}(\msgtag_0,\ldots,\msgtag_{\flimit-2},\allowbreak
+\pttag,\allowbreak H(\contents),\allowbreak \spk_{\client},\sspk{\client})$.
+\item Encapsulate $\kaead$ for the moderators:
+$\ckem'\gets\kem.\Encaps_{\kpk_{\mods}}(\kaead)$.
+\item Output $\report=(\ct,\ckem')$ to $\Z$.
+\end{protocolsteps}
+\end{protocolbox}
+
+\subsubsection{Auditing the reports}\label{boss:sub:audit}
+
+At the end of the epoch, the moderators $\mods_0$ and $\mods_1$ audit
+the collected list of reports $\reports$ using the two-party
+computation $\Fsmpc{\processreports}$. Inside the 2PC, they combine
+their secret key shares to reconstruct $\ksk_{\mods}$, decrypt each
+report, verify the reporter's certificate $\sspk{\recipient}$, and
+iteratively peel the nested $\aead$ layers from the newest hop back to
+the oldest. At each hop, $\processreports$ verifies $\sedge$ and
+$\sspk{\sender}$, records $(\sedge,\spk_{\sender})$ in a tally list
+$L$, and decapsulates $\ckem$ to decrypt the preceding tags, stopping
+and padding $L$ with zeros whenever a check or decryption fails (such
+as when reaching a dummy tag).
+
+Once all reports have been unpacked, $\processreports$ obliviously
+sorts $L$ by $\sedge$ and replaces duplicates with zeros so that
+multiple downstream reports from the same forwarded message count at
+most once for that sender. It then sorts the remaining entries by
+$\spk_{\sender}$, keeps a single copy of each key that appears at least
+$t$ times (zeroing out all other entries), and outputs the shuffled
+list $L$ so the moderators can look up the corresponding identities
+$\reportedclients$. Details are given in Protocol~\ref{boss:prot:audit}.
+
+\begin{protocolbox}{Audit}{boss:prot:audit}
+Process all reports that the $\mods$ have received this epoch to detect any clients who have received more than a threshold of complaints.  The epoch ends after audit is called.
+
+\medskip
+\textbf{Moderator $\mods_0$.} Upon input $(\bossAudit,\sid,\reports;)$ from $\Z$ on behalf of $\mods_0$:
+
+\begin{protocolsteps}
+\item Check that $\initialized = \mathsf{complete}$ and $\audited$ is not set; if not, end this activation. Set $\audited \gets \mathsf{pending}$.
+\item Send $(\sidreports,\reports)$ to $\mods_1$.
+\item\label{boss:step:audit-start} Send $(\inputtext,(\mods_0,\mods_1,\sidmpc),(\reports,\spk_\mods,\kpk_\mods);\allowbreak\ksk_{\mods_0})$ to $\Fsmpc{\processreports}$, where $\processreports$ is the function defined below.
+\item Wait to receive $(\outputtext,(\mods_0,\mods_1,\sidmpc);L)$ from $\Fsmpc{\processreports}$; if $L = \bot$, end this activation.
+\item\label{boss:step:audit-end} For each nonzero $\spk_c \in L$, look up the corresponding client $c$ from the $(c,\spk_c)$ tuples stored during client registration to form the list of clients $\reportedclients$, set $\audited \gets \mathsf{complete}$, and output $(\auditresult, \reportedclients)$ to $\Z$.
+\end{protocolsteps}
+
+\medskip
+\textbf{Moderator $\mods_1$.} Upon receiving $(\sidreports,\reports)$ from $\mods_0$:
+
+\begin{protocolsteps}
+\item Check that $\initialized = \mathsf{complete}$ and $\audited$ is not set; if not, end this activation. Set $\audited \gets \mathsf{pending}$.
+\item Do steps \ref{boss:step:audit-start}--\ref{boss:step:audit-end} the same as $\mods_0$ above (for $\mods_1$).
+\end{protocolsteps}
+
+\medskip
+\textbf{Function $\processreports$.}
+This is the function that is executed by $\Fsmpc{\processreports}$ to identify the clients receiving many complaints.
+Upon shared public input $(\reports,\spk_\mods,\kpk_\mods)$ and private inputs $\ksk_{\mods_0}$ and $\ksk_{\mods_1}$, where $(\ksk_{\mods_0},\ksk_{\mods_1})$ is a secret sharing of $\ksk_\mods$:
+
+\begin{protocolsteps}
+\item Verify that $(\ksk_{\mods_0},\ksk_{\mods_1})$ are valid secret key shares for $\kpk_\mods$ (returning $\bot$ if not), and parse $\reports=(\ct_1,\ckem_1),\ldots,(\ct_N,\ckem_N)$ for $N$ reports.
+\item Initialize the tally list $L\gets\emptyset$.
+\item\label{boss:step:report-loop} For each $\report_i=(\ct_i,\ckem_i)$:
+\begin{enumerate}
+\item Compute $\kaead \gets \kem.\Decaps_{\ksk_{\mods}}(\ckem_i)$, use it to decrypt the corresponding $\ct_i$ as $(\msgtag_0,\ldots,\msgtag_{\flimit-2},\pttag,\chash,\spk_{\recipient},\sspk{\recipient})_i \allowbreak\gets \aead.\Dec_{\kaead}(\ct_i)$, and verify $\Sign.\Vfy_{\spk_{\mods}}(\spk_{\recipient},\sspk{\recipient})$.
+\item For $j$ going from $\flimit-2$ down to $-1$, repeat:
+\begin{enumerate}
+\item Parse $\pttag=(\ckem,\nonce,\sedge,\spk_{\sender},\sspk{\sender})$.
+\item Verify $\Sign.\Vfy_{\spk_{\sender}}((\ckem,\nonce,\chash,\spk_{\recipient}),\allowbreak\sedge)$.
+\item Verify $\Sign.\Vfy_{\spk_{\mods}}(\spk_{\sender},\sspk{\sender})$.
+\item Prepend $(\sedge,\spk_{\sender})$ to $L$.
+\item If $j \ge 0$, decapsulate $\kaead \gets \kem.\Decaps_{\ksk_{\mods}}(\ckem)$.
+\item If $j \ge 0$, for $r \in \{0,\ldots,j-1\}$, compute $\msgtag_r \gets \aead.\Dec_{\kaead}(\msgtag_r; \spk_{\sender})$, decrypt $\pttag \gets \aead.\Dec_{\kaead}(\msgtag_j; \spk_{\sender})$, and set $\spk_{\recipient} \gets \spk_{\sender}$.
+\end{enumerate}
+\item Whenever a check or decryption fails, pad $L$ with zeros and move on to the next $\report_i$ in the loop on step~\ref{boss:step:report-loop}.
+\end{enumerate}
+\item Sort $L$ by $\sedge$ and replace entries with duplicate $\sedge$'s with $(0,0)$.
+\item Drop the first element of each tuple in $L$ (leaving only $\spk_{\sender}$'s and zeros), sort $L$ again by $\spk_{\sender}$, and then replace all entries with zeros except the first of any run of at least threshold $t$ number of duplicate $\spk_{\sender}$'s.
+\item Shuffle $L$ and return the resulting list.
+\end{protocolsteps}
+\end{protocolbox}

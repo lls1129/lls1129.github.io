@@ -1,0 +1,267 @@
+\subsection{Messaging graph definition}\label{boss:sec:mgraph}
+
+In order to rigorously and clearly state the desired properties of our system,
+we define a \emph{messaging graph} for each tracking community, storing
+information about messages that have been sent and forwarded with tags for this
+community.
+In other words, this section formalizes and generalizes notional diagrams like \cref{boss:fig:forwarding-example}.
+
+Formally, the messaging graph $G$ for a given tracking community is a
+directed multigraph whose edge set forms a directed forest under a
+partial map ${\rm parent}$; that is, $G$ is a tuple
+$(V,E,{\rm src}, {\rm dest}, {\rm cont}, {\rm parent}, {\rm plen})$ satisfying:
+\begin{itemize}
+    \item $V$ is the set of \textbf{clients}
+      who send and receive messages, corresponding to the nodes in the
+      graph
+    \item $E$ is a set of \textbf{message labels}, each corresponding to
+      an edge in the graph
+    \item ${\rm src}: E \to V$ identifies the source or \textbf{sender} of a given message
+    \item ${\rm dest}: E \to V$ identifies the destination or \textbf{recipient} of a given message
+    \item ${\rm cont}: E \to \{0,1\}^*$ represents the message \textbf{contents}, i.e., the payload.
+    \item ${\rm parent}: E \to E\cup\{\bot\}$ represents the \textbf{parent} of a forwarded message.
+    \item ${\rm plen}: E \to \mathbb{N}$ represents the \textbf{path length}
+    \item Any message label $e\in E$ with no parent, i.e. ${\rm parent}(e)=\bot$,
+      has ${\rm plen}(e)=1$
+    \item Any message label $e\in E$ with a parent, i.e. ${\rm parent}(e)\ne\bot$
+      must satisfy:
+    \begin{itemize}
+      \item The contents must be unchanged from the parent:
+        ${\rm cont}(e) = {\rm cont}({\rm parent}(e))$
+      \item A message can only be forwarded by its recipient:
+          ${\rm dest}({\rm parent}(e)) = {\rm src}(e)$
+      \item The parents function is acyclic:
+        $\forall k\ge 1$, ${\rm parent}^k(e) \ne e$
+      \item The path length can grow by at most one on a forward:
+        ${\rm plen}(e)\le{\rm plen}({\rm parent}(e))+1$
+    \end{itemize}
+\end{itemize}
+
+When any client sends a message to another client, tracked by the given
+community, this corresponds to adding an edge to the messaging graph. If
+that message is a forward of an older message, the parent function
+is updated to connect this message to the one that is being forwarded.
+
+For a given message label $e\in E$, the \textbf{forwarding path} of $e$ is a list of edges
+containing $e$, ${\rm parent}(e)$, ${\rm parent}({\rm parent}(e))$, etc., truncated to length ${\rm plen}(e)$.
+
+Given a set of reports $R \subseteq E \times \mathbb{N}$ (each pair $(e, \mathsf{trunc})$ corresponding to a message label $e$ reported
+to the moderators along with a truncation bound $\mathsf{trunc}$), the \textbf{audit subgraph} is the subgraph formed by taking the union,
+over all $(e, \mathsf{trunc}) \in R$, of the forwarding path of $e$ truncated to length $\mathsf{trunc}$.
+
+For a given reporting set $R \subseteq E \times \mathbb{N}$, and a particular client $u\in V$, the
+\textbf{report tally} of $u$ is defined as the out-degree of node $u$ in the
+audit subgraph induced by $R$.
+
+\subsection{Security goals and ideal functionalities}
+\label{boss:sec:ideal}
+
+We utilize real/ideal world simulation security, specifically the Simplified Universal Composability (SUC)
+model of \cite{C:CanCohLin15}, to model both \emph{correctness}, i.e., what our protocols
+are supposed to do, and \emph{security}, i.e., what privacy or other guarantees do we have
+in the presence of corrupted (i.e., possibly malicious) parties.
+
+The goal of this section is to introduce the main ideal functionalities that we will
+implement with our protocols, and to discuss how these formalisms connect to the
+correctness and privacy properties we are actually able to achieve.
+
+Specifically, our solution decomposes into three ideal functionalities which we discuss
+in this section:
+\begin{itemize}
+  \item $\Fsys$ is the high-level functionality that supports
+    sending, forwarding, and receiving messages between users, as well as
+    reporting messages within some moderation community.
+  \item $\Ftrack$ is the technical heart of our contribution.
+    Each instance of this functionality has its own $\tsid$ and
+    is responsible to produce and process the cryptographic tags attached to
+    messages as well as the reports sent to the moderators, and to
+    execute the moderators' audit at the end of the epoch.
+  \item $\Fmsg$ is the underlying messaging platform that
+    sends and delivers messages between users with a ``pull'' syntax.
+\end{itemize}
+
+\subsubsection{Ideal functionality syntax}
+\label{boss:sec:suc-description}
+
+We define our ideal functionalities and protocols using the SUC framework
+of Canetti et al.~\cite{C:CanCohLin15}. This is a ``simpler variant'' of the full Universal
+Composability framework \cite{FOCS:Canetti01} which is equivalent under
+certain well-defined restrictions on the protocol and security properties.
+
+As in the full UC model, the overall goal is to first define the
+desired behavior and privacy guarantees (or leakage) in terms
+of an ideal functionality with a trusted third party, then to present
+actual protocols which do not have any such trusted third party, but whose
+execution is indistinguishable from the ideal one by any outside observer.
+
+We provide more detail on the SUC model in the Supplementary Material (\Cref{boss:app:suc-description}) in our repository \cite{anonymous-repo}.
+
+\subsubsection{$\Fsys$ for high-level messaging with multiple tracking communities}
+
+We define a system for originating, receiving, forwarding, and reporting messages,
+using an underlying E2EE messaging platform for message transmission between parties.
+
+To support our goal of \emph{decentralized} message tracking and reporting, we allow any
+given message to contain tags from zero or more \emph{tracking} functionalities.
+Intuitively, each tracker corresponds to some sub-community among users, which may
+have their own community standards and corrective actions against repeated violators of
+said standards;
+for instance, there could be a ``no politics'' community, a ``cat memes only'' community,
+and a ``only factual news stories'' community, each operating independently.
+The rules governing when a message should be \emph{reported} as violating standards, or what should happen when a
+certain community member has accumulated too many verified reports, are intentionally outside the scope
+of our technical definitions.
+
+In our formal definition, these tracking communities are defined by a list of \emph{moderators},
+who in turn approve registered \emph{clients} to
+send and receive messages tagged for this community.
+Note that the moderator(s) are not
+actually performing content moderation in the usual sense, as they (according to the privacy properties
+we will prove) do not learn anything about the contents of messages or even metadata on
+message senders and receivers, until a sender passes a pre-defined \emph{threshold} of distinct reports.
+In this sense, the moderator role is essentially one of bookkeeping rather than censorship.
+The decentralized nature of our construction means that the moderation bookkeeping task
+could be run by the messaging platform itself, or by any other normal user or users.
+
+Each message sent in our system will be marked with a set of zero or more tracking communities
+in which that message is tagged. Seeing a message is tagged with, say, the
+``only cat memes'' tracker, assures the recipient that the message's originator and all forwarders
+so far have agreed this message is appropriate for this community. If the recipient decides
+to report the message as inappropriate, the reporting tallies for all those forwarders are (obliviously)
+incremented.
+
+The entire functionality models a single ``epoch'', at the end of which the moderators run an
+\emph{audit} protocol to learn the identities of all community members whose tally has
+reached the threshold.
+
+This high-level functionality for messaging with multiple tracking communities for a single
+epoch, is captured in $\Fsys$ (\cref{boss:fig:fsys}). Some notable features of this ideal functionality:
+
+\begin{itemize}[leftmargin=*]
+    \item The $\tsids$ represent the list of tracking communities for a given message.
+        Each sender or forwarder gets to choose which trackers they want to add on this message.
+        For forwards, it has to be a subset of the trackers that the message was sent with.
+    \item We use the terminology of the messaging graph from the previous section to
+        define the correct behavior of $\Fsys$.
+        In the modeling, the ideal functionality just stores this entire graph, since it has
+        full knowledge of everything sent and received.
+        (In actual protocols, we of course cannot store this anywhere.)
+    \item Each message sent or received gets a unique, adversarially-chosen
+        $\labeltext$ attached, which are used to identify which message is being forwarded
+        or reported by a recipient.
+    \item $\Fsys$ is parameterized by a function $\fleak$, which leaks some arbitrary information
+        about the messaging history each time something is sent or received.
+        This is to match the leakage in the underlying message transmission service
+        $\Fmsg$.
+    \item The messages sent to the adversary/simulator $\A$ represent the \emph{leakage} in $\Fsys$.
+        Crucially, for messages sent between \emph{honest} clients, the only leakage is
+        the underlying messaging platform leakage from $\fleak$ and the
+        identities of the tracking communities $\tsids$ --- nothing about the message contents or metadata
+        beyond what the messaging platform leaks already.
+\end{itemize}
+
+\input{boss/functionalities}
+
+Note that we do \emph{not} say anything about what the moderators should do with the identities
+they learn during an audit. Depending on the context and community preferences, some reasonable choices
+could be to publicize these parties, to throttle their sending privileges on the messaging platform,
+or to simply exclude them from this community in future. We treat these decisions as out of scope for
+the current paper, choosing instead to focus on how to provide such capabilities securely and
+respecting the privacy of other users.
+
+\subsubsection{Tracking system}
+
+The ideal functionality $\Ftrack$ is the primary focus of our constructions,
+and it is presented in \cref{boss:func:track}.
+The main role of this functionality is to produce and verify \emph{message labels} which are attached
+(by the protocol $\Pisys$) to actual messages sent over the platform, and to accumulate reports from
+message label recipients.
+
+Our design of $\Ftrack$ outputs message labels to the environment $\Z$
+rather sending them directly to the recipient.
+So the $\createedge$ protocol corresponds to sending or forwarding a message,
+and $\checkedge$ corresponds to receiving a message.
+
+This design choice actually makes realizing
+$\Ftrack$ \emph{more} challenging, as the full message labels --- even for honest parties --- are
+exposed and subject to inspection and tampering by the adversary. The advantage is that
+it allows us combine multiple labels (for multiple $\Ftrack$ instances) and send them alongside
+the message, regardless of any leakage in the underlying messaging system.
+
+That is, by outputting message labels to the environment,
+we maintain full flexibility in how a message label is actually transmitted from sender
+to recipient, and our privacy guarantees hold even if they are made public.
+
+Reports are treated similarly: when a client wishes to report a message that they
+received, the $\Ftrack$ protocol simply outputs a report string. No matter how $\Z$ sends this report
+to the first moderator $\mods_0$, if it makes it there intact,
+then it will be included in the audit at the end of the epoch.
+
+Notice that the leakage to $\A$ is minimal when only honest parties are involved:
+the adversary/simulator learns who is sending a message (which is inherent leakage in calling any SUC functionality),
+but nothing about its recipient, contents, or forwarding history. And it learns nothing when
+the message is received or reported, other than the fact that some client received or reported a message.
+
+Corrupted clients have almost no power to deviate, except as allowed in the
+$\corruptinfo$ argument to $\createedge$ and $\createreport$, which lets them truncate the forwarding
+history path length (but not remove the final hop), and to choose their own
+message label or report string (which is necessary for correct simulation).
+
+\subsubsection{Messaging platform}
+
+Our reporting system is built on top of a simple messaging platform functionality
+$\Fmsg$ as given in \cref{boss:fig:fmsg},
+which supports sending messages from one party to another,
+and receiving a single message via a ``pull'' request from the recipient.
+Note that the SUC modeling explicitly allows the adversary to see which party
+is performing each send or pull request, and to arbitrarily delay or drop such
+requests and responses. However, the adversary does not \emph{necessarily} learn
+the recipient of each sent message, or the sender of each received message, or
+the contents of any message.
+
+\begin{functionalitybox}{Messaging Platform $\Fmsg$}{boss:fig:fmsg}
+This functionality is parameterized by messaging leakage function $\fleak$.
+It stores an initially-empty list $\history$
+and an initially-empty queue $\inbox_{\client}$ for each party.
+
+\smallskip
+
+\begin{protocolsteps}
+\item \textbf{Send.} Upon receiving $(\sendcmd, \sid; \recipient, \payload)$ from $\sender$:
+\begin{enumerate}
+  \item Append $(\sendcmd, \sender, \recipient, \payload)$ to $\history$.
+  \item Send query $(\msgleakage, \sid, \fleak(\history))$ to $\A$
+    and wait for response $(\mathrm{OK})$.
+  \item Add $(\sender, \payload)$ to the back of $\inbox_{\recipient}$.
+\end{enumerate}
+
+\item \textbf{Recv.} Upon receiving $(\recv, \sid;)$ from $\recipient$:
+\begin{enumerate}
+  \item Append $(\recv, \recipient)$ to $\history$.
+  \item Send query $(\msgleakage, \sid, \fleak(\history))$ to $\A$
+    and wait for response $(\mathrm{OK})$.
+  \item If $\inbox_{\recipient}$ is empty, output $(\nomessages)$ to $\recipient$ and end this activation.
+  \item Dequeue $(\sender, \payload)$ from the front of $\inbox_{\recipient}$.
+  \item Output $(\messagecmd, \sender, \payload)$ to $\recipient$.
+\end{enumerate}
+\end{protocolsteps}
+\end{functionalitybox}
+
+In order to encompass a wide variety of messaging platforms which may in fact
+have more leakage than this, our functionality is parameterized by an arbitrary
+leakage function $\fleak$. For example, $\fleak$ may reveal only the sender
+of each message and its length as in (a secure implementation of) Signal's sealed sender,
+or it may reveal the full sender/recipient metadata on each message, or it may reveal
+some properties of the contents (as in censored messaging platforms), etc.
+
+This arbitrary leakage makes it \emph{strictly harder} for us to design secure protocols
+around it; in our security proofs, the ideal-world simulator is essentially forced to
+ensure that the full transcript of interactions with $\Fmsg$ is indistinguishable
+from that in the real world with our actual protocols, without directly learning anything
+from $\fleak$. As a consequence, we can claim that our content moderation systems work securely
+with a much wider range of underlying messaging platforms.
+
+Note that we do not attempt to instantiate the platform functionality
+$\Fmsg$ with an explicit protocol, but instead assume that some existing
+E2EE platform such as Signal or WhatsApp already satisfies this functionality for some arbitrary leakage
+function $\fleak$.

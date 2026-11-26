@@ -1,0 +1,176 @@
+\begin{functionalitybox}{Message \& Content Moderation}{boss:fig:fsys}
+This functionality  $\Fsys$ is parameterized by messaging leakage function $\fleak$,
+complaint threshold $t$, and forwarding limit $k$.
+It stores an initially-empty list $\history$,
+an initially-empty queue $\inbox_{\client}$ for each party,
+and for each tracking session id $\tsid = (\mathsf{moderators}, \nonce)$,
+an initially-empty forwarding graph $G_{\tsid}$ and report list $\savedreports_{\tsid}$.
+
+\smallskip
+
+\begin{protocolsteps}
+\item \textbf{Init.} Upon receiving $(\init, \sid, \tsid;)$ from $\mods$:
+\begin{enumerate}
+  \item Ensure $\initialized_{\tsid}$ is not yet set.
+  \item Extract $\mathsf{moderators}$ from $\tsid = (\mathsf{moderators}, \nonce)$ and ensure $\mods = \mods_0$.
+  \item Set $\initialized_{\tsid} \gets \top$.
+  \item Output $(\initok)$ to $\mods$.
+\end{enumerate}
+
+\item \textbf{Register.} Upon receiving $(\register, \sid, \tsid;)$ from $\client$:
+\begin{enumerate}
+  \item Ensure $\initialized_{\tsid} = \top$,
+  $(\client, \tsid) \not\in \registered$.
+  \item Append $(\client, \tsid)$ to $\registered$.
+  \item Output $(\registerok, \tsid)$ to $\client$.
+\end{enumerate}
+
+\item \textbf{Originate.} Upon receiving $(\originate, \sid; \recipient,$ $\contents, \tsids, \corruptinfo)$ from $\sender$:
+\begin{enumerate}
+  \item Ensure $(\sender, \tsid) \in \registered$ for all $\tsid \in \tsids$.
+  \item Append $(\sendcmd, \sender, \recipient, \contents || \tsids)$ to $\history$.
+  \item Set $\pathlengths \gets$ array of $k$ repeated according to the length of $\tsids$.
+  \item If $\sender$ is corrupted, parse $\corruptinfo$ as $(\labeltext, \pathlengths)$
+    and ensure each path length is between $1$ and $k$.
+  \item Else if $\recipient$ is corrupted,
+    send
+    $(\corruptsend,$ $\sid, \sender, \recipient, \contents, \tsids, \fleak(\history))$
+    to $\A$ and wait for response $(\labeltext)$.
+  \item Else
+    send query $(\honestsend, \sid, \tsids,$ $\fleak(\history))$
+    to $\A$ and wait for response $(\labeltext)$.
+  \item Ensure $\labeltext$ has never been used before.
+  \item For each $\tsid_i \in \tsids$, add a new node to $G_{\tsid_i}$ with
+    the given $\labeltext$, $\parent = \bot$, $\sender$, $\recipient$, $\contents$,
+    $\wasreceived = \bot$, and $\pathlength_i$.
+  \item Add $(\labeltext, \tsids)$ to the back of $\inbox_{\recipient}$.
+\end{enumerate}
+
+\item \textbf{Recv.} Upon receiving $(\recv, \sid;)$ from $\recipient$:
+\begin{enumerate}
+  \item Append $(\recv, \recipient)$ to $\history$.
+  \item Send query $(\msgleakage, \sid, \fleak(\history))$ to $\A$
+    and wait for response $(\mathrm{OK})$.
+  \item If $\inbox_{\recipient}$ is empty, output $(\nomessages)$ to $\recipient$ and end this activation.
+  \item Dequeue $(\labeltext, \tsids)$ from the front of $\inbox_{\recipient}$.
+  \item For each $\tsid \in \tsids$, look up the node $x \in G_{\tsid}$ with $x.\labeltext = \labeltext$,
+    ensure $x.\recipient = \recipient$, and set $x.\wasreceived \gets \top$.
+  \item Output $(\messagecmd, \labeltext, x.\sender, x.\contents, \tsids)$ to $\recipient$.
+\end{enumerate}
+
+\item \textbf{Forward.} Upon receiving $(\forward, \sid; \recipient, \parent,$ $\tsids, \corruptinfo)$ from $\sender$:
+\begin{enumerate}
+  \item For each $\tsid \in \tsids$, look up the node $x \in G_{\tsid}$ with $x.\labeltext = \parent$,
+    and ensure $x.\recipient = \sender$ and $x.\wasreceived = \top$.
+  \item Do the same as in $\originate$, except that the new graph nodes have $\parent$ set accordingly.
+\end{enumerate}
+
+\item \textbf{Report.} Upon receiving $(\reportcmd, \sid, \tsid; \labeltext, \corruptinfo)$ from $\recipient$:
+\begin{enumerate}
+  \item Look up the node $x \in G_{\tsid}$ with $x.\labeltext = \labeltext$,
+    and ensure $x.\recipient = \recipient$ and $x.\wasreceived = \top$.
+  \item Set $\mathsf{trunc} \gets k$; if $\recipient$ is corrupted, set $\mathsf{trunc} \gets \corruptinfo$ and ensure $1 \le \mathsf{trunc} \le k$.
+  \item Append $(\labeltext, \mathsf{trunc})$ to $\savedreports_{\tsid}$.
+\end{enumerate}
+
+\item \textbf{Audit.} Upon receiving $(\bossAudit, \sid, \tsid;)$ from $\mods$:
+\begin{enumerate}
+  \item Ensure $\initialized_{\tsid} = \top$ and $\audited_{\tsid}$ is not set.
+  \item Extract $\mathsf{moderators}$ from $\tsid = (\mathsf{moderators}, \nonce)$ and ensure $\mods = \mods_0$.
+  \item Set $\audited_{\tsid} \gets \top$.
+  \item Set $\reportedclients$ to be the set of all clients whose report tally in $G_{\tsid}$ from $\savedreports_{\tsid}$ is at least $t$.
+  \item For each $\mods_i \in \mathsf{moderators}$, output $(\auditresult, \reportedclients)$ to $\mods_i$.
+\end{enumerate}
+\end{protocolsteps}
+\end{functionalitybox}
+
+\begin{functionalitybox}{Complaint Tracking $\Ftrack$}{boss:func:track}
+This functionality is parameterized by complaint threshold $t$ and forwarding limit $k$,
+and uses session id $\sid = (\mathsf{moderators}, \nonce)$.
+
+\smallskip
+
+\begin{protocolsteps}
+\item \textbf{Init.} Upon receiving $(\init, \sid;)$ from $\mods_0$:
+\begin{enumerate}
+  \item Ensure $\initialized$ is not yet set.
+  \item Set $\initialized \gets \top$ and create empty messaging graph
+    $G = (V, E, \mathrm{src}, \mathrm{dest}, \mathrm{cont}, \mathrm{parent}, \mathrm{plen})$.
+  \item Output $(\initialized)$ to $\mods_0$.
+\end{enumerate}
+
+\item \textbf{Register.} Upon receiving $(\register, \sid;)$ from $\client$:
+\begin{enumerate}
+  \item Ensure $\initialized = \top$ and $\client \not\in V$.
+  \item Add $\client$ to $V$.
+  \item Output $(\registered)$ to $\client$.
+\end{enumerate}
+
+\item \textbf{CreateMsgLabel.} Upon receiving $(\createedge, \sid; $ $\recipient, \contents, \forwardof, \corruptinfo)$ from $\sender$:
+\begin{enumerate}
+  \item Ensure $\initialized = \top$ and $\sender, \recipient \in V$.
+  \item If $\forwardof = \bot$ (for origination), set $\mathrm{plen} \gets 1$.
+  \item Else (for a forward), do:
+  \begin{enumerate}
+    \item Ensure $\forwardof \in \received$,
+      $\mathrm{dest}(\forwardof) = \sender$,
+      and $\mathrm{cont}(\forwardof) = \contents$.
+    \item Set $\mathrm{plen} \gets \min(k, \mathrm{plen}(\forwardof) + 1)$.
+  \end{enumerate}
+  \item Set $\mathsf{trunc} \gets k$.
+  \item If $\sender$ is corrupted, parse $\corruptinfo$ as
+    $(\labeltext, \mathsf{trunc})$, ensure $1 \le \mathsf{trunc} \le k$, and update $\mathrm{plen} \gets \min(\mathrm{plen}, \mathsf{trunc})$.
+  \item Else if $\recipient$ is corrupted,
+    send query $(\corruptsend, \sid, \sender, \recipient, \contents)$
+    to $\A$ and wait for response $(\labeltext)$.
+  \item Else
+    send query $(\honestsend, \sid, \sender)$
+    to $\A$ and wait for response $(\labeltext)$.
+  \item Ensure $\labeltext \not\in E$.
+  \item Add $\labeltext$ to $E$ and set
+    $\mathrm{src}(\labeltext) \gets \sender$,
+    $\mathrm{dest}(\labeltext) \gets \recipient$,
+    $\mathrm{cont}(\labeltext) \gets \contents$,
+    $\mathrm{parent}(\labeltext) \gets \forwardof$, and
+    $\mathrm{plen}(\labeltext) \gets \mathrm{plen}$.
+  \item Output $(\labeltext)$ to $\sender$.
+\end{enumerate}
+
+\item \textbf{CheckMsgLabel.} Upon receiving $(\checkedge, \sid; $ $\labeltext, \sender, \contents)$ from $\recipient$:
+\begin{enumerate}
+  \item Ensure $\initialized = \top$ and $\recipient \in V$.
+  \item If $\sender$ is corrupted, send $(\corruptrecv, \sid, $ $\labeltext, \sender, \recipient, \contents)$
+    to $\A$ and wait for response $(\mathrm{OK})$.
+  \item If $\labeltext \not\in E$
+    or $\mathrm{src}(\labeltext) \ne \sender$
+    or $\mathrm{dest}(\labeltext) \ne \recipient$
+    or $\mathrm{cont}(\labeltext) \ne \contents$,
+    output $(\labelbad)$ to $\recipient$.
+  \item Else, add $\labeltext$ to $\received$ and output $(\labelok)$ to $\recipient$.
+\end{enumerate}
+
+\item \textbf{CreateReport.} Upon receiving $(\createreport, \sid; \mathsf{msgLabel}, \corruptinfo)$ from $\client$:
+\begin{enumerate}
+  \item Ensure $\initialized = \top$, $\mathsf{msgLabel} \in \received$,
+    and $\mathrm{dest}(\mathsf{msgLabel}) = \client$.
+  \item Set $\mathsf{trunc} \gets k$.
+  \item If $\client$ is corrupted, parse $\corruptinfo$ as $(\report, \mathsf{trunc})$ and ensure $1 \le \mathsf{trunc} \le k$.
+  \item Else, leak $(\reporting, \sid, \client)$ to $\A$
+    and wait for response $(\report)$.
+  \item Ensure $\report$ does not already appear in $\savedreports$.
+  \item Append $(\report, \mathsf{msgLabel}, \mathsf{trunc})$ to $\savedreports$.
+  \item Output $(\report)$ to $\client$.
+\end{enumerate}
+
+\item \textbf{Audit.} Upon receiving $(\bossAudit, \sid, \reports;)$ from $\mods_0$:
+\begin{enumerate}
+  \item Ensure $\initialized = \top$ and $\audited$ is not set.
+  \item Set $\audited \gets \top$.
+  \item Let $R \gets \{(\mathsf{msgLabel}, \mathsf{trunc}) \ :\ 
+    \report \in \reports
+    \text{ and } (\report, \mathsf{msgLabel}, \mathsf{trunc}) \in \savedreports\}$.
+  \item Set $\reportedclients$ to be the set of all clients whose report tally from $R$ is at least $t$.
+  \item For each $\mods_i \in \mathsf{moderators}$, output $(\auditresult, \reportedclients)$ to $\mods_i$.
+\end{enumerate}
+\end{protocolsteps}
+\end{functionalitybox}
