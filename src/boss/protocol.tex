@@ -65,7 +65,6 @@ Recursive structure of one real tag in BoSS (three encryption layers shown).
 \end{figure*}
 
 \paragraph{Tag plaintext.}
-
 The key cryptographic element of message labels (and reports, as we will
 see later) is a \emph{tag}. A single tag contains the information used
 to recover a single forwarder's identity within a chain of forwards, as
@@ -111,7 +110,6 @@ protocol to uniquely identify a valid edge in the messaging graph and
 tally complaints for the sender.
 
 \paragraph{Layered tag encryption.}
-
 As shown in \cref{boss:fig:recursive-single-tag},
 each tag is encrypted multiple times with layered AEAD encryption.
 
@@ -138,7 +136,6 @@ each layer adds essentially one additional block for the authentication
 piece.
 
 \paragraph{Tag chain.}
-
 A sequence of tags forms a \emph{chain} that can only be modified by
 removing older tags.
 
@@ -151,7 +148,6 @@ AEAD encryption links those tags \emph{ahead} to the specific party
 that added that encryption layer upon forwarding.
 
 \paragraph{Stamp.}
-
 The $\stamp$ is a 4-tuple $(\ctr, \ckem, \sedge, \sspk{\sender})$ that
 is sent in the clear to the recipient of a message. It serves two
 purposes.

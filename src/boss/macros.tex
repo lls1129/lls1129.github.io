@@ -144,42 +144,25 @@
   \newenvironment{protocolsteps}{\begin{enumerate}}{\end{enumerate}}
   \newcommand{\fitwidth}[1]{#1}
 \else
+  % PDF build: inline (non-floating) boxes that may break across pages,
+  % so that long functionalities and protocols never overflow a page.
+  \tcbset{bossbox/.style={breakable, sharp corners, boxrule=0.5pt,
+    colback=white, colframe=black, colbacktitle=black!10, coltitle=black,
+    fonttitle=\bfseries\small, fontupper=\footnotesize\raggedright,
+    before skip=8pt, after skip=8pt}}
   \newcounter{protocolbox}
-  \newenvironment{protocolbox}[2]{%
-    \begin{figure}[htbp]%
-    \refstepcounter{protocolbox}%
-    \begin{lrbox}{\protocolsavebox}%
-    \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
-    \footnotesize\raggedright
-    \setlist[enumerate]{nosep,leftmargin=*}%
-    \textbf{Protocol \theprotocolbox: #1}\csname label\endcsname{#2}\par\smallskip
-  }{\par\end{minipage}\end{lrbox}%
-    \noindent\fbox{\usebox{\protocolsavebox}}%
-    \end{figure}}
-  \newsavebox{\protocolsavebox}
-  \newenvironment{protocolsteps}{\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]}{\end{enumerate}}
   \newcounter{simulatorbox}
-  \newenvironment{simulatorbox}[2]{%
-    \begin{figure}[htbp]%
-    \refstepcounter{simulatorbox}%
-    \begin{lrbox}{\protocolsavebox}%
-    \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
-    \footnotesize\raggedright
-    \setlist[enumerate]{nosep,leftmargin=*}%
-    \textbf{Simulator \thesimulatorbox: #1}\csname label\endcsname{#2}\par\smallskip
-  }{\par\end{minipage}\end{lrbox}%
-    \noindent\fbox{\usebox{\protocolsavebox}}%
-    \end{figure}}
   \newcounter{functionalitybox}
-  \newenvironment{functionalitybox}[2]{%
-    \refstepcounter{functionalitybox}%
-    \begin{tcolorbox}[float=htbp,
-      title={Functionality \thefunctionalitybox: #1},
-      colback=white,colframe=black,fonttitle=\bfseries,
-      fontupper=\footnotesize\raggedright]
+  \newenvironment{bossbox}[4]{% #1 counter, #2 name, #3 title, #4 label
+    \refstepcounter{#1}%
+    \begin{tcolorbox}[bossbox, title={#2 \csname the#1\endcsname: #3}]
     \setlist[enumerate]{nosep,leftmargin=*}%
-    \csname label\endcsname{#2}%
+    \csname label\endcsname{#4}%
   }{\end{tcolorbox}}
+  \newenvironment{protocolbox}[2]{\begin{bossbox}{protocolbox}{Protocol}{#1}{#2}}{\end{bossbox}}
+  \newenvironment{simulatorbox}[2]{\begin{bossbox}{simulatorbox}{Simulator}{#1}{#2}}{\end{bossbox}}
+  \newenvironment{functionalitybox}[2]{\begin{bossbox}{functionalitybox}{Functionality}{#1}{#2}}{\end{bossbox}}
+  \newenvironment{protocolsteps}{\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]}{\end{enumerate}}
   \crefname{protocolbox}{Protocol}{Protocols}
   \Crefname{protocolbox}{Protocol}{Protocols}
   \crefname{simulatorbox}{Simulator}{Simulators}

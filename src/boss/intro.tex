@@ -102,7 +102,6 @@ Our integrity requirements are that true supersharers cannot be able to keep the
 Our construction also maintains the privacy properties of the underlying messaging system for benign users.
 
 \paragraph{Protocol and participants.}
-
 Our construction works on top of any (encrypted) messaging service $\Fmsg$, specified in \cref{boss:fig:fmsg}, that allows many clients to send and receive messages.
 If a client wishes to use a moderation service, then our construction appends extra cryptographic \emph{tags} to outgoing messages, which are sent via the messaging service $\Fmsg$.
 
@@ -111,7 +110,6 @@ Our design allows moderation to be optional and also supports multiple distinct 
 Each message contains $k$ tags that encode identities on the forwarding graph (\cref{boss:fig:forwarding-example}), where $k$ denotes the longest forwarding depth supported. The source of a new message creates one tag with their own identity and several dummy tags. Forwarders replace a dummy tag with a real one, and then rerandomize the tags for unlinkability.
 
 \paragraph{Threat model.}
-
 Our construction uses two servers to process reports: specifically, to deduplicate report tags and calculate report tallies.
 Like prior works in the two-server model \cite{PoPETS:BelEsk24,NDSS:WXLYCJ26}, one server can be the moderator and the other can be the encrypted messaging platform, a regulator, or any other entity.
 Our construction provides malicious security against a corrupted server, withstands collusion between server and clients, and never reveals anything about unreported messages or parties.
