@@ -81,12 +81,12 @@ While it doesn't appear idea imposes any additional interesting challenges from 
 standpoint, it could be useful for some kinds of messaging platforms.
 
 \paragraph{Hiding message metadata.}
-Our FACTS system is certainly no more private than the underlying EEMS
+Our FACTS system is certainly no more private than the underlying E2EE messaging system
 which is being used to actually pass messages between users. In our analysis,
-we explicitly assumed that the EEMS leaks metadata on the sender and recipient of
+we explicitly assumed that the E2EE messaging system leaks metadata on the sender and recipient of
 each message, but not the contents.
 
-However, some existing EEMS attempt to also obscure this metadata in transmitting
+However, some existing E2EE messaging systems attempt to also obscure this metadata in transmitting
 messages, so that the server does not learn both sender and recipient of any
 message. This can trivially be accomplished by foregoing a central server and
 doing peer-to-peer communication (note that FACTS may still be useful as a central

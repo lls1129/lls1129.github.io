@@ -78,7 +78,7 @@ an initially-empty forwarding graph $G_{\tsid}$ and report list $\savedreports_{
   \item Ensure $\initialized_{\tsid} = \top$ and $\audited_{\tsid}$ is not set.
   \item Extract $\mathsf{moderators}$ from $\tsid = (\mathsf{moderators}, \nonce)$ and ensure $\mods = \mods_0$.
   \item Set $\audited_{\tsid} \gets \top$.
-  \item Set $\reportedclients$ to be the set of all clients whose report tally in $G_{\tsid}$ from $\savedreports_{\tsid}$ is at least $t$.
+  \item Set $\reportedclients$ to be the set of all clients whose complaint tally in $G_{\tsid}$ from $\savedreports_{\tsid}$ is at least $t$.
   \item For each $\mods_i \in \mathsf{moderators}$, output $(\auditresult, \reportedclients)$ to $\mods_i$.
 \end{enumerate}
 \end{protocolsteps}
@@ -169,7 +169,7 @@ and uses session id $\sid = (\mathsf{moderators}, \nonce)$.
   \item Let $R \gets \{(\mathsf{msgLabel}, \mathsf{trunc}) \ :\ 
     \report \in \reports
     \text{ and } (\report, \mathsf{msgLabel}, \mathsf{trunc}) \in \savedreports\}$.
-  \item Set $\reportedclients$ to be the set of all clients whose report tally from $R$ is at least $t$.
+  \item Set $\reportedclients$ to be the set of all clients whose complaint tally from $R$ is at least $t$.
   \item For each $\mods_i \in \mathsf{moderators}$, output $(\auditresult, \reportedclients)$ to $\mods_i$.
 \end{enumerate}
 \end{protocolsteps}

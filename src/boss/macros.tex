@@ -1,8 +1,8 @@
 % =========================================================
 % Macros for the BoSS chapter (Chapter "BoSS").
-% Loaded once from universalmacro.tex (PDF build). The same
-% definitions are mirrored in main.tex's \ifdefined\pandoc block
-% for the HTML build.
+% Loaded from universalmacro.tex, so both the PDF build and the
+% pandoc (HTML) build see these definitions. The boxed environments
+% at the end have a plain fallback for the HTML build.
 %
 % Names that already exist thesis-wide are NOT redefined here:
 %   \Sim \pk \sk \Enc \Dec \F \Z \mc \A \csecparam \tag
@@ -95,22 +95,7 @@
 \newcommand{\bossAudit}{\mathrm{Audit}}
 \newcommand{\Piboss}{\Pi_{\mathsf{BoSS}}}
 
-% ---- primitives, keys, and boxed environments ----
-
-\newcounter{protocolbox}
-\newenvironment{protocolbox}[2]{%
-  \begin{figure}[htbp]%
-  \refstepcounter{protocolbox}%
-  \begin{lrbox}{\protocolsavebox}%
-  \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
-  \footnotesize\raggedright
-  \setlist[enumerate]{nosep,leftmargin=*}%
-  \textbf{Protocol \theprotocolbox: #1}\csname label\endcsname{#2}\par\smallskip
-}{\par\end{minipage}\end{lrbox}%
-  \noindent\fbox{\usebox{\protocolsavebox}}%
-  \end{figure}}
-\newsavebox{\protocolsavebox}
-\newenvironment{protocolsteps}{\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]}{\end{enumerate}}
+% ---- primitives and keys ----
 
 \newcommand{\kem}{\mathsf{KEM}}
 \newcommand{\aead}{\mathsf{AEAD}}
@@ -148,37 +133,58 @@
 \newcommand{\reporting}{\mathrm{Reporting}}
 \newcommand{\followcorrupttags}{\mathrm{FollowCorruptTags}}
 
-\newcounter{simulatorbox}
-\newenvironment{simulatorbox}[2]{%
-  \begin{figure}[htbp]%
-  \refstepcounter{simulatorbox}%
-  \begin{lrbox}{\protocolsavebox}%
-  \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
-  \footnotesize\raggedright
-  \setlist[enumerate]{nosep,leftmargin=*}%
-  \textbf{Simulator \thesimulatorbox: #1}\csname label\endcsname{#2}\par\smallskip
-}{\par\end{minipage}\end{lrbox}%
-  \noindent\fbox{\usebox{\protocolsavebox}}%
-  \end{figure}}
-
-\newcounter{functionalitybox}
-\newenvironment{functionalitybox}[2]{%
-  \refstepcounter{functionalitybox}%
-  \begin{tcolorbox}[float=htbp,
-    title={Functionality \thefunctionalitybox: #1},
-    colback=white,colframe=black,fonttitle=\bfseries,
-    fontupper=\footnotesize\raggedright]
-  \setlist[enumerate]{nosep,leftmargin=*}%
-  \csname label\endcsname{#2}%
-}{\end{tcolorbox}}
-
 \newcommand{\Pisys}{\Pi_{\mathsf{SYS}}}
-\crefname{protocolbox}{Protocol}{Protocols}
-\Crefname{protocolbox}{Protocol}{Protocols}
-\crefname{simulatorbox}{Simulator}{Simulators}
-\Crefname{simulatorbox}{Simulator}{Simulators}
-\crefname{functionalitybox}{Functionality}{Functionalities}
-\Crefname{functionalitybox}{Functionality}{Functionalities}
 
-% ---- figure/table helpers used in the experiments ----
-\providecommand{\fitwidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+% ---- boxed environments ----
+\ifdefined\pandoc
+  % HTML build: plain, non-floating versions that pandoc can parse.
+  \newenvironment{protocolbox}[2]{\par\noindent\textbf{Protocol: #1}\label{#2}\par}{\par}
+  \newenvironment{simulatorbox}[2]{\par\noindent\textbf{Simulator: #1}\label{#2}\par}{\par}
+  \newenvironment{functionalitybox}[2]{\par\noindent\textbf{Functionality: #1}\label{#2}\par}{\par}
+  \newenvironment{protocolsteps}{\begin{enumerate}}{\end{enumerate}}
+  \newcommand{\fitwidth}[1]{#1}
+\else
+  \newcounter{protocolbox}
+  \newenvironment{protocolbox}[2]{%
+    \begin{figure}[htbp]%
+    \refstepcounter{protocolbox}%
+    \begin{lrbox}{\protocolsavebox}%
+    \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
+    \footnotesize\raggedright
+    \setlist[enumerate]{nosep,leftmargin=*}%
+    \textbf{Protocol \theprotocolbox: #1}\csname label\endcsname{#2}\par\smallskip
+  }{\par\end{minipage}\end{lrbox}%
+    \noindent\fbox{\usebox{\protocolsavebox}}%
+    \end{figure}}
+  \newsavebox{\protocolsavebox}
+  \newenvironment{protocolsteps}{\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]}{\end{enumerate}}
+  \newcounter{simulatorbox}
+  \newenvironment{simulatorbox}[2]{%
+    \begin{figure}[htbp]%
+    \refstepcounter{simulatorbox}%
+    \begin{lrbox}{\protocolsavebox}%
+    \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
+    \footnotesize\raggedright
+    \setlist[enumerate]{nosep,leftmargin=*}%
+    \textbf{Simulator \thesimulatorbox: #1}\csname label\endcsname{#2}\par\smallskip
+  }{\par\end{minipage}\end{lrbox}%
+    \noindent\fbox{\usebox{\protocolsavebox}}%
+    \end{figure}}
+  \newcounter{functionalitybox}
+  \newenvironment{functionalitybox}[2]{%
+    \refstepcounter{functionalitybox}%
+    \begin{tcolorbox}[float=htbp,
+      title={Functionality \thefunctionalitybox: #1},
+      colback=white,colframe=black,fonttitle=\bfseries,
+      fontupper=\footnotesize\raggedright]
+    \setlist[enumerate]{nosep,leftmargin=*}%
+    \csname label\endcsname{#2}%
+  }{\end{tcolorbox}}
+  \crefname{protocolbox}{Protocol}{Protocols}
+  \Crefname{protocolbox}{Protocol}{Protocols}
+  \crefname{simulatorbox}{Simulator}{Simulators}
+  \Crefname{simulatorbox}{Simulator}{Simulators}
+  \crefname{functionalitybox}{Functionality}{Functionalities}
+  \Crefname{functionalitybox}{Functionality}{Functionalities}
+  \providecommand{\fitwidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+\fi

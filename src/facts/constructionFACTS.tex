@@ -1,8 +1,8 @@
 \subsection{Instantiating FACTS}\label{sec:construction}
-We are now ready to present our construction of FACTS.  This construction is based on the collaborative counting Bloom filter (CCBF) data structure presented in Section~\ref{sec:ccbf} to obliviously count the number of complaints on each message.  It uses an underlying EEMS for sending end-to-end encrypted messages between users.
+We are now ready to present our construction of FACTS.  This construction is based on the collaborative counting Bloom filter (CCBF) data structure presented in Section~\ref{sec:ccbf} to obliviously count the number of complaints on each message.  It uses an underlying E2EE messaging system for sending end-to-end encrypted messages between users.
 
 \paragraph{Setup:}
-The setup procedure for FACTS first sets up the underlying end-to-end encrypted messaging system (EEMS).  For simplicity, we assume that there is a fixed number $c$ of users using the system.  Setup  generates all necessary keys for the server $S$ and all $c$ users and distributes the keys.  We note that if the messaging system is already setup, FACTS can simply leverage this for communication.  Additionally, the server initializes an empty CCBF data structure.
+The setup procedure for FACTS first sets up the underlying E2EE messaging system.  For simplicity, we assume that there is a fixed number $c$ of users using the system.  Setup  generates all necessary keys for the server $S$ and all $c$ users and distributes the keys.  We note that if the messaging system is already setup, FACTS can simply leverage this for communication.  Additionally, the server initializes an empty CCBF data structure.
 
 \paragraph{Sending and receiving messages:}
 We now describe how FACTS originates, forwards, and verifies messages.

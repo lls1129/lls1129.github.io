@@ -17,13 +17,13 @@ which
 greatly improves
 communication privacy but also explicitly prevents a moderator from reading messages. Ergo, encrypted messengers need a different way \cite{pfefferkorn2022content,PoPETS:SchMay23} to report unwanted content and reveal serial (re)posters of unwanted content.
 
-This paper and many prior works take a crowdsourcing approach in which a recipient, who can see the message, can choose to report it as unwanted content.
+This chapter, like FACTS (\Cref{sec:facts}) and many other prior works, takes a crowdsourcing approach in which a recipient, who can see the message, can choose to report it as unwanted content.
 Most prior works study the setting of targeted abusive or harassing messages, in which the reporter explicitly seeks personal assistance to deal with abuse.
 As a result, these systems only require a \emph{single} report for the moderator to learn the message contents and the identity of the sender \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b}, original source \cite{CCS:PeaEskBon21,USENIX:IssAlhVar22}, or everyone in the forwarding graph \cite{CCS:TyaMieRis19,ESORICS:KenTanWu22}.
 
 In cases of unwanted content, by contrast, we can strive for even stronger privacy by providing less information to the moderator, concretely by revealing information only after a large \emph{threshold} of reports have been received.
 Prior threshold reporting schemes are designed to reveal the
-original source of messages that have gone viral and received many reports \cite{NDSS:LRTY22,PoPETS:BelEsk24,EPRINT:BGHJK25}.
+original source of messages that have gone viral and received many complaints, including FACTS (\Cref{sec:facts}) and \cite{PoPETS:BelEsk24,EPRINT:BGHJK25}.
 Source tracking is most useful when originators propagate unwanted content to a large audience.
 
 \paragraph{Viral supersharers.}
@@ -79,23 +79,23 @@ Additionally, Vosoughi et al.~\cite{vosoughi2018spread} find that ``falsehood re
 
  
 \end{tikzpicture}
-\caption{Example of message forwarding. Nodes denote clients and arrow labels show a simplified depiction of the tags (e.g., $\alicetag{1}$, $\alicetag{2}$, and $\alicetag{3}$ identify Alice). If Dana and Doug report their tags (shown in red), then this adds 2 to Bob's tally and 1 to Alice's tally. This rule thwarts sybil attacks: if malicious Eve forwards to her sybils Evan, Evel, and Evie and they all report, then we only add 1 to Alice's tally.}
+\caption{Example of message forwarding. Nodes denote clients and arrow labels show a simplified depiction of the tags (e.g., $\alicetag{1}$, $\alicetag{2}$, and $\alicetag{3}$ identify Alice). If Dana and Doug complain about the message (shown in red), then this adds 2 to Bob's tally and 1 to Alice's tally. This rule thwarts sybil attacks: if malicious Eve forwards to her sybils Evan, Evel, and Evie and they all complain, then we only add 1 to Alice's tally.}
 \label{boss:fig:forwarding-example}
 \end{figure}
 
 \paragraph{Threshold reporting of supersharers.}
-Hence, this work initiates the study of a new kind of threshold reporting mechanism---one that \emph{identifies repeated sharers of content that is later reported}.
-Concretely, a content moderator specifies a threshold $t$, and a party $P$'s identity is revealed to the moderator if and only if $t$ or more (immediate or downstream) recipients of $P$'s messages later report them. % as unwanted content.
+Hence, this chapter initiates the study of a new kind of threshold reporting mechanism---one that \emph{identifies repeated sharers of content that is later reported}.
+Concretely, a content moderator specifies a threshold $t$, and a party $P$'s identity is revealed to the moderator if and only if $t$ or more (immediate or downstream) recipients of $P$'s messages later complain about them. % as unwanted content.
 
-We emphasize that \emph{messages} are reported by recipients as unwanted, whereas \emph{identities} are revealed to the moderator as supersharers.
-Indeed, we never reveal message contents to the moderator, though this work could be combined with known methods to do so if desired \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b,CCS:PeaEskBon21,USENIX:IssAlhVar22}.
+We emphasize that \emph{messages} are complained about by recipients as unwanted, whereas \emph{identities} are revealed to the moderator as supersharers.
+Indeed, we never reveal message contents to the moderator, though this construction could be combined with known methods to do so if desired \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b,CCS:PeaEskBon21,USENIX:IssAlhVar22}.
 Note that our supersharer reporting is fundamentally different and more privacy-preserving than 
 impact tracing \cite{NDSS:WXLCYMD25}, which reveals the sharers of a single reported message.
 
 Some care is required to define this threshold reporting mechanism in a way that is not game-able.
-First, the report tally for a party $P$ is incremented both by multiple reports by recipients of the same message and by reports on different messages. This rule stops a supersharer from evading our threshold by originating new messages for each recipient.
+First, the complaint tally for a party $P$ is incremented both by multiple reports by recipients of the same message and by reports on different messages. This rule stops a supersharer from evading our threshold by originating new messages for each recipient.
 Second, the tally for a party $P$ is only incremented once if there are multiple reports from the same subtree rooted at a single recipient.
-This rule ensures that receivers cannot run a sybil attack to game the report count, as shown in \cref{boss:fig:forwarding-example}.
+This rule ensures that receivers cannot run a sybil attack to game the complaint count, as shown in \cref{boss:fig:forwarding-example}.
 
 We also desire the usual security guarantees of reporting for encrypted messengers.
 Our integrity requirements are that true supersharers cannot be able to keep their identity hidden or cast blame on others. Our confidentiality requirement is that the moderator cannot learn the identity of benign accounts who shared no or few pieces of unwanted content.
@@ -125,7 +125,7 @@ In particular, because the tally is calculated per account, supersharer reportin
 We note that in practice, encrypted messaging services like Signal and WhatsApp require a telephone number during registration \cite{signal-register,whatsapp-register} in order to limit new account creation.
 
 \paragraph{Contributions.}
-In summary, we make three contributions.
+In summary, this chapter makes three contributions.
 \begin{itemize}
 \item We formally specify the correctness and security requirements of supersharer complaint tracking ($\Ftrack$, \cref{boss:func:track}) and of an encrypted messaging system with 
 supersharer moderation ($\Fsys$, \cref{boss:fig:fsys})

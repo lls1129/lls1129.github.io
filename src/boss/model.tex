@@ -50,7 +50,7 @@ to the moderators along with a truncation bound $\mathsf{trunc}$), the \textbf{a
 over all $(e, \mathsf{trunc}) \in R$, of the forwarding path of $e$ truncated to length $\mathsf{trunc}$.
 
 For a given reporting set $R \subseteq E \times \mathbb{N}$, and a particular client $u\in V$, the
-\textbf{report tally} of $u$ is defined as the out-degree of node $u$ in the
+\textbf{complaint tally} of $u$ is defined as the out-degree of node $u$ in the
 audit subgraph induced by $R$.
 
 \subsection{Security goals and ideal functionalities}
@@ -94,7 +94,7 @@ of an ideal functionality with a trusted third party, then to present
 actual protocols which do not have any such trusted third party, but whose
 execution is indistinguishable from the ideal one by any outside observer.
 
-We provide more detail on the SUC model in the Supplementary Material (\Cref{boss:app:suc-description}) in our repository \cite{anonymous-repo}.
+We provide more detail on the SUC model in \Cref{boss:app:suc-description}.
 
 \subsubsection{$\Fsys$ for high-level messaging with multiple tracking communities}
 
@@ -109,7 +109,7 @@ said standards;
 for instance, there could be a ``no politics'' community, a ``cat memes only'' community,
 and a ``only factual news stories'' community, each operating independently.
 The rules governing when a message should be \emph{reported} as violating standards, or what should happen when a
-certain community member has accumulated too many verified reports, are intentionally outside the scope
+certain community member has accumulated too many verified complaints, are intentionally outside the scope
 of our technical definitions.
 
 In our formal definition, these tracking communities are defined by a list of \emph{moderators},
@@ -118,7 +118,7 @@ send and receive messages tagged for this community.
 Note that the moderator(s) are not
 actually performing content moderation in the usual sense, as they (according to the privacy properties
 we will prove) do not learn anything about the contents of messages or even metadata on
-message senders and receivers, until a sender passes a pre-defined \emph{threshold} of distinct reports.
+message senders and receivers, until a sender passes a pre-defined \emph{threshold} of distinct complaints.
 In this sense, the moderator role is essentially one of bookkeeping rather than censorship.
 The decentralized nature of our construction means that the moderation bookkeeping task
 could be run by the messaging platform itself, or by any other normal user or users.
@@ -127,7 +127,7 @@ Each message sent in our system will be marked with a set of zero or more tracki
 in which that message is tagged. Seeing a message is tagged with, say, the
 ``only cat memes'' tracker, assures the recipient that the message's originator and all forwarders
 so far have agreed this message is appropriate for this community. If the recipient decides
-to report the message as inappropriate, the reporting tallies for all those forwarders are (obliviously)
+to complain about the message as inappropriate, the complaint tallies for all those forwarders are (obliviously)
 incremented.
 
 The entire functionality models a single ``epoch'', at the end of which the moderators run an
@@ -166,7 +166,7 @@ Note that we do \emph{not} say anything about what the moderators should do with
 they learn during an audit. Depending on the context and community preferences, some reasonable choices
 could be to publicize these parties, to throttle their sending privileges on the messaging platform,
 or to simply exclude them from this community in future. We treat these decisions as out of scope for
-the current paper, choosing instead to focus on how to provide such capabilities securely and
+this chapter, choosing instead to focus on how to provide such capabilities securely and
 respecting the privacy of other users.
 
 \subsubsection{Tracking system}
@@ -192,7 +192,7 @@ That is, by outputting message labels to the environment,
 we maintain full flexibility in how a message label is actually transmitted from sender
 to recipient, and our privacy guarantees hold even if they are made public.
 
-Reports are treated similarly: when a client wishes to report a message that they
+Reports are treated similarly: when a client wishes to complain about a message that they
 received, the $\Ftrack$ protocol simply outputs a report string. No matter how $\Z$ sends this report
 to the first moderator $\mods_0$, if it makes it there intact,
 then it will be included in the audit at the end of the epoch.

@@ -7,9 +7,9 @@ The BoSS protocol assumes two non-colluding moderators who work together to enab
 The protocol proceeds in epochs, where reports are evaluated by the end of the current epoch.
 In this section, we describe the procedures for a single epoch.
 
-At a high level: each epoch begins with the moderators creating a threshold signature scheme and a shared KEM (\S \ref{boss:sub:moderator}) and each client registering with the moderators (\S \ref{boss:sub:client-registration}).
-Each received message contains metadata that encodes the identity of prior senders (\S \ref{boss:sub:message-structure}).
-Senders of original and forwarded messages append new metadata, albeit in different ways (\S \ref{boss:sub:sending}) after first checking that the metadata for messages they receive is valid (\S \ref{boss:sub:check}).  Clients can then report received messages as unwanted content (\S \ref{boss:sub:report}) and, at the end of the epoch, the moderators can use these reports to securely identify clients who have received more than a threshold of reports (\S \ref{boss:sub:audit}).
+At a high level: each epoch begins with the moderators creating a threshold signature scheme and a shared KEM (\Cref{boss:sub:moderator}) and each client registering with the moderators (\Cref{boss:sub:client-registration}).
+Each received message contains metadata that encodes the identity of prior senders (\Cref{boss:sub:message-structure}).
+Senders of original and forwarded messages append new metadata, albeit in different ways (\Cref{boss:sub:sending}) after first checking that the metadata for messages they receive is valid (\Cref{boss:sub:check}).  Clients can then complain about received messages as unwanted content (\Cref{boss:sub:report}) and, at the end of the epoch, the moderators can use these reports to securely identify clients who have received more than a threshold of reports (\Cref{boss:sub:audit}).
 
 \subsubsection{Moderator setup}
 \label{boss:sub:moderator}

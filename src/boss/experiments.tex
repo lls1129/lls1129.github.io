@@ -9,7 +9,7 @@ California and Washington, DC, respectively. An epoch of 1 million tags, which i
 \subsubsection{Implementation and parameters}
 \label{boss:sec:impl}\label{boss:sec:params}
 
-We implemented both the BoSS client and server. Code, raw measurements, scripts that reproduce every experiment, and our supplementary material are available at \cite{anonymous-repo}.
+We implemented both the BoSS client and server. Code, raw measurements, and scripts that reproduce every experiment are available at \cite{anonymous-repo}.
 
 In our implementation, the two moderators run a malicious secure two-party computation using MASCOT in MP-SPDZ. We measure its two components separately: \emph{tag validation}, which decrypts each report and verifies its tags, and \emph{threshold tag aggregation}, which runs once per epoch over the tags of all reports; \emph{end to end} refers to the two together. The client is a Rust library on top of \texttt{libsignal} that implements originating, receiving, forwarding and reporting a message; it reproduces the moderators' reference test vectors bit for bit, matching the servers' data formats exactly. 
 
@@ -25,7 +25,7 @@ Parameter & Value \\
 \midrule
 Recovery threshold $t$         & 10 distinct tags \\
 Chain length                   & 10 tags per report \\
-Complaints per epoch           & ${\le}\,2.1\cdot10^5$ (measured) \\
+Complaints (reports) per epoch           & ${\le}\,2.1\cdot10^5$ (measured) \\
 Tags per epoch $N$             & ${\le}\,2^{21}$ (measured) \\
 Statistical security $\kappa$  & 40 \\
 Message body (baseline)        & 2\,KB \\
@@ -72,7 +72,7 @@ Cost        & \$7.30 / hr / server (\texttt{r7a.24xlarge}, on demand) \\
 \subsubsection{Server results}
 \label{boss:sec:server-results}
 
-Our main feasibility result is that an epoch of $N=10^6$ tags is processed online in $549$\,s (${\sim}9.1$\,min) on a LAN, $699$\,s (${\sim}11.7$\,min) at $30$\,ms RTT and $859$\,s (${\sim}14.3$\,min) at $60$\,ms, for $\$2.2$ to $\$3.5$ of computation on two servers. Figure~\ref{boss:fig:scaling} plots the times at $0$ and $60$\,ms and Figure~\ref{boss:fig:comm} the communication; plots with all three round-trip latency times and the full table of results are in the Supplementary Material \cite{anonymous-repo}.
+Our main feasibility result is that an epoch of $N=10^6$ tags is processed online in $549$\,s (${\sim}9.1$\,min) on a LAN, $699$\,s (${\sim}11.7$\,min) at $30$\,ms RTT and $859$\,s (${\sim}14.3$\,min) at $60$\,ms, for $\$2.2$ to $\$3.5$ of computation on two servers. Figure~\ref{boss:fig:scaling} plots the times at $0$ and $60$\,ms and Figure~\ref{boss:fig:comm} the communication; plots with all three round-trip latency times and the full table of results are in \Cref{boss:app:experiments}.
 
 \paragraph{Time.}
 With a small number of tags, network latency dominates the run time. At $10^6$ tags, tag validation takes only $25\,\%$ longer between the LAN and $60$\,ms, whereas threshold tag aggregation, which needs more than twice as many rounds, almost doubles the run time from $249$ to $485$\,s. 
@@ -86,7 +86,7 @@ Our results suggest that the server-side online computation of BoSS is practical
 \begin{figure*}[!t]\centering
 \begin{minipage}[t]{0.485\textwidth}\centering
 \includegraphics[width=\linewidth]{src/boss/exp_plots/sweep_time_rtt0_60.pdf}
-\caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), and $60$\,ms (across the country). End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags. The full plots, with a round-trip time of $0$, $30$ and $60$\,ms, are in the supplementary material \cite{anonymous-repo}.}
+\caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), and $60$\,ms (across the country). End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags. The full plots, with a round-trip time of $0$, $30$ and $60$\,ms, are in \Cref{boss:fig:scaling-full}.}
 \label{boss:fig:scaling}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}\centering
