@@ -150,9 +150,9 @@ In BoSS, a client who originates or forwards a message must create a message lab
   \item A final, unencrypted, \emph{stamp} -- used to validate the received message before forwarding.
 \end{itemize}
 
-\begin{figure*}[t]
+\begin{figure}[!tb]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fitwidth{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
   \filldraw[fill=blue!7,draw=black,rounded corners=3pt]
     (1,0) rectangle (15,3.6);
   \node[anchor=west] at (1.2,3.23)
@@ -174,11 +174,11 @@ In BoSS, a client who originates or forwards a message must create a message lab
       \bigl(c_{\kem,a},\ \nonce_a,\
       \sigma_{\mathsf{edge},a},\ \spk_a,\ \sigma_{\spk_a}\bigr)$};
 
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{
 Recursive structure of one real tag in BoSS (three encryption layers shown).
 \label{boss:fig:recursive-single-tag}}
-\end{figure*}
+\end{figure}
 
 \paragraph{Tag plaintext.}
 The key cryptographic element of message labels (and reports, as we will

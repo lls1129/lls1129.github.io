@@ -19,9 +19,9 @@ Table~\ref{boss:tab:params} lists the protocol and the workload parameters. Figu
 
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\fitwidth{\begin{tabular}{l l}
+\begin{tabular}{@{}p{0.34\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.66\linewidth-2\tabcolsep\relax}@{}}
 \toprule
-Parameter & Value \\
+\textbf{Parameter} & \textbf{Value} \\
 \midrule
 Recovery threshold $t$         & 10 distinct tags \\
 Chain length                   & 10 tags per report \\
@@ -37,9 +37,27 @@ Tag KEM                        & Diffie--Hellman in the tag group \\
 Tag AEAD                       & Poseidon, $t{=}12$, $R_F{=}8$, $R_P{=}57$ \\
 Label (sender to recipient)    & X25519 $+$ AES-256-GCM; Ed25519 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Protocol and workload parameters.}
 \label{boss:tab:params}
+
+\bigskip
+\footnotesize
+\begin{tabular}{@{}p{0.34\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.66\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Component} & \textbf{Setting} \\
+\midrule
+Machine     & AWS \texttt{r7a.48xlarge}, $2\times96$ cores (AMD EPYC 9R14), up to 3.7\,GHz \\
+Per server  & one socket: 96 cores, 768\,GiB \\
+Peak memory & at $10^6$ tags, per server: ${\sim}620$\,GiB (validation), ${\sim}160$\,GiB (aggregation) \\
+Framework   & MP-SPDZ 0.4.3 (MASCOT) \\
+Latency     & loopback with \texttt{tc netem}; RTT $0$ (LAN), $30$ and $60$\,ms \\
+Bandwidth   & not limited; peak ${\sim}13$\,Gbit/s (a $37.5$\,Gbit/s cap changes nothing) \\
+Cost        & \$7.30 / hr / server (\texttt{r7a.24xlarge}, on demand) \\
+\bottomrule
+\end{tabular}
+\caption{Server hardware and network. One AWS host simulates both servers, one socket each.}
+\label{boss:tab:specs}
 \end{table}
 
 \subsubsection{Experimental setup}
@@ -50,24 +68,6 @@ For the server experiments, a single AWS host simulates both servers over a loop
 The client experiments run \texttt{libsignal} on a laptop (Apple M1) in two settings: 4 threads, one per performance core of the M1, and 2 threads with the clock frequency limited to $3.0$\,GHz as an estimate of an iPhone~12, whose A14 has two performance cores of the same design at $3.0$\,GHz rather than $3.2$\,GHz.
 
 Computation times are Criterion medians over $50$ to $100$ samples. The time to send $B$ bytes is modeled as $T_{\mathrm{net}} = L + 8B/R_{\mathrm{up}} + 8B/R_{\mathrm{down}}$: one path latency $L$ for the two legs of a store-and-forward delivery, plus the transfer at the uplink and downlink rates. The default profile is 5G: $L=44$\,ms, $13.57$\,Mbps up and $309.41$\,Mbps down, as Ookla reports for T-Mobile US in the second half of 2025~\cite{ookla2025h2}. The 4G LTE profile is $L=58$\,ms, $20$\,Mbps up and $50$\,Mbps down~\cite{narayanan2020firstlook}. We also measure deliveries through a relay that emulates these profiles (Section~\ref{boss:sec:client-results}).
-
-\begin{table}[!tb]\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\fitwidth{\begin{tabular}{@{}l p{6.3cm}@{}}
-\toprule
-Machine     & AWS \texttt{r7a.48xlarge}, $2\times96$ cores (AMD EPYC 9R14), up to 3.7\,GHz \\
-Per server  & one socket: 96 cores, 768\,GiB \\
-Peak memory & at $10^6$ tags, per server: ${\sim}620$\,GiB (validation), ${\sim}160$\,GiB (aggregation) \\
-Framework   & MP-SPDZ 0.4.3 (MASCOT) \\
-Latency     & loopback with \texttt{tc netem}; RTT $0$ (LAN), $30$ and $60$\,ms \\
-Bandwidth   & not limited; peak ${\sim}13$\,Gbit/s (a $37.5$\,Gbit/s cap changes nothing) \\
-Cost        & \$7.30 / hr / server (\texttt{r7a.24xlarge}, on demand) \\
-\bottomrule
-\end{tabular}}
-\caption{Server hardware and network. One AWS host simulates both servers, one socket each.}
-\label{boss:tab:specs}
-\end{table}
 
 \subsubsection{Server results}
 \label{boss:sec:server-results}
