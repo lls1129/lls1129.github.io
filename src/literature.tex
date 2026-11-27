@@ -1,6 +1,7 @@
 \section{Literature Review}
+\label{sec:literature}
 
-This section surveys existing literature relevant to the two primary lines of work. First, we discuss the foundational cryptographic primitives and protocols for \textbf{Secure Search, Secure Sampling, and Privacy-Preserving Set Similarity}. Second, we review the literature relevant to our specific application in accountability systems of end-to-end encrypted messaging systems, \textbf{FACTS}.
+This section surveys existing literature relevant to the two primary lines of work. First, we discuss the foundational cryptographic primitives and protocols for \textbf{Secure Search, Secure Sampling, and Privacy-Preserving Set Similarity}. Second, we review the literature relevant to our application to accountability in end-to-end encrypted messaging, \textbf{FACTS} and \textbf{BoSS}.
 
 % --- LINE OF WORK 1 ---
 \subsection{Line 1: Secure Search, Sampling, and Similarity}
@@ -58,11 +59,20 @@ Secure approximation studies what functions can be securely approximated without
 Property-preserving hash (PPH) compresses large inputs into short digests enabling computation of a property from the digests alone, and adversarially robust PPH further requires correctness even when inputs are adaptively chosen after the hash is fixed~\cite{itcs:BoyLavVai19,EC:FleSim21,EC:FleLarSim22,C:HLTW22}. Related work on robust sketching similarly studies sketches that remain accurate under adaptive inputs~\cite{ITCS:ACSS23,JACM:BJWY22}. These works focus on robustness to adversarial inputs, whereas our focus is on privacy when the adversary additionally sees the hash functions or sketch randomness.
 
 % --- LINE OF WORK 2 ---
-\subsection{Line 2: FACTS (Forwarding Accountability in End-to-End Encrypted Messaging Platforms)}
-Our second line of work shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems.
+\subsection{Line 2: Accountability in End-to-End Encrypted Messaging (FACTS and BoSS)}
+Our second line of work shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems. FACTS (\Cref{sec:facts-chapter}) reveals the originator of a viral, widely complained-about message, and BoSS (\Cref{sec:boss}) reveals the users who repeatedly spread such messages.
 
 \paragraph{Message Franking.}
-The prevailing approach for reporting malicious messages is \emph{message franking}~\cite{C:DGRW18, C:TGLMR19, C:GruLuRis17}. This technique allows a recipient to cryptographically prove the identity of the sender. However, message franking is limited to identifying the \emph{immediate} sender and cannot trace the original source in a forwarding chain. Furthermore, it does not provide threshold guarantees to prevent unmasking users based on a single complaint.
+The prevailing approach for reporting malicious messages is \emph{message franking}~\cite{C:DGRW18, C:TGLMR19, C:GruLuRis17}. This technique allows a recipient to cryptographically prove the identity of the sender. However, message franking is limited to identifying the \emph{immediate} sender and cannot trace the original source in a forwarding chain. Furthermore, it does not provide threshold guarantees to prevent unmasking users based on a single complaint. Extensions support anonymous communication networks~\cite{C:TGLMR19,USENIX:Eskandarian24,NDSS:GrePieEsk25}, but still reveal the sender after a single report.
+
+\paragraph{Traceback and source tracking.}
+Traceback schemes follow some or all of the forwarding graph of a reported message to find its original source~\cite{CCS:TyaMieRis19,CCS:PeaEskBon21,EC:BGJP23}, and some combine tracing with anonymity~\cite{USENIX:IssAlhVar22,ESORICS:KenTanWu22}. Impact tracing~\cite{NDSS:WXLCYMD25} instead reveals the users who shared a single reported message. All of these act on a single report, so a single complaint suffices to reveal a user's identity.
+
+\paragraph{Threshold complaints.}
+FACTS introduced the threshold approach in the single-server setting: an originator is revealed only after many users complain. Bell and Eskandarian~\cite{PoPETS:BelEsk24} study threshold reporting with multiple servers, and Branco et al.~\cite{EPRINT:BGHJK25} give a further construction. Like heavy-hitter protocols~\cite{SP:BBCGI21,CCS:DSQGLH22}, these works reveal only items reported by many users, but all of them reveal a message's contents and its original source. BoSS instead reveals the users who spread complained-about content, which requires both a new definition and new encodings of the forwarding history.
+
+\paragraph{Supersharers in social networks.}
+Empirical studies of open social networks show that a small group of highly active users spreads a large share of unwanted content~\cite{ICWSM:CLRTT18,SCIENCE:BSG24,vosoughi2018spread,ICWSM:TsuWat23}, and that WhatsApp is also the target of campaigns of low-credibility content~\cite{ICWSM:GarEck17,WWW:MKNKH19,CSCW:PJAB22}. These findings motivate the focus of BoSS on spreaders rather than authors.
 
 \paragraph{Scalable Oblivious Data Structures.}
 FACTS requires scalable oblivious storage to track complaints. While multi-client ORAM protocols exist~\cite{maffei-msmcoram,concuroram,MOSE}, they do not yet scale to the millions of users required for messaging applications. Similarly, oblivious counters~\cite{EC:KatMyeOst01, FC:GohGol05} generally focus on exact counting or complex operations, lacking the specific compression traits of the collaborative counting Bloom filter (CCBF) we utilize. More generally, oblivious data structures~\cite{CCS:WNLCSS14, AC:KelSch14, SP:Shi20} enable higher-level oblivious operations over encrypted data, but do not directly provide the compression needed to store and update complaint tallies at large scale.
