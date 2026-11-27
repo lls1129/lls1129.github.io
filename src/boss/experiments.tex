@@ -84,13 +84,13 @@ The amount of data transfer is independent of network latency. A server sends $3
 Our results suggest that the server-side online computation of BoSS is practical in both time and cost. It is feasible for a commercial messaging service to operate. Two commodity servers which are comparable to our experimental setup could process one million tags in under fifteen minutes of online computation even when they sit in different regions (across the country), at an estimate cost below $\$4$. Time and communication grow almost linearly, and the largest epoch we measured, two million tags, completes in $18$ to $25$ minutes. The communication cost is substantial: servers transfer about $3$\,MB per report. In total the cost is about $\$12$ per epoch for one million tags between two availability zones, this gives an estimation of server's total online cost about $\$16$ per epoch. 
 
 \begin{figure}[!tb]\centering
-\includegraphics[width=0.85\textwidth]{src/boss/exp_plots/sweep_time.pdf}
+\includegraphics[width=\textwidth]{src/boss/exp_plots/sweep_time.pdf}
 \caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), $30$ (same region) and $60$\,ms (across the country). End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags.}
 \label{boss:fig:scaling}
 \end{figure}
 
 \begin{figure}[!tb]\centering
-\includegraphics[width=0.75\textwidth]{src/boss/exp_plots/sweep_traffic.pdf}
+\includegraphics[width=0.85\textwidth]{src/boss/exp_plots/sweep_traffic.pdf}
 \caption{Data sent by one server versus the number of tags $N$; it is the same at every latency.}
 \label{boss:fig:comm}
 \end{figure}
@@ -140,33 +140,19 @@ We use group sharing for curve points with group based MAC in the same group, as
 A data-oblivious sorting network needs $O(N\log^2 N)$ secure comparisons, about $4\times10^8$ at $N=10^6$. We shuffle the records obliviously first and open the comparison outcomes of an ordinary quicksort; this costs $O(N\log N)\approx2\times10^7$ comparisons in expectation.
 
 \begin{figure}[!tb]\centering
-\includegraphics[width=0.8\textwidth]{src/boss/exp_plots/sending_5g_with_4g.pdf}
+\includegraphics[width=\textwidth]{src/boss/exp_plots/sending_5g_with_4g.pdf}
 \caption{Time of each client operation including sending, over 5G and
 4G LTE.}
 \label{boss:fig:client-sending}
 
 \medskip
-\includegraphics[width=0.8\textwidth]{src/boss/exp_plots/data_sent.pdf}
+\includegraphics[width=\textwidth]{src/boss/exp_plots/data_sent.pdf}
 \caption{Bytes on the wire of a bare Signal message, a message with its
 label, and a report.}
 \label{boss:fig:client-data}
 \end{figure}
 
-\subsubsection{Client results}
-\label{boss:sec:client-results}
-
-\Cref{boss:fig:client-sending} shows the time of each client operation including sending, and \Cref{boss:tab:client-results} gives the computation, the total with the modeled sending time and the measured delivery between two clients for each operation.
-\Cref{boss:fig:client-data} shows the size of each message type, and \Cref{boss:tab:wire} breaks the label down by field.
-
-Receiving and verifying a message costs $0.59$\,ms on both MacBook M1 and in the iPhone~12 setting.  Sending costs $2.05$\,ms on the MacBook M1 and $3.35$\,ms in the iPhone~12 setting, the same for a new message and a forward, because both wrap nine tags, real or dummy. Building a report costs $1.15$\,ms on Macbook M1 and $1.80$\,ms in the iPhone~12 setting.
-
-Over 5G, sending a message with its label takes $50.2$\,ms on the MacBook M1 against $45.4$\,ms for a bare Signal message: $+4.8$\,ms ($11\,\%$), of which $2.0$\,ms is computation and $2.8$\,ms the transfer of the $4.6$\,KB label. In the iPhone~12 setting it takes $51.5$\,ms, $+6.1$\,ms or $13\,\%$. The label's own encryption and signatures take $0.10$\,ms to send, $0.14$\,ms to receive and cost $208$\,B data transfer. 
-
-\paragraph{Validating the network model.}
-To check whether the model captures the overhead of our implementation, we also measure delivery times over an emulated network: a sender thread and a receiver thread joined by a kernel TCP socket, with a relay between them that holds every message for the path latency plus its transfer time. A delivery runs from the start of the sender's computation to the end of the recipient's checks; we take the
-median of 40 per path. The model, which is the computation plus the modeled sending time, plus the recipient's $0.59$\,ms for a send, agrees with the measured deliveries to within $0.2$--$0.5$\,ms over 5G and $0.4$--$2.9$\,ms over 4G LTE. The 4G LTE profile is measured in a separate session. The measured overhead of a forwarded message over the baseline is $1.12\times$ ($+5.5$\,ms) on 5G and $1.10\times$ ($+6.1$\,ms) on 4G LTE.
-
-\begin{table}[!tb]\centering
+\begin{table}[!tbp]\centering
 
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -199,9 +185,8 @@ Delivery is measured through the emulated link (median of 40) and, for the
 send rows, includes the recipient's receive and verify. 4G is the 4G LTE
 profile.}
 \label{boss:tab:client-results}
-\end{table}
 
-\begin{table}[!tb]\centering
+\bigskip
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \fitwidth{\begin{tabular}{l r l}
@@ -228,5 +213,19 @@ Report                      & 4{,}448\,B & 139 elements \\
 travels next to the message body inside one Signal message.}
 \label{boss:tab:wire}
 \end{table}
+
+\subsubsection{Client results}
+\label{boss:sec:client-results}
+
+\Cref{boss:fig:client-sending} shows the time of each client operation including sending, and \Cref{boss:tab:client-results} gives the computation, the total with the modeled sending time and the measured delivery between two clients for each operation.
+\Cref{boss:fig:client-data} shows the size of each message type, and \Cref{boss:tab:wire} breaks the label down by field.
+
+Receiving and verifying a message costs $0.59$\,ms on both MacBook M1 and in the iPhone~12 setting.  Sending costs $2.05$\,ms on the MacBook M1 and $3.35$\,ms in the iPhone~12 setting, the same for a new message and a forward, because both wrap nine tags, real or dummy. Building a report costs $1.15$\,ms on Macbook M1 and $1.80$\,ms in the iPhone~12 setting.
+
+Over 5G, sending a message with its label takes $50.2$\,ms on the MacBook M1 against $45.4$\,ms for a bare Signal message: $+4.8$\,ms ($11\,\%$), of which $2.0$\,ms is computation and $2.8$\,ms the transfer of the $4.6$\,KB label. In the iPhone~12 setting it takes $51.5$\,ms, $+6.1$\,ms or $13\,\%$. The label's own encryption and signatures take $0.10$\,ms to send, $0.14$\,ms to receive and cost $208$\,B data transfer. 
+
+\paragraph{Validating the network model.}
+To check whether the model captures the overhead of our implementation, we also measure delivery times over an emulated network: a sender thread and a receiver thread joined by a kernel TCP socket, with a relay between them that holds every message for the path latency plus its transfer time. A delivery runs from the start of the sender's computation to the end of the recipient's checks; we take the
+median of 40 per path. The model, which is the computation plus the modeled sending time, plus the recipient's $0.59$\,ms for a send, agrees with the measured deliveries to within $0.2$--$0.5$\,ms over 5G and $0.4$--$2.9$\,ms over 4G LTE. The 4G LTE profile is measured in a separate session. The measured overhead of a forwarded message over the baseline is $1.12\times$ ($+5.5$\,ms) on 5G and $1.10\times$ ($+6.1$\,ms) on 4G LTE.
 
 \clearpage
