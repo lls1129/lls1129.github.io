@@ -84,13 +84,13 @@ The amount of data transfer is independent of network latency. A server sends $3
 Our results suggest that the server-side online computation of BoSS is practical in both time and cost. It is feasible for a commercial messaging service to operate. Two commodity servers which are comparable to our experimental setup could process one million tags in under fifteen minutes of online computation even when they sit in different regions (across the country), at an estimate cost below $\$4$. Time and communication grow almost linearly, and the largest epoch we measured, two million tags, completes in $18$ to $25$ minutes. The communication cost is substantial: servers transfer about $3$\,MB per report. In total the cost is about $\$12$ per epoch for one million tags between two availability zones, this gives an estimation of server's total online cost about $\$16$ per epoch. 
 
 \begin{figure}[!tb]\centering
-\includegraphics[width=\textwidth]{src/boss/exp_plots/sweep_time.pdf}
+\includegraphics[width=0.9\textwidth]{src/boss/exp_plots/sweep_time.pdf}
 \caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), $30$ (same region) and $60$\,ms (across the country). End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags.}
 \label{boss:fig:scaling}
 \end{figure}
 
 \begin{figure}[!tb]\centering
-\includegraphics[width=0.85\textwidth]{src/boss/exp_plots/sweep_traffic.pdf}
+\includegraphics[width=0.9\textwidth]{src/boss/exp_plots/sweep_traffic.pdf}
 \caption{Data sent by one server versus the number of tags $N$; it is the same at every latency.}
 \label{boss:fig:comm}
 \end{figure}
@@ -155,8 +155,8 @@ label, and a report.}
 \begin{table}[!tbp]\centering
 
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\fitwidth{\begin{tabular}{@{}l l r r rr rr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r r rr rr@{}}
 \toprule
  & & \textbf{Wire} & \textbf{Comp.} & \multicolumn{2}{c}{\textbf{Total (ms)}} & \multicolumn{2}{c@{}}{\textbf{Delivery (ms)}} \\
 \cmidrule(lr){5-6}\cmidrule(l){7-8}
@@ -177,7 +177,7 @@ Receive, verify & MacBook M1 & ---        & 0.59 & 0.59 & 0.59 & ---  & --- \\
 Report          & MacBook M1 & 4{,}448    & 1.15 & 47.9 & 61.6 & 48.1 & 62.4 \\
                 & iPhone~12  &            & 1.80 & 48.5 & 62.3 & 48.8 & 63.0 \\
 \bottomrule
-\end{tabular}}
+\end{tabular*}
 \caption{Client results. MacBook M1: 4 threads; iPhone~12: estimated with
 2 threads. Comp.: computation, including Signal encryption (send rows) or
 decryption (receive row). Total $=$ computation $+$ modeled sending.
@@ -189,9 +189,9 @@ profile.}
 \bigskip
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\fitwidth{\begin{tabular}{l r l}
+\begin{tabular}{@{}p{0.34\linewidth}>{\raggedleft\arraybackslash}p{0.12\linewidth}@{\hspace{2em}}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-2\tabcolsep-2em\relax}@{}}
 \toprule
-Component & Size & Notes \\
+\textbf{Component} & \textbf{Size} & \textbf{Notes} \\
 \midrule
 Wrapped tags ($\times 9$)   & 4{,}032\,B & $18, 17, \ldots, 10$ elements \\
 Stamp                       & 288\,B & 9 elements; the newest tag \\
@@ -208,7 +208,7 @@ On the wire, body only      & 2{,}154\,B & Signal message, measured \\
 On the wire, body $+$ label & 6{,}714\,B & Signal message, measured \\
 Report                      & 4{,}448\,B & 139 elements \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Client wire format; an element of $\mathbb{F}_p$ is $32$\,B. The label
 travels next to the message body inside one Signal message.}
 \label{boss:tab:wire}

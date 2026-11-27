@@ -15,11 +15,9 @@ Senders of original and forwarded messages append new metadata, albeit in differ
 
 \begin{table}[H]
 \centering
-\caption{Notation used in the protocols.}
-\label{boss:tab:notation}
 \footnotesize
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular}{@{}p{0.28\textwidth}p{0.67\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.70\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 \textbf{Symbol} & \textbf{Meaning} \\
 \midrule
@@ -61,6 +59,8 @@ $\Fkr$ & Key-registration functionality. \\
 $\Fsmpc{f}$ & Two-party computation functionality for $f \in \{\Sign.\KeyGen,\kem.\KeyGen,\Sign,\processreports\}$. \\
 \bottomrule
 \end{tabular}
+\caption{Notation used in the protocols.}
+\label{boss:tab:notation}
 \end{table}
 
 \subsubsection{Moderator setup}
