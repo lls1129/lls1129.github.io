@@ -59,7 +59,7 @@ $i_1$.  The parties reverse roles to sample $i_2$.  Details of this
 construction are provided in Section~\ref{sec:l1}.  
 
 Additionally, an alternative construction that uses sub-linear OT for
-the oblivious sampling is provided in Appendix~\ref{apx:otl1}.
+the oblivious sampling is provided in \Cref{apx:otl1}.
 
 \paragraph{$L_2$ Sampling of component-wise sum.}
 In this case, party 1 (resp. party 2) holds a  vector
@@ -298,7 +298,7 @@ $\langle \vec{w}_1, \vec{w}_2 \rangle$.
 % with respect to the target distribution $\mathcal{D}$
 % (i.e.~for any $i$ in the support of $\mathcal{D}'$,
 % $\mathcal{D}'[i] \leq (1+ O(1/n^{1/8})) \cdot \mathcal{D}[i]$)
-% with communication complexity of just $O(n^{1/2})$ (see Appendix~\ref{sec:hahaapproxip}).
+% with communication complexity of just $O(n^{1/2})$ (see \Cref{sec:hahaapproxip}).
 
 % Using the above result, we show that it is impossible to prove that
 % $L_2$ sampling  requires linear communication via a black-box,
@@ -316,7 +316,7 @@ $\langle \vec{w}_1, \vec{w}_2 \rangle$.
 % occurs with at most a small multiplicative constant factor higher probability during an execution of $\Pi_L^{\Pi'}$. By considering the events that $\Pi_L^{\Pi}$ outputs $0$ when $x \in \mathcal{L}$
 % and that $\Pi$ outputs $1$ when $x \notin \mathcal{L}$, we are able to show that $\Pi_L^{\Pi'}$ must still achieve a constant gap between YES and NO instances. Repeating a constant number of times (which does not affect the communication complexity) amplifies this gap. Since all the calls of $\Pi_L^{\Pi'}$
 % have total communication $o(n^{1/8} \cdot n^{1/2}) = o(n^{5/8})$,
-% $\Pi_L^{\Pi'}$ is a sublinear communication protocol that decides $\mathcal{L}$, which is a contradiction to the hardness of $\mathcal{L}$. See Section~\ref{sec:hahathm} and Appendix~\ref{sec:hahaprooffull} for more details.
+% $\Pi_L^{\Pi'}$ is a sublinear communication protocol that decides $\mathcal{L}$, which is a contradiction to the hardness of $\mathcal{L}$. See Section~\ref{sec:hahathm} and \Cref{sec:hahaprooffull} for more details.
 
 \paragraph{Product sampling in constant rounds.}
 The protocol presented above for product sampling required a
