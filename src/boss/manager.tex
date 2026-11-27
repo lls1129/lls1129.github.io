@@ -26,7 +26,93 @@ is fairly straightforward:
 \item To begin the $\bossAudit$, $\mods_0$ simply sends its collected $\report$s to $\Ftrack$.
 \end{itemize}
 
-The full details of $\Pisys$ are provided in \Cref{boss:sec:pisys}.
+The full protocol $\Pisys$ is given in \Cref{boss:fig:fmanager1}.
+
+\begin{protocolbox}{Messaging and Moderation Manager $\Pisys$}{boss:fig:fmanager1}
+The protocol $\Pisys$ uses sub-functionality $\Fmsg$ with session id $\msid$ and sub-functionality $\Ftrack$ with various tracking session ids $\tsid$.
+Each client maintains initially-empty lists $\registered$ and $\received$, and each moderator maintains an initially-empty list $\reports_{\tsid}$ for each $\tsid$.
+
+\smallskip
+\textbf{Init.} Upon input $(\init, \sid, \tsid;)$ from $\Z$ on behalf of $\mods$:
+\begin{protocolsteps}
+\item Send $(\init, \tsid;)$ to $\Ftrack$ and wait for response $(\initialized)$.
+\item Output $(\initok)$ to $\Z$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{Register.} Upon input $(\register, \sid, \tsid;)$ from $\Z$ on behalf of $\client$:
+\begin{protocolsteps}
+\item Send $(\register, \tsid;)$ to $\Ftrack$ and wait for response $(\registered)$.
+\item Append $(\client, \tsid)$ to $\registered$.
+\item Output $(\registerok, \tsid)$ to $\Z$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{Originate.} Upon input $(\originate, \sid; \recipient, \contents, \tsids, \bot)$ from $\Z$ on behalf of $\sender$:
+\begin{protocolsteps}
+\item Ensure $(\sender, \tsid) \in \registered$ for all $\tsid \in \tsids$.
+\item For each $\tsid_i \in \tsids$, set $\prevtracklabel_i \gets \bot$.
+\item Set $\payload \gets (\contents)$.
+\item For each $\tsid_i \in \tsids$, do:
+\begin{enumerate}
+\item Send $(\createedge, \tsid_i; \recipient, \contents,$ $\prevtracklabel_i, \bot)$ to $\Ftrack$ and wait for response $(\tracklabel_i)$.
+\item Append $(\tsid_i, \tracklabel_i)$ to $\payload$.
+\end{enumerate}
+\item Send $(\sendcmd, \msid; \recipient, \payload)$ to $\Fmsg$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{Recv.} Upon input $(\recv, \sid;)$ from $\Z$ on behalf of $\recipient$:
+\begin{protocolsteps}
+\item Send $(\recv, \msid;)$ to $\Fmsg$ and wait for response.
+\item If the response is $(\nomessages)$, output $(\nomessages)$ to $\Z$ and end this activation.
+\item Parse the response as $(\messagecmd, \sender,$ $(\contents, (\tsid_1, \tracklabel_1), \ldots, (\tsid_n, \tracklabel_n)))$.
+\item Set $\tracks$ and $\tsids$ to empty lists.
+\item For $i \in \{1, \ldots, n\}$, if $(\recipient, \tsid_i) \in \registered$, do:
+\begin{enumerate}
+\item Send $(\checkedge, \tsid_i; \tracklabel_i, \sender, \contents)$ to $\Ftrack$ and wait for response.
+\item If the response is $(\labelok)$, append $(\tsid_i, \tracklabel_i)$ to $\tracks$ and $\tsid_i$ to $\tsids$.
+\end{enumerate}
+\item Set $\labeltext$ to a fresh random nonce and append $(\labeltext, \contents, \tracks)$ to $\received$.
+\item Output $(\messagecmd, \labeltext, \sender, \contents, \tsids)$ to $\Z$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{Forward.} Upon input $(\forward, \sid; \recipient, \parent, \tsids, \bot)$ from $\Z$ on behalf of $\sender$:
+\begin{protocolsteps}
+\item Look up $(\parent, \contents, \tracks)$ in $\received$.
+\item For each $\tsid_i \in \tsids$, look up the corresponding $(\tsid_i, \prevtracklabel_i)$ in $\tracks$.
+\item If $\parent$ or any $\prevtracklabel_i$ is not found, end this activation.
+\item Do the same as the last 3 steps of $\originate$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{Report.} Upon input $(\reportcmd, \sid, \tsid; \labeltext, \bot)$ from $\Z$ on behalf of $\recipient$:
+\begin{protocolsteps}
+\item Look up $(\labeltext, \contents, \tracks)$ in $\received$ and $(\tsid, \tracklabel)$ in $\tracks$; if not found, end this activation.
+\item Send $(\createreport, \tsid; \tracklabel, \bot)$ to $\Ftrack$ and wait for response $(\report)$.
+\item Extract $\mathsf{moderators}$ from $\tsid = (\mathsf{moderators}, \nonce)$ and send $(\clientreport, \sid, \tsid, \report)$ to $\mods_0$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{ClientReport.} Upon receiving $(\clientreport, \sid, \tsid, \report)$ from $\recipient$, moderator $\mods_0$ does:
+\begin{protocolsteps}
+\item Append $\report$ to $\reports_{\tsid}$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{Audit.} Upon input $(\bossAudit, \sid, \tsid;)$ from $\Z$ on behalf of $\mods$:
+\begin{protocolsteps}
+\item Send $(\bossAudit, \tsid, \reports_{\tsid};)$ to $\Ftrack$.
+\end{protocolsteps}
+
+\smallskip
+\textbf{AuditResult.} Upon receiving $(\auditresult, \reportedclients)$ from $\Ftrack$, moderator $\mods$ does:
+\begin{protocolsteps}
+\item Output $(\auditresult, \reportedclients)$ to $\Z$.
+\end{protocolsteps}
+\end{protocolbox}
+
 
 A close inspection reveals that all of the ideal functionality in $\Fsys$
 relies only on values set \emph{by the same client} in previous calls to the functionality.

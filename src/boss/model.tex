@@ -94,7 +94,60 @@ of an ideal functionality with a trusted third party, then to present
 actual protocols which do not have any such trusted third party, but whose
 execution is indistinguishable from the ideal one by any outside observer.
 
-We provide more detail on the SUC model in \Cref{boss:app:suc-description}.
+\paragraph{Actors and message routing in SUC.}\label{boss:app:suc-description}
+In the SUC model, the actors who communicate with each other, maintain state,
+and perform computations, consist of:
+\begin{itemize}
+  \item An environment $\Z$ that tells honest parties what commands to run
+    and sees their results, communicates
+    with the adversary, and
+    eventually outputs a single bit to decide whether they are in the
+    real or ideal world;
+  \item An adversary $\A$ that communicates directly with $\Z$,
+    acts
+    on behalf
+    of any corrupted party, and sees metadata and can
+    delay any messages between
+    honest parties;
+  \item (only in the ideal or hybrid world)
+    an ideal functionality $\F$ that runs the defined ideal-world protocols
+    exactly by storing state and communicating with the adversary and with honest parties;
+  \item Honest parties that receive commands (inputs) from $\Z$ and either
+    forward them directly to $\F$ (in the ideal world), or run some actual
+    protocol $\pi$ (in the real world), eventually producing outputs which are shared
+    with $\Z$;
+\end{itemize}
+
+In SUC, all communication between honest parties and with $\F$ is transmitted via
+a \emph{router}, who always sees the message \emph{header} (along with the sender and recipient), shares it with $\A$, and waits to deliver
+the message until $\A$ says to do so. In ideal functionalities, we use a semicolon ($;$) to
+indicate the end of the ``header'' part and the start of the ``private message'' part.
+(Note that messages sent directly between parties also go via the router, but have no private part.)
+
+In SUC, there is no equivalent of a ``function call stack'' between parties and functionalities
+with return values; parties can only send messages to each other (which are arbitrarily delayed by the adversary).
+Nonetheless, we can simulate this using fresh random nonces, as follows:
+\begin{itemize}
+  \item The caller (some step in a protocol or ideal functionality) computes a fresh
+    random nonce and adds a tuple to its local memory which saves
+    this nonce, the call site, and all local variables in a list of ``pending returns''.
+  \item The caller then sends the query, along with the chosen nonce, to the
+    callee (some other party, the adversary/simulator $\A$, or the ideal functionality $\F$)
+    under a special $\textsc{FunctionCall}$ header.
+  \item The callee executes its own protocol (which may involve further simulated function calls
+    or other messages to/from other parties), and finally computes some return value.
+  \item The callee sends a tuple with the return value and the $\nonce$ it received,
+    back to the caller with a special $\textsc{FunctionReturn}$ header.
+  \item The caller looks up the nonce in its table of ``pending returns''.
+    If not found, the caller does nothing.
+    Otherwise, the caller removes the corresponding tuple from its table,
+    reloads the local state that was saved as well as the return value received,
+    and resumes execution after the call site.
+\end{itemize}
+
+In our syntax, we emulate such pseudo-function calls by writing
+``send query $X$ to ${\sf callee}$ and wait for response $Y$''.
+
 
 \subsubsection{$\Fsys$ for high-level messaging with multiple tracking communities}
 
@@ -265,3 +318,54 @@ Note that we do not attempt to instantiate the platform functionality
 $\Fmsg$ with an explicit protocol, but instead assume that some existing
 E2EE platform such as Signal or WhatsApp already satisfies this functionality for some arbitrary leakage
 function $\fleak$.
+
+\subsubsection{Hybrid functionalities}
+\label{boss:sec:hybrid}
+
+Our protocols use two further functionalities: the key registration functionality $\Fkr$ in \Cref{boss:func:kr} and the secure two-party computation functionality $\Fmpc$ in \Cref{boss:func:2pc}.
+
+\begin{functionalitybox}{Key Registration $\Fkr$}{boss:func:kr}
+
+This functionality is adapted from the global bulletin board in
+\cite[Fig.\ 3]{PKC:CanShaVal16}. It is a local functionality used by all parties.
+Note: $\lookup$ reveals the caller's identity but not the record retrieved.
+
+\smallskip
+
+\begin{protocolsteps}
+\item \textbf{Register.} Upon receiving $(\register, \sid, \pk_i;)$ from party $P_i$:
+\begin{enumerate}
+    \item Store $(P_i, \pk_i)$ if there is no prior record for $P_i$.
+    \item Output $(\registered, \sid;)$ to party $P_i$.
+\end{enumerate}
+
+\item \textbf{Lookup.} Upon receiving $(\lookup, \sid; P_j)$ from party $Q$:
+\begin{enumerate}
+    \item Find $(P_j, \pk_j)$ and let $p \gets \pk_j$. If no record exists, let $p \gets \bot$.
+    \item Output $(\response, \sid; p)$ to party $Q$.
+\end{enumerate}
+\end{protocolsteps}
+\end{functionalitybox}
+
+\begin{functionalitybox}{Two-party computation $\Fmpc$}{boss:func:2pc}
+This functionality has a session id
+$\sid = (\pid_0, \pid_1, \nonce)$ that includes the party ids of two parties, which we call $\mods_0$ and $\mods_1$.
+The functionality is parameterized by a PPT computable $f$.
+Each party provides two inputs (one public, one secret) and $f$ is computed only if the public inputs are equal.
+We rely on the adversarial routing of messages in SUC, which allows the adversary $\A$ to decide when (and in which order) the parties receive output and implicitly gives $\A$ the power to abort by never delivering an output to one or both parties.
+
+\smallskip
+
+\begin{protocolsteps}
+\item \textbf{Input.} Upon receiving
+$(\inputtext, \sid, p_i; x_i)$ from party $\mods_i$:
+\begin{enumerate}
+\item If this is not the first invocation of $\inputtext$ by party $\mods_i$, then end this activation.
+\item Store $(\inputtext, i, p_i, x_i)$.
+\item If the other party $\mods_{1-i}$ has not yet provided input, then end this activation.
+\item If $p_0 = p_1$, then compute $(y_0, y_1) \gets f(p_0, x_0, x_1)$; otherwise set $y_0 \gets \bot$ and $y_1 \gets \bot$.
+\item For each $j \in \{0, 1\}$, output $(\outputtext, \sid; y_j)$ to party $\mods_j$.
+\end{enumerate}
+
+\end{protocolsteps}
+\end{functionalitybox}
