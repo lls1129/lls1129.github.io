@@ -314,31 +314,31 @@ window.THESIS_LABELS = {
 "subsubsection"
 ],
 "boss:tab:client-results": [
-"7",
+"8",
 "table"
 ],
 "boss:tab:crypto-assumptions": [
-"3",
-"table"
-],
-"boss:tab:e2e": [
-"6",
-"table"
-],
-"boss:tab:notation": [
-"2",
-"table"
-],
-"boss:tab:params": [
 "4",
 "table"
 ],
-"boss:tab:specs": [
+"boss:tab:e2e": [
+"7",
+"table"
+],
+"boss:tab:notation": [
+"3",
+"table"
+],
+"boss:tab:params": [
 "5",
 "table"
 ],
+"boss:tab:specs": [
+"6",
+"table"
+],
 "boss:tab:wire": [
-"8",
+"9",
 "table"
 ],
 "boss:thm:boss-sys": [
@@ -422,7 +422,7 @@ window.THESIS_LABELS = {
 "equation"
 ],
 "examplehash": [
-"1",
+"2",
 "table"
 ],
 "fig:Accuracy": [
@@ -749,6 +749,10 @@ window.THESIS_LABELS = {
 "6",
 "section"
 ],
+"sec:facts-limitations": [
+"6.1.3",
+"subsubsection"
+],
 "sec:fixed_oracle_prob": [
 "8.3.6",
 "subsubsection"
@@ -872,6 +876,10 @@ window.THESIS_LABELS = {
 "ssec:countingBloom": [
 "3.5.1",
 "subsubsection"
+],
+"tab:intro-summary": [
+"1",
+"table"
 ],
 "tbl:communication_new": [
 "5",

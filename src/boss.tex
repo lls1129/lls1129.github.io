@@ -5,16 +5,17 @@
 \rvnew{This chapter is based on joint work with Arkady Yerukhimovich, Daniel S.\ Roche, and Mayank Varia, ``The Bane of Super Spreaders (BoSS): Identifying Patterns of Unwanted Content in End-to-End Encrypted Messaging.''
 
 \paragraph{Relation to FACTS.}
-FACTS (\Cref{sec:facts-chapter}) reveals the \emph{originator} of a message once that message receives a threshold number of complaints.
-This chapter answers the question left open there: how to reveal the \emph{supersharers}, that is, the accounts that repeatedly forward content that their (immediate or downstream) recipients complain about, while revealing nothing about any account below the threshold.
+FACTS (\Cref{sec:facts-chapter}) reveals the \emph{originator} of a message once that message receives roughly a threshold number of complaints.
+This chapter turns from the originator to the \emph{supersharers}, that is, the accounts that repeatedly send or forward content that their (immediate or downstream) recipients complain about, and reveals them while revealing nothing about any account below the threshold.
 Unlike FACTS, which uses a single server and an approximate counting structure (the CCBF), BoSS uses two non-colluding servers, called \emph{moderators} in this chapter, and computes exact complaint tallies inside a maliciously secure two-party computation.
+Exact tallies also make small thresholds practical ($t = 10$ in our experiments), which FACTS leaves to future work (\Cref{sec:facts-limitations}).
 
 \paragraph{Terminology.}
 We keep the terminology of FACTS where the two chapters overlap.
-A user \emph{complains} about a message, and the threshold $t$ counts complaints.
-In BoSS a complaint is carried by a cryptographic object that we call a \emph{report} (created by the $\createreport$ command); ``report'' always refers to this object.
+A user \emph{complains} about a message, and a user is revealed once the complaints attributed to them reach the threshold $t$.
+In BoSS a complaint is carried by a cryptographic object that we call a \emph{report} (created by the $\createreport$ command); as a noun, ``report'' always refers to this object.
 A \emph{tag} in this chapter is one encrypted entry in the forwarding history attached to a message (\Cref{boss:sub:message-structure}); it is unrelated to the message tag of FACTS.
-As in FACTS, protocols run in epochs, and the complaint tally of each epoch is computed once at its end.}
+Both systems run in epochs. In FACTS, each complaint updates the counting structure as it arrives, and a message can be audited as soon as its count passes the threshold; in BoSS, the complaints of an epoch are tallied together at its end.}
 
 \input{boss/intro}
 \input{boss/related}
