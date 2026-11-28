@@ -391,7 +391,7 @@ p$.
 
 \subsubsection{Realizing $\F_\oslone$ with OT at lower precision}
 \label{sec:ss-otl1}
-As an alternative to Protocol~\ref{fig:os-fhe}, we implement oblivious sampling using a 1-out-of-$m$ OT scheme. In
+As an alternative to Protocol~\ref{fig:os-fhe}, we realize $\F_\oslone$ from a 1-out-of-$m$ OT scheme. In
 particular, the receiver, as an OT receiver, chooses a random index from
 $[m]$, and the sender, as an OT sender, prepares an $m$-dimensional
 input vector that encodes the $L_1$ distribution of $\vec{w}$ in a way
@@ -488,18 +488,18 @@ $(w_i - w_i')$, only some of the truncated $w'_i$s will be updated to
 $w'_i + \mu$ (which will still be close to $w_i$) until the $L_1$ norm
 of $\vec{w}'$ becomes 1. 
 
-In a situation where the low precision is acceptable, this OT-based
-solution could be more efficient. However, if one needs a higher level
-of precision, we recommend using the FHE-based solution of
-Protocol~\ref{fig:os-fhe}.  We also observe that by using an OT protocol with
-$O(\log m)$ communication~\cite[Theorem 2.2]{IMS+09}, we expect we could
-support fairly large values of $m$.  The bottleneck on larger $m$ is
-likely to be storage, and the computation time needed for the OT.
+When low precision is acceptable, this OT-based construction can be
+more efficient. If a higher level of precision is needed, we recommend
+the FHE-based construction of Protocol~\ref{fig:os-fhe}. Instantiated
+with an OT protocol with $O(\log m)$
+communication~\cite[Theorem 2.2]{IMS+09}, the construction keeps its
+communication small even for large $m$; what grows with $m$ is the
+sender's $m$-entry input vector, and hence the storage and computation
+of the OT.
 
 \paragraph{Oblivious sampling protocol.} 
 With the assumption about the level of precision of the input vector
-$\vec{w}$, we can implement oblivious sampling. See
-Protocol~\ref{fig:osample-ot}. 
+$\vec{w}$, Protocol~\ref{fig:osample-ot} realizes $\F_\oslone$. 
 
 Due to security of the OT protocol, the OT sender won't know the OT
 receiver's choice. However, since the OT receiver does know the sampled

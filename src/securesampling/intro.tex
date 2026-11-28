@@ -70,7 +70,7 @@ this new notion:~
 %distribution, and we make use of it as a building block for our $L_2$ sampling protocols. 
 %\dnote{I don't think it's really a building block any more}
 %However, we also find that product sampling itself has an interesting
-product sampling can be used to implement a distributed version of the
+product sampling can be used to realize a distributed version of the
 well-known exponential mechanism for differentially-private data release
 \cite{FOCS:McSTal07}.
 
@@ -295,7 +295,7 @@ explicitly compute $\alpha$}. Towards describing how this is done, first note th
 denominator, $||\vec{w}_1 + \vec{w}_2||_2^2$ -- which we assume for purposes of this exposition is at least $1$ -- is the same for every $i$,
 so it can be pushed into $\alpha$ without 
 impacting the discussion above:~letting 
- $\alpha' = \alpha/(||\vec{w}_1 + \vec{w}_2||_2^2)$, it suffices to implement rejection sampling with a protocol that samples index $i$ with probability 
+ $\alpha' = \alpha/(||\vec{w}_1 + \vec{w}_2||_2^2)$, it suffices to perform rejection sampling with a protocol that samples index $i$ with probability 
 %\begin{equation}\label{eq:techl2}
 $\alpha'\cdot (w_{i,1} + w_{i,2})^2$ = $\alpha \cdot \DDD[i]$.
 %\end{equation}
