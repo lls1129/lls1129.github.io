@@ -152,6 +152,10 @@ In BoSS, a client who originates or forwards a message must create a message lab
 
 \begin{figure}[!tb]
 \centering
+% HTML (pandoc) cannot draw TikZ; it shows this image instead, made from the same TikZ code
+\ifdefined\pandoc
+\includegraphics[width=\textwidth]{src/boss/figs/tag-structure.svg}
+\else
 \fitwidth{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
   \filldraw[fill=blue!7,draw=black,rounded corners=3pt]
     (1,0) rectangle (15,3.6);
@@ -175,6 +179,7 @@ In BoSS, a client who originates or forwards a message must create a message lab
       \sigma_{\mathsf{edge},a},\ \spk_a,\ \sigma_{\spk_a}\bigr)$};
 
 \end{tikzpicture}}
+\fi
 \caption{
 Recursive structure of one real tag in BoSS (three encryption layers shown).
 \label{boss:fig:recursive-single-tag}}

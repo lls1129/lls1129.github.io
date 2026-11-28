@@ -46,6 +46,10 @@ Additionally, Vosoughi et al.~\cite{vosoughi2018spread} find that ``falsehood re
 
 \begin{figure}[b]
 \centering
+% HTML (pandoc) cannot draw TikZ; it shows this image instead, made from the same TikZ code
+\ifdefined\pandoc
+\includegraphics[width=0.8\textwidth]{src/boss/figs/forwarding-example.svg}
+\else
 \begin{tikzpicture}[
   x=1.35cm, y=1.1cm,
   ->, >=Stealth, line width=0.5pt,
@@ -80,6 +84,7 @@ Additionally, Vosoughi et al.~\cite{vosoughi2018spread} find that ``falsehood re
 
  
 \end{tikzpicture}
+\fi
 \caption{Example of message forwarding. Nodes denote clients and arrow labels show a simplified depiction of the tags (e.g., $\alicetag{1}$, $\alicetag{2}$, and $\alicetag{3}$ identify Alice). If Dana and Doug report their tags (shown in red), then this adds 2 to Bob's tally and 1 to Alice's tally. This rule thwarts sybil attacks: if malicious Eve forwards to her sybils Evan, Evel, and Evie and they all complain, then we only add 1 to Alice's tally.}
 \label{boss:fig:forwarding-example}
 \end{figure}

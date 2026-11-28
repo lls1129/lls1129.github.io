@@ -536,8 +536,12 @@
   % review colors (see universalmacro.tex) are plain text in the HTML version
   \newcommand{\rvnew}[1]{#1}
   \newcommand{\rvadapt}[1]{#1}
-  % \fitwidth scales wide tables down to the text width in the PDF; no-op in HTML
-  \newcommand{\fitwidth}[1]{#1}
+  % BoSS chapter macros and plain-HTML versions of its boxes (\fitwidth included);
+  % universalmacro.tex, which loads them for the PDF, is not found by pandoc
+  \newcommand{\xspace}{}
+  \newcommand{\Z}{\mathcal{Z}}
+  \newcommand{\pk}{{\small\mathrm{PK}}}   % small-caps \textsc{pk} in the PDF
+  \input{boss/macros}
   \else
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % for protocol in pdf, comment all but one. 
