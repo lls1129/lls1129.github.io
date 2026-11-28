@@ -434,6 +434,11 @@
     \renewenvironment{algorithm}[1][]{\begin{Algorithm}}{\end{Algorithm}}
     % the environment is named after the float name (Algorithm or Protocol)
     \newcommand{\floatname}[2]{\renewenvironment{algorithm}[1][]{\begin{#2}}{\end{#2}}}
+    % thm-restate: \begin{restatable}[title]{lemma}{name}. An environment cannot
+    % use its argument in its end code, so all of them are one numbered box;
+    % footer.html sets the name (Lemma, Theorem) and number from the PDF.
+    \newtheorem{htmlrestatable}{Lemma}
+    \newenvironment{restatable}[3][]{\begin{htmlrestatable}}{\end{htmlrestatable}}
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

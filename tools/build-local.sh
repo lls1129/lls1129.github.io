@@ -19,3 +19,5 @@ done
 python3 -I tools/expand_bib_strings.py src/refs.bib "$STAGE/refs.bib"
 tectonic -X compile "$STAGE/main.tex" --outdir build --keep-logs --keep-intermediates \
   -Z search-path=. -Z search-path=src
+# label numbers for the HTML version (footer.html reads thesis-labels.js)
+python3 -I tools/make-label-map.py build/main.aux thesis-labels.js
