@@ -344,12 +344,12 @@ semi-honest security model.
 \end{theorem} 
 The proof is found in Section~\ref{apx:pfTheorem2}.
 
-\Cref{sec:ss-otl1} gives another construction that relies on sub-linear
+We note that we give another construction that relies on sub-linear
 1-out-of-$m$ oblivious transfer (OT), but requires computation that is
-exponential in the bit precision.  
+exponential in the bit precision in Section~\ref{sec:ss-otl1}.  
 
 \paragraph{Securely realizing $\F_\bcoin$.}\label{sec:ss-bcoin} The secure construction for
-$\F_\bcoin$ with semi-honest security is straightforward. We can securely realize $\mathcal{F}_{\mathsf{biasCoin}}$, by executing $\mathcal{F}_{2PC}$ for the
+$\F_\bcoin$ is straightforward. We can securely realize $\mathcal{F}_{\mathsf{biasCoin}}$, by executing $\mathcal{F}_{2PC}$ for the
 following circuit $C_{\mathsf{coinflip}}$. Since we just execute $\mathcal{F}_{2PC}$ with
 a circuit, security of the protocol is immediate. 
 %
@@ -389,9 +389,9 @@ $1-2^{-\lambda}$.
 Finally, we have $\Pr[r_{j^*} \le s_1| r_{j^*} \le s] = \frac {s_1}{s} =
 p$.
 
-\subsubsection{Realizing $\F_\oslone$ with OT at lower precision}
+\subsubsection{Realizing $\F_\oslone$ with OT with less precision}
 \label{sec:ss-otl1}
-As an alternative to Protocol~\ref{fig:os-fhe}, we realize $\F_\oslone$ from a 1-out-of-$m$ OT scheme. In
+We implement oblivious sampling using a 1-out-of-$m$ OT scheme. In
 particular, the receiver, as an OT receiver, chooses a random index from
 $[m]$, and the sender, as an OT sender, prepares an $m$-dimensional
 input vector that encodes the $L_1$ distribution of $\vec{w}$ in a way
@@ -488,18 +488,18 @@ $(w_i - w_i')$, only some of the truncated $w'_i$s will be updated to
 $w'_i + \mu$ (which will still be close to $w_i$) until the $L_1$ norm
 of $\vec{w}'$ becomes 1. 
 
-When low precision is acceptable, this OT-based construction can be
-more efficient. If a higher level of precision is needed, we recommend
-the FHE-based construction of Protocol~\ref{fig:os-fhe}. Instantiated
-with an OT protocol with $O(\log m)$
-communication~\cite[Theorem 2.2]{IMS+09}, the construction keeps its
-communication small even for large $m$; what grows with $m$ is the
-sender's $m$-entry input vector, and hence the storage and computation
-of the OT.
+In a situation where the low precision is acceptable, this OT-based
+solution could be more efficient. However, if one needs a higher level
+of precision, we recommend using the FHE-based solution described in
+Section~\ref{sec:L1prot}.  We also observe that by using an OT protocol with
+$O(\log m)$ communication~\cite[Theorem 2.2]{IMS+09}, we expect we could
+support fairly large values of $m$.  The bottleneck on larger $m$ is
+likely to be storage, and the computation time needed for the OT.
 
 \paragraph{Oblivious sampling protocol.} 
 With the assumption about the level of precision of the input vector
-$\vec{w}$, Protocol~\ref{fig:osample-ot} realizes $\F_\oslone$. 
+$\vec{w}$, we can implement oblivious sampling. See
+Protocol~\ref{fig:osample-ot}. 
 
 Due to security of the OT protocol, the OT sender won't know the OT
 receiver's choice. However, since the OT receiver does know the sampled
@@ -516,7 +516,7 @@ value because the receiver learns only a single element.
 
 
 \paragraph{Security.}
-Security of the protocol is stated in the following theorem. 
+We will prove the following theorem. 
 \begin{theorem} \label{thm:osample-ot}
 Protocol~\ref{fig:osample-ot} securely realizes $\F_{\oslone}$ in the
 semi-honest security model. 
@@ -525,14 +525,14 @@ semi-honest security model.
 
 The proof is found in \Cref{apx:pfOsampleOT}.
 
-\subsubsection{$L_1$ sampling with secret-shared output}
+\subsubsection{$L_1$ sampling protocol with secret shared output}
 \label{sec:ss-ssl1}
-Our $L_2$ sampling protocol (\Cref{sec:secure}) uses a variant $\F_{L_1}^{ss}$ of $\F_{L_1}$ in which the sampled index is secret shared between the two parties instead of being output in the clear. We give a formal description of $\F_{L_1}^{ss}$, followed by a protocol that realizes it with a small change to Protocol~\ref{fig:l1}.
+Our $L_2$ sampling protocol (Section~\ref{sec:secure}) uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties. We give a more formal description of the functionality $\F_{L_1}^{ss}$.
 
 \bbox
 {
 \begin{center}
- $\F_{L_1}^{ss}$:  Ideal functionality for two-party $L_1$ sampling with secret-shared output
+ $\F_{L_1}^{ss}$:  Ideal functionality for two-party $L_1$ sampling
 \end{center}
 
 The functionality has the following parameter:

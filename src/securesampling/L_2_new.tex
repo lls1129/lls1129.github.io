@@ -11,8 +11,8 @@ $$\Pr[ D_{L_2}(\vec{w}_1, \vec{w}_2) \mbox{ samples } i ]
 
 We begin by presenting a non-private protocol for two-party $L_2$
 sampling with $\tilde{O}(1)$ communication in
-Section~\ref{sec:insecure} (Protocol~\ref{fig:l2approx}). We then give a secure version of this protocol
-in Section~\ref{sec:secure}.
+Section~\ref{sec:insecure}, the construction is found in Protocol~\ref{fig:l2approx}. We then show how to implement the protocol
+securely in Section~\ref{sec:secure}.
 
 \subsubsection{A non-private $L_2$ sampling protocol with $\tilde{O}(1)$
 communication} \label{sec:insecure}
@@ -238,12 +238,12 @@ denote by $\vec{w}_1 \odot \vec{w}_2$ the $n$-dimensional
 vector whose $i$-th entry is equal to
 $w_{1,i} \cdot w_{2,i}$.
 
-Our $L_2$ sampling protocol uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties. We can securely realize this functionality with semi-honest security through a trivial change in the protocol $\Pi_{L_1}$, given in \Cref{sec:ss-ssl1}.
+Our $L_2$ sampling protocol uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties. We can securely realize this functionality with semi-honest security through a trivial change in the protocol $\Pi_{L_1}$;~for the sake of completeness, we provide the details in Section~\ref{sec:ss-ssl1}.
  
 
 \paragraph{Efficiency and correctness.}
 It is clear that the total communication complexity of the protocol is $\tilde{O}(1)$, since each step in the loop has complexity $\tilde{O}(1)$ and the loop iterates $B \in \tilde{O}(1)$ number of times.
-Correctness is also immediate, since the protocol simply carries out the $\Pi_{L_2}$ sampling procedure, which was proven in Section \ref{sec:insecure} to be correct, and to require at most $B \in \tilde{O}(1)$ samples, with all but negligible probability,
+Correctness is also immediate, since the protocol simply implements the $\Pi_{L_2}$ sampling procedure, which was proven in Section \ref{sec:insecure} to be correct, and to require at most $B \in \tilde{O}(1)$ samples, with all but negligible probability,
  
  \paragraph{Security.} Security of our protocol is stated through the following theorem.
 \begin{theorem}
