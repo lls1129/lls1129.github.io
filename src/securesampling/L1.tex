@@ -397,47 +397,6 @@ $[m]$, and the sender, as an OT sender, prepares an $m$-dimensional
 input vector that encodes the $L_1$ distribution of $\vec{w}$ in a way
 that we will describe soon.
 
-\floatname{algorithm}{Protocol}
-\begin{algorithm}[!t]
-\textbf{Inputs:} The sender has input $\vec{w}$. We require every
-$w_{i}/\|\vec{w}\|_1$ is a multiple of $\mu := \frac 1 m$. 
-\BEN
-\item The sender computes the following: 
-
-  \BEN
-  \item 
-    Given $\vec{w}$, the sender prepares an $m$-dimensional input vector as follows: 
-
-  \item 
-   For $i = 1, \ldots, n$, do: 
-      \BEN
-      \item[] Let $k_i = \frac{w_i}{\|\vec{w}\|_1} \cdot m$.  Insert $k_i$ copies of the index
-      $i$ into the $m$-dimensional  vector $\vec{v}$; that
-      is, there should be $k_i$ slots (out of $m$)  whose value is $i$ in the
-      $m$-dimensional vector $\vec{v}$. 
-      \EEN
-    Note that for each $i$, the fraction of the slots containing the index
-    $i$ in $\vec{v}$ is $\frac{k_i}{m} = \frac{w_i}{\|\vec{w}\|_1}$.  
-
-  \item The sender chooses a random pad $\pi$ uniformly at random.
-
-  \item Let $\vec{v} = (v_{1}, \ldots, v_{m})$. The sender shuffles
-    $\vec{v}$ and blinds it by updating $v_{i} := v_{i} \xor \pi$ with a
-    randomly chosen $\pi$.
-  \EEN
-
-\item Execute an OT protocol where the sender is the OT sender with input
-$\vec{v}$ and the receiver is the OT receiver with a randomly chosen number from
-$[m]$. Let $u$ be the output to the OT receiver.
-
-\item Output $\pi$ to the sender and output $u$ to the receiver. 
-\EEN
-
-\caption{Oblivious sampling protocol realizing $\F_{\oslone}$ based on
-$1$-out-of-$m$ OT}
-\label{fig:osample-ot}
-\end{algorithm}
-
 \paragraph{Assumption about the level of precision of the input.} 
 With this approach, each element from the prepared OT input vector will
 be chosen uniformly with probability $\frac 1 m$. Therefore, the size
@@ -501,6 +460,48 @@ With the assumption about the level of precision of the input vector
 $\vec{w}$, we can implement oblivious sampling. See
 Protocol~\ref{fig:osample-ot}. 
 
+% Protocol 11 placed after its first mention, so that it does not split rounding_mu
+\floatname{algorithm}{Protocol}
+\begin{algorithm}[htbp]
+\textbf{Inputs:} The sender has input $\vec{w}$. We require every
+$w_{i}/\|\vec{w}\|_1$ is a multiple of $\mu := \frac 1 m$. 
+\BEN
+\item The sender computes the following: 
+
+  \BEN
+  \item 
+    Given $\vec{w}$, the sender prepares an $m$-dimensional input vector as follows: 
+
+  \item 
+   For $i = 1, \ldots, n$, do: 
+      \BEN
+      \item[] Let $k_i = \frac{w_i}{\|\vec{w}\|_1} \cdot m$.  Insert $k_i$ copies of the index
+      $i$ into the $m$-dimensional  vector $\vec{v}$; that
+      is, there should be $k_i$ slots (out of $m$)  whose value is $i$ in the
+      $m$-dimensional vector $\vec{v}$. 
+      \EEN
+    Note that for each $i$, the fraction of the slots containing the index
+    $i$ in $\vec{v}$ is $\frac{k_i}{m} = \frac{w_i}{\|\vec{w}\|_1}$.  
+
+  \item The sender chooses a random pad $\pi$ uniformly at random.
+
+  \item Let $\vec{v} = (v_{1}, \ldots, v_{m})$. The sender shuffles
+    $\vec{v}$ and blinds it by updating $v_{i} := v_{i} \xor \pi$ with a
+    randomly chosen $\pi$.
+  \EEN
+
+\item Execute an OT protocol where the sender is the OT sender with input
+$\vec{v}$ and the receiver is the OT receiver with a randomly chosen number from
+$[m]$. Let $u$ be the output to the OT receiver.
+
+\item Output $\pi$ to the sender and output $u$ to the receiver. 
+\EEN
+
+\caption{Oblivious sampling protocol realizing $\F_{\oslone}$ based on
+$1$-out-of-$m$ OT}
+\label{fig:osample-ot}
+\end{algorithm}
+
 Due to security of the OT protocol, the OT sender won't know the OT
 receiver's choice. However, since the OT receiver does know the sampled
 index, which leaks information about the data array, we hide this
@@ -525,6 +526,8 @@ semi-honest security model.
 
 The proof is found in \Cref{apx:pfOsampleOT}.
 
+% place Protocol 11 within its own subsection, before the next heading
+\FloatBarrier
 \subsubsection{$L_1$ sampling protocol with secret shared output}
 \label{sec:ss-ssl1}
 \rvadapt{Our $L_2$ sampling protocol (Section~\ref{sec:secure}) uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties.} We give a more formal description of the functionality $\F_{L_1}^{ss}$.

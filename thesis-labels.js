@@ -634,8 +634,8 @@ window.THESIS_LABELS = {
 "algorithm"
 ],
 "prot:prodsampdp": [
-"4.7.3",
-"subsubsection"
+"18",
+"algorithm"
 ],
 "rem:del_tiny_2": [
 "8.13",

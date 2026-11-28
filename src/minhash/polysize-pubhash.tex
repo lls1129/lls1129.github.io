@@ -78,18 +78,22 @@ count.
 %     \end{minipage}
 % \end{figure}
 
+% figure and table stacked, each at full width (side by side, the table was
+% shrunk to fit two thirds of the line)
 \noindent
-\begin{minipage}[b]{0.35\linewidth}
+\begin{minipage}[b]{\linewidth}
     \centering
-    \includegraphics[width=0.55\textwidth]{src/minhash/Images/bipartilenew.png}
+    \includegraphics[width=0.4\textwidth]{src/minhash/Images/bipartilenew.png}
     % \vspace{-1em}
     \captionof{figure}{Min-hash graph}
     \label{fig:bigraph}
-\end{minipage}%
-    % \hfill
-\begin{minipage}[b]{0.65\linewidth} \footnotesize
+\end{minipage}
+
+\medskip
+\noindent
+\begin{minipage}[b]{\linewidth} \small
     \centering
-    \setlength{\tabcolsep}{3pt}
+    \setlength{\tabcolsep}{4pt}
     \fitwidth{\begin{tabular}{llllllllllll}
     \hline
      & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\\hline

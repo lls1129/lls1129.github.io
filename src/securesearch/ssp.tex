@@ -64,18 +64,7 @@ negligible advantage $\Adv \le \negl(\kappa)$ in the game above.
 \end{definition}
 
 \subsubsection{From COIE to Secure Search}\label{sec:coie-to-ss}
-
-We next present our framework for obtaining Secure Search from COIE.  
-The intuition is likely already clear from the previous descriptions:~the encrypted client query is applied 
-to the dataset, returning an encrypted bit vector indicating where index matches lie.  The server homomorphically computes the 
-hamming weight of this vector, and sends it to the client for decryption. This provides the result set size to the Server, allowing it to encode the result vector in the COIE.\footnote{We note if we don't wish to reveal this to the server, we can use a fixed, global upper bound, or, if it is appropriate to the application, the client can add noise to provide differential privacy.  It is also worth pointing out that prior work leaks the result set size as well.}  The encoding is sent to the client for decryption and decoding.  
-
-Because the COIE only encodes the indices, and not the data values, we 
-then add a PIR step to fetch the corresponding data.  Note that if 
-the COIE scheme admits false positives, it is possible that the number of false positives, and therefore the number of PIR queries, depends on the data, 
-leaking something to the Server.  To fix this problem, the client pads the number of PIR queries as follows.  It 
-fixes a bound $f_p$ on the number of false positives, and aborts if the actual number of false positives exceeds this bound.  Otherwise, the client uses enough dummy queries to pad the number of PIR queries to $s+ f_p$. 
-
+% Algorithm 7 placed here so that it does not split the proof of the theorem below
 \begin{algorithm}[htbp]
 \small
 
@@ -111,6 +100,17 @@ corresponding to the indexes in $\mathcal{S}'$.
 \end{enumerate}
 \caption{\small Secure search with a $(n, s, c, f_p)$-COIE scheme.}\label{alg:ssCOIE}
 \end{algorithm}
+
+We next present our framework for obtaining Secure Search from COIE.  
+The intuition is likely already clear from the previous descriptions:~the encrypted client query is applied 
+to the dataset, returning an encrypted bit vector indicating where index matches lie.  The server homomorphically computes the 
+hamming weight of this vector, and sends it to the client for decryption. This provides the result set size to the Server, allowing it to encode the result vector in the COIE.\footnote{We note if we don't wish to reveal this to the server, we can use a fixed, global upper bound, or, if it is appropriate to the application, the client can add noise to provide differential privacy.  It is also worth pointing out that prior work leaks the result set size as well.}  The encoding is sent to the client for decryption and decoding.  
+
+Because the COIE only encodes the indices, and not the data values, we 
+then add a PIR step to fetch the corresponding data.  Note that if 
+the COIE scheme admits false positives, it is possible that the number of false positives, and therefore the number of PIR queries, depends on the data, 
+leaking something to the Server.  To fix this problem, the client pads the number of PIR queries as follows.  It 
+fixes a bound $f_p$ on the number of false positives, and aborts if the actual number of false positives exceeds this bound.  Otherwise, the client uses enough dummy queries to pad the number of PIR queries to $s+ f_p$. 
 
 
 \begin{theorem}

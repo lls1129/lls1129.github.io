@@ -13,17 +13,22 @@
 \renewcommand{\subsubsection}[1]{\oldsubsubsubsection{#1}}
 \renewcommand{\subsubsubsection}[1]{\paragraph{#1}}
 
-% Input the files
+% Input the files. Each part uses its chapter's security-parameter symbol
+% (as at the top of securesearch.tex, securesampling.tex, minhash.tex, facts.tex).
 % secure search
+\renewcommand{\secparam}{\lambda}
 \input{securesearch/app}
 % secure sampling
 \section{Secure Sampling}
 \input{securesampling/apx_proofs}
 % Minhash
+\renewcommand{\secparam}{\kappa}
 \input{minhash/apx-prelim}
 \input{minhash/apx-ratio}
+\renewcommand{\secparam}{\lambda}
 \input{facts/prob-proofs}
 % BoSS
+\renewcommand{\secparam}{\kappa}
 \input{boss/apx}
 % \input{appendix_paper4}
 

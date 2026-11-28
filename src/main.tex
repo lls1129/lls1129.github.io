@@ -62,6 +62,22 @@
 % instead of letting a line run into the margin
 \setlength{\emergencystretch}{3em}
 
+% floats: a float of up to 80% of a page shares its page with text (by
+% default anything over half a page gets a page of its own, half empty)
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.1}
+% \FloatBarrier: places pending floats before going on (used where a
+% float would otherwise split a statement from its proof)
+\usepackage{placeins}
+% \needspace: start a new page if less than the given space is left
+\usepackage{needspace}
+
+% links work but are not boxed (the boxes print, and clash with the
+% blue/orange editing colors)
+\hypersetup{hidelinks}
+
 % Tectonic (XeTeX) only: these characters are missing from the T1 fonts;
 % pdflatex maps them through inputenc and is unaffected
 \ifXeTeX
@@ -556,6 +572,8 @@
   % universalmacro.tex, which loads them for the PDF, is not found by pandoc
   \newcommand{\xspace}{}
   % table and float helpers (PDF versions in universalmacro.tex)
+  \newcommand{\FloatBarrier}{}
+  \newcommand{\needspace}[1]{}
   \newcommand{\twolinecell}[2]{#1 #2}
   \newcommand{\htmlsplittable}{\end{table}\begin{table}}
   \newcommand{\htmlsplitfigure}{\end{figure}\begin{figure}}
@@ -647,6 +665,7 @@
 % This automatically generates the "Jump" links on the website
 % \href{http://lls1129.github.io/}{HTML Version}
 
+\clearpage
 \tableofcontents
 
 \newpage
@@ -654,14 +673,18 @@
 \input{abstract}
 \input{collaborators}
 \input{aidisclosure}
+\clearpage
 \input{introduction}
+\clearpage
 \input{literature}
 \input{researches}
+\clearpage
 \input{conclusion}
 %\input{reference}
 %\input{methodology}
 
 % \bibliography{bib/references,bib/CryptoBib/abbrev0,bib/CryptoBib/crypto}
+\clearpage
 \ifdefined\pandoc
   \section{References}
 \fi

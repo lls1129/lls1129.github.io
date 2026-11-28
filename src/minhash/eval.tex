@@ -98,21 +98,22 @@ estimates to lower the variance of the errors. To align with our other
 comparison with SFM, we report the relative root mean squared error of the union
 size. 
 
-\medskip
-\begin{minipage}[b]{0.45\textwidth}
+% the two figures were side by side at 0.45\textwidth (labels about 3pt);
+% each is now a float of its own at 0.9\textwidth
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{src/minhash/Images/MHL_SFM_GRR_Accuracy_1eps.png}
-\captionof{figure}{Accuracy: NMH, SFM, GRR. }
+\includegraphics[width=0.9\textwidth]{src/minhash/Images/MHL_SFM_GRR_Accuracy_1eps.png}
+\caption{Accuracy: NMH, SFM, GRR. }
 \label{fig:mh_sfm_grr_acc}
-\end{minipage}
-~~
-\begin{minipage}[b]{0.45\textwidth}
+\end{figure}
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{src/minhash/Images/MH_k_vs_eps_1mil.png}
+\includegraphics[width=0.9\textwidth]{src/minhash/Images/MH_k_vs_eps_1mil.png}
 % \vspace{-1em}
-\captionof{figure}{DDP based on $k$, and $JI$} 
+\caption{DDP based on $k$, and $JI$}
 \label{fig:mh_k_vs_eps}
-\end{minipage}
+\end{figure}
 
 \paragraph{Comparison Results.} 
 In Figure~\ref{fig:mh_sfm_grr_acc}, we demonstrate the comparison of NMH, SFM, and GRR. We set $n = 10^6$. The result shows that our error

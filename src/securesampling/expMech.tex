@@ -261,7 +261,7 @@ We now describe the distributed exponential mechanism where $P_b$ has
 input $D_b$ and the loss functions have low sensitivity.  This protocol
 is in the $\F_\oslone$-hybrid model.
 
-\floatname{algorithm}{Protocol}\label{prot:prodsampdp}
+\floatname{algorithm}{Protocol}
 \begin{algorithm}[htbp]
 \textbf{Inputs:} Party $P_b$ has input $D_b$   
 
@@ -301,8 +301,10 @@ is in the $\F_\oslone$-hybrid model.
 \end{enumerate}
 \textbf{Output:} Both parties output the sampled index $i$ or $\mathsf{abort}$. 
 
-\caption{Exponential Mechanism Protocol ($\Pi_{\mathsf{EM}}$) in the $\{\F_{2PC}, \F_\oslone \}$-hybrid model}
+\caption{Exponential Mechanism Protocol ($\Pi_{\mathsf{EM}}$) in the $\{\F_{2PC},\allowbreak \F_\oslone \}$-hybrid model}\label{prot:prodsampdp}
 \end{algorithm}
+% place Protocol 18 before Theorem 4.29, so that it does not split its proof
+\FloatBarrier
 
 
 \paragraph{Security.}
