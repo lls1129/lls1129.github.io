@@ -25,7 +25,7 @@ Table~\ref{boss:tab:params} lists the protocol and the workload parameters. Figu
 \midrule
 Recovery threshold $t$         & 10 distinct tags \\
 Chain length                   & 10 tags per report \\
-Complaints (reports) per epoch           & ${\le}\,2.1\cdot10^5$ (measured) \\
+Complaints per epoch           & ${\le}\,2.1\cdot10^5$ (measured) \\
 Tags per epoch $N$             & ${\le}\,2^{21}$ (measured) \\
 Statistical security $\kappa$  & 40 \\
 Message body (baseline)        & 2\,KB \\
@@ -72,7 +72,7 @@ Computation times are Criterion medians over $50$ to $100$ samples. The time to 
 \subsubsection{Server results}
 \label{boss:sec:server-results}
 
-Our main feasibility result is that an epoch of $N=10^6$ tags is processed online in $549$\,s (${\sim}9.1$\,min) on a LAN, $699$\,s (${\sim}11.7$\,min) at $30$\,ms RTT and $859$\,s (${\sim}14.3$\,min) at $60$\,ms, for $\$2.2$ to $\$3.5$ of computation on two servers. \Cref{boss:tab:e2e} gives the online time, the data sent and the compute cost at every size and round-trip time; \Cref{boss:fig:scaling} plots the times and \Cref{boss:fig:comm} the communication of each phase.
+Our main feasibility result is that an epoch of $N=10^6$ tags is processed online in $549$\,s (${\sim}9.1$\,min) on a LAN, $699$\,s (${\sim}11.7$\,min) at $30$\,ms RTT and $859$\,s (${\sim}14.3$\,min) at $60$\,ms, for $\$2.2$ to $\$3.5$ of computation on two servers. Figure~\ref{boss:fig:scaling} plots the times at all three round-trip times and Figure~\ref{boss:fig:comm} the communication; the full table of results is in \Cref{boss:tab:e2e}.
 
 \paragraph{Time.}
 With a small number of tags, network latency dominates the run time. At $10^6$ tags, tag validation takes only $25\,\%$ longer between the LAN and $60$\,ms, whereas threshold tag aggregation, which needs more than twice as many rounds, almost doubles the run time from $249$ to $485$\,s. 
@@ -85,7 +85,7 @@ Our results suggest that the server-side online computation of BoSS is practical
 
 \begin{figure}[!tb]\centering
 \includegraphics[width=0.9\textwidth]{src/boss/exp_plots/sweep_time.pdf}
-\caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), $30$ (same region) and $60$\,ms (across the country). End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags.}
+\caption{Online time versus the number of tags $N$ at an RTT of $0$ (LAN), $30$ and $60$\,ms. End to end is the sum of the two parts; the marked points off the powers of two are $10^5$, $10^6$ and $2\cdot 10^6$ tags.}
 \label{boss:fig:scaling}
 \end{figure}
 
@@ -217,8 +217,8 @@ travels next to the message body inside one Signal message.}
 \subsubsection{Client results}
 \label{boss:sec:client-results}
 
-\Cref{boss:fig:client-sending} shows the time of each client operation including sending, and \Cref{boss:tab:client-results} gives the computation, the total with the modeled sending time and the measured delivery between two clients for each operation.
-\Cref{boss:fig:client-data} shows the size of each message type, and \Cref{boss:tab:wire} breaks the label down by field.
+Figure~\ref{boss:fig:client-sending} shows the time of each client operation including sending and Figure~\ref{boss:fig:client-data} the bytes that each operation sends.
+The full table, with the computation, the total with the modeled sending time and the measured delivery between two clients for each operation, is in \Cref{boss:tab:client-results}, and \Cref{boss:tab:wire} gives the wire format.
 
 Receiving and verifying a message costs $0.59$\,ms on both MacBook M1 and in the iPhone~12 setting.  Sending costs $2.05$\,ms on the MacBook M1 and $3.35$\,ms in the iPhone~12 setting, the same for a new message and a forward, because both wrap nine tags, real or dummy. Building a report costs $1.15$\,ms on Macbook M1 and $1.80$\,ms in the iPhone~12 setting.
 

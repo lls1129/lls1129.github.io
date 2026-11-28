@@ -22,12 +22,12 @@ There have also been extensions of message franking to support anonymous communi
 tracing back through some or all of the message forwarding graph to find (e.g.) the source of a forwarded message \cite{CCS:TyaMieRis19,CCS:PeaEskBon21,EC:BGJP23,NDSS:WXLCYMD25},
 or both \cite{USENIX:IssAlhVar22,ESORICS:KenTanWu22}.
 
-\paragraph{Threshold complaints.}
-The most relevant prior works are two works on E2EE content moderation with a large threshold, which was studied in FACTS (\Cref{sec:facts-chapter}) in the single-server setting and by Bell and Eskandarian~\cite{PoPETS:BelEsk24} in the multi-server setting.
+\paragraph{Threshold reporting.}
+The most relevant prior works to ours are two papers on E2EE content moderation with a large threshold, which was studied in FACTS (\Cref{sec:facts-chapter}) in the single-server setting and by Bell and Eskandarian~\cite{PoPETS:BelEsk24} in the multi-server setting.
 As with heavy hitter protocols \cite{SP:BBCGI21,CCS:DSQGLH22,PoPETS:MouSarTso24,USENIX:LiNavTes24,PoPETS:MPDST25}, % EPRINT:EHBBG26
 they provide stronger privacy by only revealing reports that have been reported by multiple people.
-We note that both of these works reveal the message contents and the original \emph{source} who authored the message.
-By contrast, this chapter aims to unmask the supersharers of viral unwanted content: this is a trickier problem to define (\Cref{boss:sec:mgraph,boss:sec:ideal}) and it requires new algorithms and encodings of data to compute (\Cref{boss:sec:boss-protocol,boss:sec:protocol-sys}).
+We note that both of these papers reveal the message contents and the original \emph{source} who authored the message.
+By contrast, this work aims to unmask the supersharers of viral unwanted content: this is a trickier problem to define (\Cref{boss:sec:mgraph,boss:sec:ideal}) and it requires new algorithms and encodings of data to compute (\Cref{boss:sec:boss-protocol,boss:sec:protocol-sys}).
 
 \paragraph{Ethics and policy.}
 Any research that can reveal end-to-end encrypted content necessarily involves important ethical and policy questions.
@@ -35,7 +35,7 @@ We stress that any decision to deploy E2EE content moderation should be taken wi
 In other words: the ethical questions with E2EE moderation go beyond computer science; hence, prior works take a cross-disciplinary perspective
 \cite{pfefferkorn2022content,CDT,PoPETS:SchMay23,SOUPS:WWWMZ23,CSLaw:SchMay24}.
 
-We believe that computer science research can inform the policy discussion by showing what is possible---in this chapter, showing how to detect supersharers with \emph{more} privacy than the message franking systems in use, thanks to the large threshold before 
+We believe that computer science research can inform the policy discussion by showing what is possible---in this work, showing how to detect supersharers with \emph{more} privacy than the message franking systems in use, thanks to the large threshold before 
 anyone's identity is revealed.
 Our work also
 provides clients with agency over whether and what to report, and it gives autonomy for moderators to decide how to react when they learn of supersharers.
