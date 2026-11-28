@@ -1495,16 +1495,7 @@ hadd}\)</span></th>
 <th style="text-align: center;"><span class="math inline">\({\mathsf
 smult}\)</span></th>
 <th style="text-align: center;">communication</th>
-<th style="text-align: center;"><table>
-<tbody>
-<tr>
-<td style="text-align: center;">plaintext</td>
-</tr>
-<tr>
-<td style="text-align: center;">modulus</td>
-</tr>
-</tbody>
-</table></th>
+<th style="text-align: center;">plaintext modulus</th>
 </tr>
 </thead>
 <tbody>
@@ -3206,10 +3197,8 @@ protocol between server and clients is a 1Gbps LAN.</p>
 <p><span>For <span>LEAF+</span>, we plot the time for fetching only a
 <span> <strong>single</strong></span> record, since fetching <span
 class="math inline">\(s\)</span> records takes too long.</span></p>
-<hr />
-<p><strong>Protocol : Fetch time vs. Database size with <span
-class="math inline">\(s=16\)</span>.</strong></p>
-<hr />
+<figcaption>Fetch time vs. Database size with <span
+class="math inline">\(s=16\)</span>.</figcaption>
 </figure>
 <h4 data-number="3.7.1.7"
 id="results-fetch-time-vs.-database-size."><span
@@ -3255,10 +3244,8 @@ than in BF-COIE protocol, the encoding step of this protocol takes
 longer.</p>
 <figure id="fig:ct_s">
 <img src="src/securesearch/expimgs/Figure_S.png" />
-<hr />
-<p><strong>Protocol : Fetch time vs. Result set size with <span
-class="math inline">\(n=10,000\)</span>.</strong></p>
-<hr />
+<figcaption>Fetch time vs. Result set size with <span
+class="math inline">\(n=10,000\)</span>.</figcaption>
 </figure>
 <h4 data-number="3.7.1.8"
 id="results-fetch-time-vs.-the-result-set-size."><span
@@ -3374,11 +3361,9 @@ class="math inline">\(2\)</span></td>
 </tr>
 </tbody>
 </table>
-<hr />
-<p><strong>Protocol : The communication costs (<span
+<figcaption>The communication costs (<span
 class="math inline">\(n=10,000\)</span> and <span
-class="math inline">\(s=16\)</span>).</strong></p>
-<hr />
+class="math inline">\(s=16\)</span>).</figcaption>
 </figure>
 <p>To explain this table, we first need to explain how we determined the
 costs of LEAF+ and PIR.</p>
@@ -10681,22 +10666,18 @@ class="math inline">\(v\)</span> goes from (approximately) 740 to
 7400.</p>
 <figure id="fig:Accuracy">
 <img src="src/facts/imgs/ExplicitThresholdPlotsTitleless.png" />
-<hr />
-<p><strong>Protocol : The (left) Mean and (right) Relative Standard
-Deviation of Experimental Explicit Threshold vs. The Number of
-Background Complaints.</strong></p>
-<hr />
+<figcaption>The (left) Mean and (right) Relative Standard Deviation of
+Experimental Explicit Threshold vs. The Number of Background
+Complaints.</figcaption>
 </figure>
 <figure id="fig:report_msg_threshold">
 <img src="src/facts/imgs/var_threshold_size.png" />
-<hr />
-<p><strong>Protocol : Average complaint time as a function of the
-threshold with <span class="math inline">\(n=1,000,000\)</span>
-complaints per epoch. Complaint time is measured as the average of 100
-samples and has a variance of less than 5ms. Network latency shows the
-minimum latency required to transmit 3 sequential messages over the
-network, a lower bound on complaint time.</strong></p>
-<hr />
+<figcaption>Average complaint time as a function of the threshold with
+<span class="math inline">\(n=1,000,000\)</span> complaints per epoch.
+Complaint time is measured as the average of 100 samples and has a
+variance of less than 5ms. Network latency shows the minimum latency
+required to transmit 3 sequential messages over the network, a lower
+bound on complaint time.</figcaption>
 </figure>
 <h3 data-number="6.6.2" id="accuracy-and-stability"><span
 class="header-section-number">6.6.2</span> Accuracy and stability</h3>
@@ -11582,17 +11563,15 @@ more people at every depth of a [message forwarding tree] than the
 truth.”</p>
 <figure id="boss:fig:forwarding-example">
 <img src="src/boss/figs/forwarding-example.svg" style="width:80.0%" />
-<hr />
-<p><strong>Protocol : Example of message forwarding. Nodes denote
-clients and arrow labels show a simplified depiction of the tags (e.g.,
-<span class="math inline">\(a_{1}\)</span>, <span
+<figcaption>Example of message forwarding. Nodes denote clients and
+arrow labels show a simplified depiction of the tags (e.g., <span
+class="math inline">\(a_{1}\)</span>, <span
 class="math inline">\(a_{2}\)</span>, and <span
 class="math inline">\(a_{3}\)</span> identify Alice). If Dana and Doug
 report their tags (shown in red), then this adds 2 to Bob’s tally and 1
 to Alice’s tally. This rule thwarts sybil attacks: if malicious Eve
 forwards to her sybils Evan, Evel, and Evie and they all complain, then
-we only add 1 to Alice’s tally.</strong></p>
-<hr />
+we only add 1 to Alice’s tally.</figcaption>
 </figure>
 <h4 data-number="7.1.0.3"
 id="threshold-reporting-of-supersharers."><span
@@ -12751,6 +12730,7 @@ data-reference="boss:tab:notation">1</a> lists the notation used in all
 functionalities and protocols in this work.</p>
 <div id="boss:tab:notation">
 <table style="width:30%;">
+<caption>Notation used in the protocols.</caption>
 <colgroup>
 <col style="width: 30%" />
 <col />
@@ -12973,11 +12953,6 @@ class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{f}}\)</span></td>
 </tbody>
 </table>
 </div>
-<hr />
-<p><strong>Protocol : Notation used in the protocols.</strong></p>
-<hr />
-<p><span id="boss:tab:notation"
-data-label="boss:tab:notation"></span></p>
 <h3 data-number="7.5.1" id="boss:sub:moderator"><span
 class="header-section-number">7.5.1</span> Moderator setup</h3>
 <p>At the beginning of every epoch, the moderators <span
@@ -13223,11 +13198,9 @@ received message before forwarding.</p></li>
 </ul>
 <figure id="boss:fig:recursive-single-tag">
 <img src="src/boss/figs/tag-structure.svg" />
-<hr />
-<p><strong>Protocol : Recursive structure of one real tag in BoSS (three
+<figcaption> Recursive structure of one real tag in BoSS (three
 encryption layers shown). <span id="boss:fig:recursive-single-tag"
-data-label="boss:fig:recursive-single-tag"></span></strong></p>
-<hr />
+data-label="boss:fig:recursive-single-tag"></span></figcaption>
 </figure>
 <h4 data-number="7.5.3.1" id="tag-plaintext."><span
 class="header-section-number">7.5.3.1</span> Tag plaintext.</h4>
@@ -14132,6 +14105,8 @@ data-reference-type="ref"
 data-reference="boss:tab:crypto-assumptions">2</a>.</p>
 <div id="boss:tab:crypto-assumptions">
 <table style="width:34%;">
+<caption>Cryptographic primitives and security requirements for the BoSS
+protocol.</caption>
 <colgroup>
 <col style="width: 34%" />
 <col />
@@ -14182,12 +14157,6 @@ data-cites="AC:BelNam00 CCS:Rogaway02">[270], [271]</span></td>
 </tbody>
 </table>
 </div>
-<hr />
-<p><strong>Protocol : Cryptographic primitives and security requirements
-for the BoSS protocol.</strong></p>
-<hr />
-<p><span id="boss:tab:crypto-assumptions"
-data-label="boss:tab:crypto-assumptions"></span></p>
 <div id="boss:thm:boss-track" class="theorem">
 <p><strong>Theorem 74</strong>. Under the cryptographic assumptions in
 <a href="#boss:tab:crypto-assumptions" data-reference-type="ref+label"
@@ -14395,17 +14364,18 @@ forwarding and reporting a message; it reproduces the moderators’
 reference test vectors bit for bit, matching the servers’ data formats
 exactly.</p>
 <p>Table <a href="#boss:tab:params" data-reference-type="ref"
-data-reference="boss:tab:params">[boss:tab:params]</a> lists the
-protocol and the workload parameters. Figure <a
-href="#boss:fig:client-data" data-reference-type="ref"
-data-reference="boss:fig:client-data">12</a> shows the bytes the client
-places on the wire. A report carries ten tags: the nine wrapped tags of
-a message and the stamp of its last sender. An epoch of <span
-class="math inline">\(10^5\)</span> reports therefore yields <span
-class="math inline">\(N=10^6\)</span> tags; we measure epochs of up to
-<span class="math inline">\(N=2^{21}\)</span> tags.</p>
-<div id="boss:tab:specs">
+data-reference="boss:tab:params">3</a> lists the protocol and the
+workload parameters. Figure <a href="#boss:fig:client-data"
+data-reference-type="ref" data-reference="boss:fig:client-data">13</a>
+shows the bytes the client places on the wire. A report carries ten
+tags: the nine wrapped tags of a message and the stamp of its last
+sender. An epoch of <span class="math inline">\(10^5\)</span> reports
+therefore yields <span class="math inline">\(N=10^6\)</span> tags; we
+measure epochs of up to <span class="math inline">\(N=2^{21}\)</span>
+tags.</p>
+<div id="boss:tab:params">
 <table style="width:34%;">
+<caption>Protocol and workload parameters.</caption>
 <colgroup>
 <col style="width: 34%" />
 <col />
@@ -14481,12 +14451,10 @@ class="math inline">\(+\)</span> AES-256-GCM; Ed25519</td>
 </tbody>
 </table>
 </div>
-<hr />
-<p><strong>Protocol : Protocol and workload parameters.</strong></p>
-<hr />
-<p><span id="boss:tab:params" data-label="boss:tab:params"></span></p>
 <div id="boss:tab:specs">
 <table style="width:34%;">
+<caption>Server hardware and network. One AWS host simulates both
+servers, one socket each.</caption>
 <colgroup>
 <col style="width: 34%" />
 <col />
@@ -14540,11 +14508,6 @@ class="math inline">\(37.5\)</span> Gbit/s cap changes nothing)</td>
 </tbody>
 </table>
 </div>
-<hr />
-<p><strong>Protocol : Server hardware and network. One AWS host
-simulates both servers, one socket each.</strong></p>
-<hr />
-<p><span id="boss:tab:specs" data-label="boss:tab:specs"></span></p>
 <h3 data-number="7.8.2" id="boss:sec:setup"><span
 class="header-section-number">7.8.2</span> Experimental setup</h3>
 <p>For the server experiments, a single AWS host simulates both servers
@@ -14602,8 +14565,7 @@ data-reference="boss:fig:scaling">10</a> plots the times at all three
 round-trip times and Figure <a href="#boss:fig:comm"
 data-reference-type="ref" data-reference="boss:fig:comm">11</a> the
 communication; the full table of results is in <a href="#boss:tab:e2e"
-data-reference-type="ref+Label"
-data-reference="boss:tab:e2e">[boss:tab:e2e]</a>.</p>
+data-reference-type="ref+Label" data-reference="boss:tab:e2e">5</a>.</p>
 <h4 data-number="7.8.3.1" id="time."><span
 class="header-section-number">7.8.3.1</span> Time.</h4>
 <p>With a small number of tags, network latency dominates the run time.
@@ -14651,8 +14613,7 @@ server’s total online cost about <span
 class="math inline">\(\$16\)</span> per epoch.</p>
 <figure id="boss:fig:scaling">
 <embed src="src/boss/exp_plots/sweep_time.pdf" style="width:90.0%" />
-<hr />
-<p><strong>Protocol : Online time versus the number of tags <span
+<figcaption>Online time versus the number of tags <span
 class="math inline">\(N\)</span> at an RTT of <span
 class="math inline">\(0\)</span> (LAN), <span
 class="math inline">\(30\)</span> and <span
@@ -14660,63 +14621,191 @@ class="math inline">\(60\)</span> ms. End to end is the sum of the two
 parts; the marked points off the powers of two are <span
 class="math inline">\(10^5\)</span>, <span
 class="math inline">\(10^6\)</span> and <span
-class="math inline">\(2\cdot 10^6\)</span> tags.</strong></p>
-<hr />
+class="math inline">\(2\cdot 10^6\)</span> tags.</figcaption>
 </figure>
 <figure id="boss:fig:comm">
 <embed src="src/boss/exp_plots/sweep_traffic.pdf" style="width:90.0%" />
-<hr />
-<p><strong>Protocol : Data sent by one server versus the number of tags
-<span class="math inline">\(N\)</span>; it is the same at every
-latency.</strong></p>
-<hr />
+<figcaption>Data sent by one server versus the number of tags <span
+class="math inline">\(N\)</span>; it is the same at every
+latency.</figcaption>
 </figure>
-<div class="tabular">
-<p><span>l rrr rrr rrr r r</span> &amp; &amp; &amp; &amp; Sent/server
-&amp; Cost<br />
-(lr)<span>2-4</span>(lr)<span>5-7</span>(lr)<span>8-10</span> <span
-class="math inline">\(N\)</span> (tags) &amp; 0 &amp; 30 &amp; 60 &amp;
-0 &amp; 30 &amp; 60 &amp; 0 &amp; 30 &amp; 60 &amp; (GB) &amp; ($)<br />
-<span class="math inline">\(2^{10}\)</span> &amp; 0.9 &amp; 28.0 &amp;
-44.6 &amp; 0.8 &amp; 38.5 &amp; 72.6 &amp; 1.8 &amp; 66.4 &amp; 117
-&amp; 0.27 &amp; 0.48<br />
-<span class="math inline">\(2^{12}\)</span> &amp; 1.7 &amp; 27.8 &amp;
-44.6 &amp; 1.3 &amp; 48.5 &amp; 91.2 &amp; 3.0 &amp; 76.3 &amp; 136
-&amp; 1.1 &amp; 0.55<br />
-<span class="math inline">\(2^{14}\)</span> &amp; 5.5 &amp; 28.0 &amp;
-45.4 &amp; 3.4 &amp; 53.9 &amp; 99.6 &amp; 8.9 &amp; 81.9 &amp; 145
-&amp; 5.0 &amp; 0.59<br />
-<span class="math inline">\(2^{16}\)</span> &amp; 19.3 &amp; 39.6 &amp;
-57.9 &amp; 14.9 &amp; 88.2 &amp; 155 &amp; 34.2 &amp; 128 &amp; 213
-&amp; 19.5 &amp; 0.86<br />
-<span class="math inline">\(2^{18}\)</span> &amp; 77.1 &amp; 95.7 &amp;
-114 &amp; 58.0 &amp; 140 &amp; 221 &amp; 135 &amp; 236 &amp; 335 &amp;
-78.5 &amp; 1.36<br />
-<span class="math inline">\(2^{20}\)</span> &amp; 309 &amp; 346 &amp;
-386 &amp; 230 &amp; 339 &amp; 451 &amp; 540 &amp; 686 &amp; 837 &amp;
-317 &amp; 3.40<br />
-<span class="math inline">\(2^{21}\)</span> &amp; 602 &amp; 673 &amp;
-747 &amp; 481 &amp; 616 &amp; 764 &amp; 1<span>,</span>083 &amp;
-1<span>,</span>289 &amp; 1<span>,</span>511 &amp; 641 &amp; 6.13<br />
-<span class="math inline">\(10^5\)</span> &amp; 31.4 &amp; 50.7 &amp;
-69.4 &amp; 29.0 &amp; 107 &amp; 180 &amp; 60.4 &amp; 157 &amp; 249 &amp;
-30.9 &amp; 1.01<br />
-<span class="math inline">\(10^6\)</span> &amp; 300 &amp; 336 &amp; 374
-&amp; 249 &amp; 363 &amp; 485 &amp; 549 &amp; 699 &amp; 859 &amp; 307
-&amp; 3.49<br />
-</p>
-</div>
-<hr />
-<p><strong>Protocol : Online time in seconds at an RTT of <span
+<div id="boss:tab:e2e">
+<table>
+<caption>Online time in seconds at an RTT of <span
 class="math inline">\(0\)</span> (LAN, within the same datacenter),
 <span class="math inline">\(30\)</span> ms (within the same region) and
 <span class="math inline">\(60\)</span> ms (across the country), data
 sent by one server (the same at every latency), and compute cost of one
 epoch at <span class="math inline">\(60\)</span> ms (end-to-end time
 <span class="math inline">\(\times\,\$7.30/\text{hr}\times 2\)</span>
-servers).</strong></p>
-<hr />
-<p><span id="boss:tab:e2e" data-label="boss:tab:e2e"></span></p>
+servers).</caption>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th colspan="3" style="text-align: center;">Tag validation (s)</th>
+<th colspan="3" style="text-align: center;">Threshold tag aggregation
+(s)</th>
+<th colspan="3" style="text-align: center;"><strong>End to end
+(s)</strong></th>
+<th style="text-align: right;">Sent/server</th>
+<th style="text-align: right;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td
+style="text-align: left;"><span>2-4</span>(lr)<span>5-7</span>(lr)<span>8-10</span>
+<span class="math inline">\(N\)</span> (tags)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">(GB)</td>
+<td style="text-align: right;">($)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{10}\)</span></td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">28.0</td>
+<td style="text-align: right;">44.6</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">38.5</td>
+<td style="text-align: right;">72.6</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">66.4</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.48</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{12}\)</span></td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">27.8</td>
+<td style="text-align: right;">44.6</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">48.5</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">76.3</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{14}\)</span></td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">28.0</td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">53.9</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">8.9</td>
+<td style="text-align: right;">81.9</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">0.59</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{16}\)</span></td>
+<td style="text-align: right;">19.3</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">57.9</td>
+<td style="text-align: right;">14.9</td>
+<td style="text-align: right;">88.2</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">34.2</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">19.5</td>
+<td style="text-align: right;">0.86</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{18}\)</span></td>
+<td style="text-align: right;">77.1</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">58.0</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">335</td>
+<td style="text-align: right;">78.5</td>
+<td style="text-align: right;">1.36</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{20}\)</span></td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">386</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">451</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">686</td>
+<td style="text-align: right;">837</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">3.40</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(2^{21}\)</span></td>
+<td style="text-align: right;">602</td>
+<td style="text-align: right;">673</td>
+<td style="text-align: right;">747</td>
+<td style="text-align: right;">481</td>
+<td style="text-align: right;">616</td>
+<td style="text-align: right;">764</td>
+<td style="text-align: right;">1<span>,</span>083</td>
+<td style="text-align: right;">1<span>,</span>289</td>
+<td style="text-align: right;">1<span>,</span>511</td>
+<td style="text-align: right;">641</td>
+<td style="text-align: right;">6.13</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(10^5\)</span></td>
+<td style="text-align: right;">31.4</td>
+<td style="text-align: right;">50.7</td>
+<td style="text-align: right;">69.4</td>
+<td style="text-align: right;">29.0</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">60.4</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">30.9</td>
+<td style="text-align: right;">1.01</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(10^6\)</span></td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">336</td>
+<td style="text-align: right;">374</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">363</td>
+<td style="text-align: right;">485</td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">699</td>
+<td style="text-align: right;">859</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">3.49</td>
+</tr>
+</tbody>
+</table>
+</div>
 <h3 data-number="7.8.4" id="boss:sec:improvements"><span
 class="header-section-number">7.8.4</span> Optimization of server-side
 2PC computation</h3>
@@ -14760,60 +14849,159 @@ class="math inline">\(N=10^6\)</span>. We shuffle the records
 obliviously first and open the comparison outcomes of an ordinary
 quicksort; this costs <span class="math inline">\(O(N\log
 N)\approx2\times10^7\)</span> comparisons in expectation.</p>
-<figure id="boss:fig:client-data">
+<figure id="boss:fig:client-sending">
 <embed src="src/boss/exp_plots/sending_5g_with_4g.pdf" />
-<hr />
-<p><strong>Protocol : Time of each client operation including sending,
-over 5G and 4G LTE.</strong></p>
-<hr />
-<embed src="src/boss/exp_plots/data_sent.pdf" />
-<hr />
-<p><strong>Protocol : Bytes on the wire of a bare Signal message, a
-message with its label, and a report.</strong></p>
-<hr />
+<figcaption>Time of each client operation including sending, over 5G and
+4G LTE.</figcaption>
 </figure>
-<div class="tabular*">
-<p><span>@l l r r rr rr@</span> &amp; &amp; <strong>Wire</strong> &amp;
-<strong>Comp.</strong> &amp; &amp;<br />
-(lr)<span>5-6</span>(l)<span>7-8</span> <strong>Operation</strong> &amp;
-<strong>Device</strong> &amp; (B) &amp; (ms) &amp; 5G &amp; 4G &amp; 5G
-&amp; 4G<br />
-Signal baseline &amp; MacBook M1 &amp; 2<span>,</span>154 &amp; 0.07
-&amp; 45.4 &amp; 59.3 &amp; 45.6 &amp; 59.7<br />
-&amp; iPhone 12 &amp; &amp; 0.07 &amp; 45.4 &amp; 59.3 &amp; 45.6 &amp;
-59.7<br />
-Send, originate &amp; MacBook M1 &amp; 6<span>,</span>714 &amp; 2.05
-&amp; 50.2 &amp; 63.8 &amp; 51.2 &amp; 66.7<br />
-&amp; iPhone 12 &amp; &amp; 3.35 &amp; 51.5 &amp; 65.1 &amp; 52.6 &amp;
-68.6<br />
-Send, forward &amp; MacBook M1 &amp; 6<span>,</span>714 &amp; 2.05 &amp;
-50.2 &amp; 63.8 &amp; 51.1 &amp; 65.8<br />
-&amp; iPhone 12 &amp; &amp; 3.35 &amp; 51.5 &amp; 65.1 &amp; 52.5 &amp;
-67.1<br />
-Receive, verify &amp; MacBook M1 &amp; — &amp; 0.59 &amp; 0.59 &amp;
-0.59 &amp; — &amp; —<br />
-&amp; iPhone 12 &amp; &amp; 0.59 &amp; 0.59 &amp; 0.59 &amp; — &amp;
-—<br />
-Report &amp; MacBook M1 &amp; 4<span>,</span>448 &amp; 1.15 &amp; 47.9
-&amp; 61.6 &amp; 48.1 &amp; 62.4<br />
-&amp; iPhone 12 &amp; &amp; 1.80 &amp; 48.5 &amp; 62.3 &amp; 48.8 &amp;
-63.0<br />
-</p>
-</div>
-<hr />
-<p><strong>Protocol : Client results. MacBook M1: 4 threads; iPhone 12:
-estimated with 2 threads. Comp.: computation, including Signal
-encryption (send rows) or decryption (receive row). Total <span
+<figure id="boss:fig:client-data">
+<embed src="src/boss/exp_plots/data_sent.pdf" />
+<figcaption>Bytes on the wire of a bare Signal message, a message with
+its label, and a report.</figcaption>
+</figure>
+<div id="boss:tab:client-results">
+<table>
+<caption>Client results. MacBook M1: 4 threads; iPhone 12: estimated
+with 2 threads. Comp.: computation, including Signal encryption (send
+rows) or decryption (receive row). Total <span
 class="math inline">\(=\)</span> computation <span
 class="math inline">\(+\)</span> modeled sending. Delivery is measured
 through the emulated link (median of 40) and, for the send rows,
 includes the recipient’s receive and verify. 4G is the 4G LTE
-profile.</strong></p>
-<hr />
-<p><span id="boss:tab:client-results"
-data-label="boss:tab:client-results"></span></p>
+profile.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><strong>Wire</strong></th>
+<th style="text-align: right;"><strong>Comp.</strong></th>
+<th colspan="2" style="text-align: center;"><strong>Total
+(ms)</strong></th>
+<th colspan="2" style="text-align: center;"><strong>Delivery
+(ms)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span>5-6</span>(l)<span>7-8</span>
+<strong>Operation</strong></td>
+<td style="text-align: left;"><strong>Device</strong></td>
+<td style="text-align: right;">(B)</td>
+<td style="text-align: right;">(ms)</td>
+<td style="text-align: right;">5G</td>
+<td style="text-align: right;">4G</td>
+<td style="text-align: right;">5G</td>
+<td style="text-align: right;">4G</td>
+</tr>
+<tr>
+<td style="text-align: left;">Signal baseline</td>
+<td style="text-align: left;">MacBook M1</td>
+<td style="text-align: right;">2<span>,</span>154</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">59.7</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">iPhone 12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">59.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Send, originate</td>
+<td style="text-align: left;">MacBook M1</td>
+<td style="text-align: right;">6<span>,</span>714</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">50.2</td>
+<td style="text-align: right;">63.8</td>
+<td style="text-align: right;">51.2</td>
+<td style="text-align: right;">66.7</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">iPhone 12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">51.5</td>
+<td style="text-align: right;">65.1</td>
+<td style="text-align: right;">52.6</td>
+<td style="text-align: right;">68.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Send, forward</td>
+<td style="text-align: left;">MacBook M1</td>
+<td style="text-align: right;">6<span>,</span>714</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">50.2</td>
+<td style="text-align: right;">63.8</td>
+<td style="text-align: right;">51.1</td>
+<td style="text-align: right;">65.8</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">iPhone 12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">51.5</td>
+<td style="text-align: right;">65.1</td>
+<td style="text-align: right;">52.5</td>
+<td style="text-align: right;">67.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Receive, verify</td>
+<td style="text-align: left;">MacBook M1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">iPhone 12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Report</td>
+<td style="text-align: left;">MacBook M1</td>
+<td style="text-align: right;">4<span>,</span>448</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">47.9</td>
+<td style="text-align: right;">61.6</td>
+<td style="text-align: right;">48.1</td>
+<td style="text-align: right;">62.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">iPhone 12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.80</td>
+<td style="text-align: right;">48.5</td>
+<td style="text-align: right;">62.3</td>
+<td style="text-align: right;">48.8</td>
+<td style="text-align: right;">63.0</td>
+</tr>
+</tbody>
+</table>
+</div>
 <div id="boss:tab:wire">
 <table style="width:46%;">
+<caption>Client wire format; an element of <span
+class="math inline">\(\mathbb{F}_p\)</span> is <span
+class="math inline">\(32\)</span> B. The label travels next to the
+message body inside one Signal message.</caption>
 <colgroup>
 <col style="width: 34%" />
 <col style="width: 12%" />
@@ -14894,27 +15082,20 @@ class="math inline">\(+\)</span> label</td>
 </tbody>
 </table>
 </div>
-<hr />
-<p><strong>Protocol : Client wire format; an element of <span
-class="math inline">\(\mathbb{F}_p\)</span> is <span
-class="math inline">\(32\)</span> B. The label travels next to the
-message body inside one Signal message.</strong></p>
-<hr />
-<p><span id="boss:tab:wire" data-label="boss:tab:wire"></span></p>
 <h3 data-number="7.8.5" id="boss:sec:client-results"><span
 class="header-section-number">7.8.5</span> Client results</h3>
 <p>Figure <a href="#boss:fig:client-sending" data-reference-type="ref"
-data-reference="boss:fig:client-sending">[boss:fig:client-sending]</a>
-shows the time of each client operation including sending and Figure <a
+data-reference="boss:fig:client-sending">12</a> shows the time of each
+client operation including sending and Figure <a
 href="#boss:fig:client-data" data-reference-type="ref"
-data-reference="boss:fig:client-data">12</a> the bytes that each
+data-reference="boss:fig:client-data">13</a> the bytes that each
 operation sends. The full table, with the computation, the total with
 the modeled sending time and the measured delivery between two clients
 for each operation, is in <a href="#boss:tab:client-results"
 data-reference-type="ref+Label"
-data-reference="boss:tab:client-results">[boss:tab:client-results]</a>,
-and <a href="#boss:tab:wire" data-reference-type="ref+Label"
-data-reference="boss:tab:wire">5</a> gives the wire format.</p>
+data-reference="boss:tab:client-results">6</a>, and <a
+href="#boss:tab:wire" data-reference-type="ref+Label"
+data-reference="boss:tab:wire">7</a> gives the wire format.</p>
 <p>Receiving and verifying a message costs <span
 class="math inline">\(0.59\)</span> ms on both MacBook M1 and in the
 iPhone 12 setting. Sending costs <span
