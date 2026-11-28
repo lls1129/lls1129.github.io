@@ -286,7 +286,7 @@ id="toc-compressed-oblivious-data-encoding"><span
 class="toc-section-number">3.3.2</span> Compressed Oblivious Data
 Encoding</a></li>
 </ul></li>
-<li><a href="#coie-schemes" id="toc-coie-schemes"><span
+<li><a href="#sec:coie-schemes" id="toc-sec:coie-schemes"><span
 class="toc-section-number">3.4</span> COIE Schemes </a>
 <ul>
 <li><a href="#a-warm-up-construction"
@@ -299,7 +299,7 @@ id="toc-coie-scheme-based-on-power-sums"><span
 class="toc-section-number">3.4.3</span> COIE Scheme Based on Power
 Sums</a></li>
 </ul></li>
-<li><a href="#code-scheme" id="toc-code-scheme"><span
+<li><a href="#sec:code-scheme" id="toc-sec:code-scheme"><span
 class="toc-section-number">3.5</span> CODE Scheme</a>
 <ul>
 <li><a href="#ssec:countingBloom" id="toc-ssec:countingBloom"><span
@@ -321,12 +321,10 @@ Search</a></li>
 id="toc-security-of-setup-free-secure-search"><span
 class="toc-section-number">3.6.2</span> Security of Setup-free Secure
 Search</a></li>
-<li><a href="#from-coie-to-secure-search"
-id="toc-from-coie-to-secure-search"><span
+<li><a href="#sec:coie-to-ss" id="toc-sec:coie-to-ss"><span
 class="toc-section-number">3.6.3</span> From COIE to Secure
 Search</a></li>
-<li><a href="#from-code-to-secure-search"
-id="toc-from-code-to-secure-search"><span
+<li><a href="#sec:code-to-ss" id="toc-sec:code-to-ss"><span
 class="toc-section-number">3.6.4</span> From CODE to Secure
 Search</a></li>
 </ul></li>
@@ -1657,16 +1655,22 @@ Information Retrieval).</h4>
 are presented in Figure <a href="#fig:comparison"
 data-reference-type="ref" data-reference="fig:comparison">2</a>.</p>
 <p>In some of our protocols (i.e., the search protocols with BF-COIE and
-PS-COIE; see Sections 4 and 6.3 for more detail), the indices and actual
-records are fetched in separate steps. This allows us to focus on
-optimizing the retrieval of the indices after which the values can be
-fetched using an efficient (setup-free) PIR protocol resulting in
+PS-COIE; see Sections <a href="#sec:coie-schemes"
+data-reference-type="ref" data-reference="sec:coie-schemes">3.4</a>
+and <a href="#sec:coie-to-ss" data-reference-type="ref"
+data-reference="sec:coie-to-ss">3.6.3</a> for more detail), the indices
+and actual records are fetched in separate steps. This allows us to
+focus on optimizing the retrieval of the indices after which the values
+can be fetched using an efficient (setup-free) PIR protocol resulting in
 overall savings.</p>
 <p>However, if reliance on PIR is undesirable, we also offer a variant
 that fetches the values directly (i.e., the protocol w/ BFS-CODE in
 Figure <a href="#fig:comparison" data-reference-type="ref"
-data-reference="fig:comparison">2</a>; see Sections 5 and 6.4 for more
-detail), as in prior work.</p>
+data-reference="fig:comparison">2</a>; see Sections <a
+href="#sec:code-scheme" data-reference-type="ref"
+data-reference="sec:code-scheme">3.5</a> and <a href="#sec:code-to-ss"
+data-reference-type="ref" data-reference="sec:code-to-ss">3.6.4</a> for
+more detail), as in prior work.</p>
 <h4 data-number="3.1.2.5" id="implementation."><span
 class="header-section-number">3.1.2.5</span> Implementation.</h4>
 <p>We implement all of our proposed schemes and compare their
@@ -2021,7 +2025,7 @@ i \in \mathsf{idx}(v)\}},\]</span> where <span class="math inline">\(V =
 <p>We require <span class="math inline">\(|E| \le f_p\)</span> with the
 overwhelming probability over the randomness of <span
 class="math inline">\(\mathsf{Encode}\)</span>.</p>
-<h2 data-number="3.4" id="coie-schemes"><span
+<h2 data-number="3.4" id="sec:coie-schemes"><span
 class="header-section-number">3.4</span> COIE Schemes </h2>
 <p>We assume the input index vector <span class="math inline">\(v \in
 \{0,1\}^n\)</span> is sparse. In particular, throughout the paper, we
@@ -2501,7 +2505,7 @@ class="math inline">\(O(s^3 \log p)\)</span>, where <span
 class="math inline">\(p\)</span> is the plaintext modulus of the
 underlying FHE, by using the Cantor–Zassenhaus algorithm <span
 class="citation" data-cites="CanZas81">[120]</span>.</p>
-<h2 data-number="3.5" id="code-scheme"><span
+<h2 data-number="3.5" id="sec:code-scheme"><span
 class="header-section-number">3.5</span> CODE Scheme</h2>
 <p>In the previous section, we showed two constructions of COIE schemes
 for encoding a vector of indices using sublinear storage. We now turn to
@@ -2841,7 +2845,7 @@ negligible advantage <span
 class="math inline">\(\mathsf{Adv}_\mathsf{FHE}^\mathsf{sec\mbox{-}search}(\mathcal{A})\le
 \mathsf{negl}(\kappa)\)</span> in the game above.</p>
 </div>
-<h3 data-number="3.6.3" id="from-coie-to-secure-search"><span
+<h3 data-number="3.6.3" id="sec:coie-to-ss"><span
 class="header-section-number">3.6.3</span> From COIE to Secure
 Search</h3>
 <p>We next present our framework for obtaining Secure Search from COIE.
@@ -2997,7 +3001,7 @@ negligible.</p>
 query applied to two different databases follows nearly
 identically. ◻</p>
 </div>
-<h3 data-number="3.6.4" id="from-code-to-secure-search"><span
+<h3 data-number="3.6.4" id="sec:code-to-ss"><span
 class="header-section-number">3.6.4</span> From CODE to Secure
 Search</h3>
 <p>We next present our framework for obtaining Secure Search from
