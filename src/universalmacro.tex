@@ -555,6 +555,22 @@ rline{Good}_{i-1}}}
 %%%%%%% BoSS specific commands (chapter "BoSS")
 \input{boss/macros}
 
+%%%%%%% Review colors, kept until a milestone.
+% \rvnew{...}   text written during the thesis integration (blue)
+% \rvadapt{...} original text recomposed or reworded for a move or merge (orange)
+% Change \showeditstrue to \showeditsfalse to print everything in black.
+\ifdefined\pandoc\else
+  \newif\ifshowedits
+  \showeditstrue
+  \ifshowedits
+    \DeclareRobustCommand{\rvnew}[1]{{\color{blue}#1}}
+    \DeclareRobustCommand{\rvadapt}[1]{{\color{orange!85!black}#1}}
+  \else
+    \DeclareRobustCommand{\rvnew}[1]{#1}
+    \DeclareRobustCommand{\rvadapt}[1]{#1}
+  \fi
+\fi
+
 %%%%%%% FACTS specific commands
 \newcommand{\FACTS}{\textsf{FACTS}}
 

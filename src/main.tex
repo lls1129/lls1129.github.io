@@ -55,6 +55,9 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode} 
 
+% let long URLs in the bibliography break at any character
+\usepackage{xurl}
+
 % packages used by the BoSS chapter
 \usepackage{array}
 \usepackage{xspace}
@@ -514,6 +517,9 @@
   %   }
   %   {\par\noindent\rule{\linewidth}{2pt}\bigskip}
   % \)
+  % review colors (see universalmacro.tex) are plain text in the HTML version
+  \newcommand{\rvnew}[1]{#1}
+  \newcommand{\rvadapt}[1]{#1}
   \else
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % for protocol in pdf, comment all but one. 
@@ -538,9 +544,9 @@
 \fi
 
 % This title becomes the main web header
-\title{Privacy at Scale: Efficient Protocols for Secure Computation and Accountable Encrypted Messaging}
+\title{\rvnew{Privacy at Scale: Efficient Protocols for Secure Computation and Accountable Encrypted Messaging}}
 \author{Linsheng Liu}
-\date{A dissertation submitted in partial fulfillment of the requirements for the degree of Doctor of Philosophy\\[1ex]\today\\
+\date{\rvnew{A dissertation submitted in partial fulfillment of the requirements for the degree of Doctor of Philosophy}\\[1ex]\today\\
     % \ifdefined\pandoc
     %     \medskip
     %     \textbf{\href{http://lls1129.github.io/main.pdf}{[Download PDF Version]}}
@@ -551,6 +557,9 @@
     % \fi
 }
 \maketitle
+\ifdefined\pandoc\else\ifshowedits
+\begin{center}\fbox{\parbox{0.9\linewidth}{\small\textbf{Editing colors.} \rvnew{Blue}: text written during the thesis integration that is not in the original papers or the proposal. \rvadapt{Orange}: original sentences recomposed or reworded for a move or merge. Black: original text (including the approved terminology changes and cross-references). Set \texttt{\textbackslash showeditsfalse} in \texttt{universalmacro.tex} to print everything in black.}}\end{center}
+\fi\fi
 
 % ---- Title candidates (draft only) --------------------------------
 % Set \showtitleoptionsfalse (or delete this block) once the title is final.

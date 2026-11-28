@@ -490,8 +490,8 @@ of $\vec{w}'$ becomes 1.
 
 In a situation where the low precision is acceptable, this OT-based
 solution could be more efficient. However, if one needs a higher level
-of precision, we recommend using the FHE-based solution described in
-Section~\ref{sec:L1prot}.  We also observe that by using an OT protocol with
+of precision, we recommend using the FHE-based solution \rvadapt{described in
+Section~\ref{sec:L1prot}}.  We also observe that by using an OT protocol with
 $O(\log m)$ communication~\cite[Theorem 2.2]{IMS+09}, we expect we could
 support fairly large values of $m$.  The bottleneck on larger $m$ is
 likely to be storage, and the computation time needed for the OT.
@@ -527,7 +527,7 @@ The proof is found in \Cref{apx:pfOsampleOT}.
 
 \subsubsection{$L_1$ sampling protocol with secret shared output}
 \label{sec:ss-ssl1}
-Our $L_2$ sampling protocol (Section~\ref{sec:secure}) uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties. We give a more formal description of the functionality $\F_{L_1}^{ss}$.
+\rvadapt{Our $L_2$ sampling protocol (Section~\ref{sec:secure}) uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties.} We give a more formal description of the functionality $\F_{L_1}^{ss}$.
 
 \bbox
 {

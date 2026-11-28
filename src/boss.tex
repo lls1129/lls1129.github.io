@@ -1,8 +1,8 @@
 
-\section{BoSS: Identifying Supersharers of Unwanted Content}
+\section{\rvnew{BoSS: Identifying Supersharers of Unwanted Content}}
 \label{sec:boss}
 
-This chapter is based on joint work with Arkady Yerukhimovich, Daniel S.\ Roche, and Mayank Varia, ``The Bane of Super Spreaders (BoSS): Identifying Patterns of Unwanted Content in End-to-End Encrypted Messaging.''
+\rvnew{This chapter is based on joint work with Arkady Yerukhimovich, Daniel S.\ Roche, and Mayank Varia, ``The Bane of Super Spreaders (BoSS): Identifying Patterns of Unwanted Content in End-to-End Encrypted Messaging.''
 
 \paragraph{Relation to FACTS.}
 FACTS (\Cref{sec:facts-chapter}) reveals the \emph{originator} of a message once that message receives a threshold number of complaints.
@@ -14,7 +14,7 @@ We keep the terminology of FACTS where the two chapters overlap.
 A user \emph{complains} about a message, and the threshold $t$ counts complaints.
 In BoSS a complaint is carried by a cryptographic object that we call a \emph{report} (created by the $\createreport$ command); ``report'' always refers to this object.
 A \emph{tag} in this chapter is one encrypted entry in the forwarding history attached to a message (\Cref{boss:sub:message-structure}); it is unrelated to the message tag of FACTS.
-As in FACTS, protocols run in epochs, and the complaint tally of each epoch is computed once at its end.
+As in FACTS, protocols run in epochs, and the complaint tally of each epoch is computed once at its end.}
 
 \input{boss/intro}
 \input{boss/related}
