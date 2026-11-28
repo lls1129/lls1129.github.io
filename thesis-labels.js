@@ -669,6 +669,22 @@ window.THESIS_LABELS = {
 "6.4",
 "subsection"
 ],
+"sec:code-scheme": [
+"3.5",
+"subsection"
+],
+"sec:code-to-ss": [
+"3.6.4",
+"subsubsection"
+],
+"sec:coie-schemes": [
+"3.4",
+"subsection"
+],
+"sec:coie-to-ss": [
+"3.6.3",
+"subsubsection"
+],
 "sec:comm": [
 "3.7.3",
 "subsubsection"

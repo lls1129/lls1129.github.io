@@ -250,9 +250,9 @@ The asymptotic complexities and trade-offs of the search protocols are presented
 Figure~\ref{fig:comparison}.
 
 In some of our
-protocols (i.e., the search protocols with BF-COIE and PS-COIE; see Sections 4 and 6.3 for more detail), the indices and actual records are fetched in separate steps.  This allows us to focus on optimizing the retrieval of the indices after which the values can be fetched using an efficient (setup-free) PIR protocol resulting in overall savings.  
+protocols (i.e., the search protocols with BF-COIE and PS-COIE; see Sections~\rvadapt{\ref{sec:coie-schemes}} and~\rvadapt{\ref{sec:coie-to-ss}} for more detail), the indices and actual records are fetched in separate steps.  This allows us to focus on optimizing the retrieval of the indices after which the values can be fetched using an efficient (setup-free) PIR protocol resulting in overall savings.  
 
-However, if reliance on PIR is undesirable, we also offer a variant that fetches the values directly (i.e., the protocol w/ BFS-CODE in Figure~\ref{fig:comparison}; see Sections 5 and 6.4 for more detail), as in prior work.
+However, if reliance on PIR is undesirable, we also offer a variant that fetches the values directly (i.e., the protocol w/ BFS-CODE in Figure~\ref{fig:comparison}; see Sections~\rvadapt{\ref{sec:code-scheme}} and~\rvadapt{\ref{sec:code-to-ss}} for more detail), as in prior work.
 
 
 % Due to this approach, those protocols can benefit from employing more
