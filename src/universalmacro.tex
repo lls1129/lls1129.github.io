@@ -555,6 +555,14 @@ rline{Good}_{i-1}}}
 %%%%%%% BoSS specific commands (chapter "BoSS")
 \input{boss/macros}
 
+%%%%%%% Table and float helpers. The HTML (pandoc) build cannot parse \shortstack,
+%%%%%%% tabular*, or two captions in one float; main.tex's pandoc block gives each
+%%%%%%% helper a plain-HTML definition, and in the PDF they behave as below.
+\providecommand{\twolinecell}[2]{\shortstack{#1\\#2}}
+\providecommand{\htmlsplittable}{}    % HTML: start a new table float here
+\providecommand{\htmlsplitfigure}{}   % HTML: start a new figure float here
+\newenvironment{fullwidthtabular}[1]{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1}}{\end{tabular*}}
+
 %%%%%%% Review colors, kept until a milestone.
 % \rvnew{...}   text written during the thesis integration (blue)
 % \rvadapt{...} original text recomposed or reworded for a move or merge (orange)

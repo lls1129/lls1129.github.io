@@ -419,6 +419,10 @@
     }
 
 % --- B. Handle \begin{algorithm} environment ---
+    % pandoc has no grouping: a \caption redefined inside the environment
+    % would stay redefined for every later figure, so keep the original
+    % and restore it at \end{algorithm}
+    \let\pandoccaption\caption
     \renewenvironment{algorithm}[1][]{
         \par\vspace{1em}
         % Redefine caption to act as the header printer
@@ -431,6 +435,7 @@
         % This runs at \end{algorithm}
         \par\noindent\rule{\linewidth}{2pt} % Thick Bottom Line
         \vspace{1em}
+        \let\caption\pandoccaption
     }
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     
@@ -539,6 +544,11 @@
   % BoSS chapter macros and plain-HTML versions of its boxes (\fitwidth included);
   % universalmacro.tex, which loads them for the PDF, is not found by pandoc
   \newcommand{\xspace}{}
+  % table and float helpers (PDF versions in universalmacro.tex)
+  \newcommand{\twolinecell}[2]{#1 #2}
+  \newcommand{\htmlsplittable}{\end{table}\begin{table}}
+  \newcommand{\htmlsplitfigure}{\end{figure}\begin{figure}}
+  \newenvironment{fullwidthtabular}[1]{\begin{tabular}{#1}}{\end{tabular}}
   \newcommand{\Z}{\mathcal{Z}}
   \newcommand{\pk}{{\small\mathrm{PK}}}   % small-caps \textsc{pk} in the PDF
   \input{boss/macros}

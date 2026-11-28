@@ -162,7 +162,7 @@ In this paper, we answer both of the above questions affirmatively.
 %\begin{tabular*}{\textwidth}{c @{\extracolsep{\fill}} lccccccc}
 %\small
 \hline 
-  & rounds & \#Match & ${\sf hmult}$ & ${\sf hadd}$ & ${\sf smult}$ & communication  & \begin{tabular}[b]{@{}c@{}}plaintext\\ modulus\end{tabular} \\
+  & rounds & \#Match & ${\sf hmult}$ & ${\sf hadd}$ & ${\sf smult}$ & communication  & \twolinecell{plaintext}{modulus} \\
 \hline 
 LEAF~\cite{CCS:WYXZ20}    & $s$ & $s$ & $O(ns)$   &  $O(ns\log n)$     & 0      & $O(s \cdot \log n \cdot |C|)$ & 2 \\ 
 Protocol w/ BF-COIE   & $3$ & 1 &  0 & $O(n \log \frac n s)$ & 0               & $O(s^{1+\e} \log \frac n s \cdot |C| + pir(s))$ & prime \\
