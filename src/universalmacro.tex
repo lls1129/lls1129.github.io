@@ -173,13 +173,13 @@
   \newif\ifllncs \llncsfalse
   \def\commentson{1}
 
-  % Real Boxes
+  % Real Boxes (\bbox is centered on its own line so that it never runs into the margin)
   \newcommand{\bbox}[1]{
-    \medskip
-    \fbox{\hbox{\medskip
+    \par\medskip
+    \noindent\makebox[\linewidth]{\fbox{\hbox{\medskip
       \begin{minipage}{0.90\textwidth} \small #1 \end{minipage}
     \quad}
-  }} 
+  }}\par} 
   \newcommand{\tbox}[1]{
     \medskip
     \noindent

@@ -90,7 +90,7 @@ final protocol.
 
 \begin{lemma} \label{lem:close_dist}
 For all $i \in \mathsf{supp}(D_{L_2}(\vec{w}_1, \vec{w}_2))$, 
-$\Pr_{D_{L_2}(\vec{w}_1, \vec{w}_2)}[i] \leq 2/c \cdot \Pr_{D_{\mathsf{ignore}}(\vec{w}_1, \vec{w}_2)}[i]$.
+\[\Pr_{D_{L_2}(\vec{w}_1, \vec{w}_2)}[i] \leq 2/c \cdot \Pr_{D_{\mathsf{ignore}}(\vec{w}_1, \vec{w}_2)}[i].\]
 \end{lemma}
 
 \begin{proof}
@@ -128,13 +128,11 @@ The protocol proceeds as follows:
     
     \item For $b \in \{1, 2\}$, $P_b$ sends $w_{b,i}, ||\vec{w}_b||_2^2$.
     Both parties compute 
-    \[
-    \Pr_{D_{\mathsf{ignore}}(\vec{w}_1, \vec{w}_2)}[i] = \frac{w_{1,i}^2 + w_{2,i}^2}{||\vec{w}_1||_2^2 + ||\vec{w}_2||_2^2}
-    \quad
-    \mbox{and}
-    \quad
-    f_c(\vec{w}_1, \vec{w}_2, i) = \frac{w_{1,i}^2 + 2w_{1,i}w_{2,i} + w_{2,i}^2}{||\vec{w}_1||_2^2 + ||\vec{w}_2||_2^2}
-    \]
+    \begin{align*}
+    \Pr_{D_{\mathsf{ignore}}(\vec{w}_1, \vec{w}_2)}[i] &= \frac{w_{1,i}^2 + w_{2,i}^2}{||\vec{w}_1||_2^2 + ||\vec{w}_2||_2^2}
+    \quad \mbox{and}\\
+    f_c(\vec{w}_1, \vec{w}_2, i) &= \frac{w_{1,i}^2 + 2w_{1,i}w_{2,i} + w_{2,i}^2}{||\vec{w}_1||_2^2 + ||\vec{w}_2||_2^2}
+    \end{align*}
     \item Parties output $i$ with probability 
     \begin{align*}
         \frac{f_c(\vec{w}_1, \vec{w}_2, i)}{2 \cdot \Pr_{D_{\mathsf{ignore}}(\vec{w}_1, \vec{w}_2)}[i]} &= \frac{c \cdot \Pr_{D_{L_2}(\vec{w}_1, \vec{w}_2)}[i]}{2 \cdot \Pr_{D_{\mathsf{ignore}}(\vec{w}_1, \vec{w}_2)}[i]}\\
@@ -252,7 +250,7 @@ Assuming the existence of threshold FHE with
 $\mathsf{IND}\mbox{-}\mathsf{CPA}$ security,
 Protocol~\ref{fig:l2} securely realizes the $L_2$ sampling
 functionality in
-the $\{\F_{L_1}^{ss}, \F_{2PC}\}$-hybrid model with semi-honest security.
+the $\{\F_{L_1}^{ss}, \allowbreak \F_{2PC}\}$-hybrid model with semi-honest security.
 \end{theorem}
 %
 We provide the proof in Section~\ref{apx:pfTheorem3}.

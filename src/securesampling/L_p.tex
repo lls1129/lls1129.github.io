@@ -17,13 +17,11 @@ The protocol proceeds as follows:
     
     \item For $b \in \{1, 2\}$, $P_b$ sends $w_{b,i}, ||\vec{w}_b||_p^p$.
     Both parties compute 
-    \[
-    \Pr_{D_{\mathsf{ignore}, p}(\vec{w}_1, \vec{w}_2)}[i] = \frac{w_{1,i}^p + w_{2,i}^p}{||\vec{w}_1||_p^p + ||\vec{w}_2||_p^p}
-    \quad
-    \mbox{and}
-    \quad
-    f_c(\vec{w}_1, \vec{w}_2, i) = \frac{(w_{1,i} + w_{2,i})^p}{||\vec{w}_1||_p^p + ||\vec{w}_2||_p^p}
-    \]
+    \begin{align*}
+    \Pr_{D_{\mathsf{ignore}, p}(\vec{w}_1, \vec{w}_2)}[i] &= \frac{w_{1,i}^p + w_{2,i}^p}{||\vec{w}_1||_p^p + ||\vec{w}_2||_p^p}
+    \quad \mbox{and}\\
+    f_c(\vec{w}_1, \vec{w}_2, i) &= \frac{(w_{1,i} + w_{2,i})^p}{||\vec{w}_1||_p^p + ||\vec{w}_2||_p^p}
+    \end{align*}
     \item Parties output $i$ with probability 
     \begin{align*}
         \frac{f_c(\vec{w}_1, \vec{w}_2, i)}{2^{p-1} \cdot \Pr_{D_{\mathsf{ignore}, p}(\vec{w}_1, \vec{w}_2)}[i]} &= \frac{c \cdot \Pr_{D_{L_2}(\vec{w}_1, \vec{w}_2)}[i]}{2^{p-1} \cdot \Pr_{D_{\mathsf{ignore}, p}(\vec{w}_1, \vec{w}_2)}[i]}\\

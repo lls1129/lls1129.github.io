@@ -58,6 +58,22 @@
 % let long URLs in the bibliography break at any character
 \usepackage{xurl}
 
+% when a paragraph has no good line breaks, set it a little looser
+% instead of letting a line run into the margin
+\setlength{\emergencystretch}{3em}
+
+% Tectonic (XeTeX) only: these characters are missing from the T1 fonts;
+% pdflatex maps them through inputenc and is unaffected
+\ifXeTeX
+  \usepackage{newunicodechar}
+  \newunicodechar{—}{\textemdash}
+  \newunicodechar{–}{\textendash}
+  \newunicodechar{’}{\textquoteright}
+  \newunicodechar{‘}{\textquoteleft}
+  \newunicodechar{“}{\textquotedblleft}
+  \newunicodechar{”}{\textquotedblright}
+\fi
+
 % packages used by the BoSS chapter
 \usepackage{array}
 \usepackage{xspace}
@@ -520,6 +536,8 @@
   % review colors (see universalmacro.tex) are plain text in the HTML version
   \newcommand{\rvnew}[1]{#1}
   \newcommand{\rvadapt}[1]{#1}
+  % \fitwidth scales wide tables down to the text width in the PDF; no-op in HTML
+  \newcommand{\fitwidth}[1]{#1}
   \else
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % for protocol in pdf, comment all but one. 

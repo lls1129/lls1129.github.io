@@ -179,8 +179,8 @@ Therefore, we have
 %
 Using the Chernoff bound and due to $k_b \in \Omega(\secparam)$, 
 we have 
-\[ \Pr_{H_2}\left [|T| \le \frac{k_b}{10} \right] = \Pr_{H_2} \left[ \sum_{j=1}^{k_b} X_j \ge \frac{9}{10}k_b \right] \le \exp\left(-\frac{(0.9 k_b - m_0)^2}{2 m_0}\right) = 
-\exp(-\Omega(\kappa)).  \qedhere\] 
+\begin{align*} \Pr_{H_2}\left [|T| \le \frac{k_b}{10} \right] &= \Pr_{H_2} \left[ \sum_{j=1}^{k_b} X_j \ge \frac{9}{10}k_b \right] \\ &\le \exp\left(-\frac{(0.9 k_b - m_0)^2}{2 m_0}\right) = 
+\exp(-\Omega(\kappa)).  \qedhere\end{align*} 
 
 %In
 %the next section, we will show that distribution $\DDD_{2,i}$ has the
@@ -389,9 +389,9 @@ $1-1/n_R' \le (\etan)^{1/n_R'}$. Therefore, we have $p = 1 - (\etan)^{1/n'_R} \l
 Let $\edges(Z, T)$ be the set of edges from $Z$ to $T$. Over the choice of $H_2$, the probability that each pair in $Z \times T$ forms an edge is at most $p$. Therefore, we can simply use a Binomial distribution to bound the probability. In particular, 
 with $t = \lg\lg \kappa$ we have
 \begin{align*}
-\Pr_{H_2}\big[ |\edges(Z,T)| \ge zt\big] \le \Pr \big[ \Bino(z\hat{k}, p) \ge zt \big]  
-\le \binom{z\hat{k}}{zt} \cdot p^{zt} 
-\le \binom{z\hat{k}}{zt} \cdot \left(\frac{1}{n_R'}\right)^{zt} 
+\Pr_{H_2}\big[ |\edges(Z,T)| \ge zt\big] &\le \Pr \big[ \Bino(z\hat{k}, p) \ge zt \big]  
+\le \binom{z\hat{k}}{zt} \cdot p^{zt} \\
+&\le \binom{z\hat{k}}{zt} \cdot \left(\frac{1}{n_R'}\right)^{zt} 
 \le \left(\frac{e \hat{k}}{t n'_R}\right)^{zt}\end{align*}
 Since $n'_R$ is much larger than $k_b$, the above probability becomes negligible in $\kappa$. 
 \end{proof}
@@ -470,10 +470,10 @@ We now bound $E_m^{n'_R}$ for $m \in (r-\zeta, r]$.  Let $m^* :=
 %
 Therefore, we have 
 \begin{align*}
-\Pr_{H_2}[I_{R'_i,r} \wedge I_{R'_j, r}] &\le  \negl(\kappa) +  E^{n'_R}_r \cdot  \sum_{m=r-\zeta+1}^{r} \Pr[I_{X, m}] 
-~\le~ \negl(\kappa)  + \zeta \cdot E^{n'_R}_r \cdot \Pr[I_{X, m^*}] \\
-&=  \negl(\kappa)  + \zeta \cdot E^{n'_R}_r \cdot  \frac{E^{n'_R}_{m^*}}{ \etan^{z k_b/n'_R} } 
-=  \negl(\kappa) + \zeta \cdot E^{n'_R}_r \cdot  \frac{e^{\zeta \ee/3} E^{n'_R}_{r} + \negl(\kappa)}{ \etan^{z k_b/n'_R} } \\
+\Pr_{H_2}[I_{R'_i,r} \wedge I_{R'_j, r}] &\le  \negl(\kappa) +  E^{n'_R}_r \cdot  \sum_{m=r-\zeta+1}^{r} \Pr[I_{X, m}] \\
+&\le \negl(\kappa)  + \zeta \cdot E^{n'_R}_r \cdot \Pr[I_{X, m^*}] \\
+&=  \negl(\kappa)  + \zeta \cdot E^{n'_R}_r \cdot  \frac{E^{n'_R}_{m^*}}{ \etan^{z k_b/n'_R} } \\
+&=  \negl(\kappa) + \zeta \cdot E^{n'_R}_r \cdot  \frac{e^{\zeta \ee/3} E^{n'_R}_{r} + \negl(\kappa)}{ \etan^{z k_b/n'_R} } \\
 &\le \left(  1  + \frac{\zeta \cdot (e^{\zeta \ee/3}+1)}{\etan^{z k_b/n'_R} } \right) \left(E^{n'_R}_r\right)^2  \tag*{\qedhere}
 \end{align*} 
 \end{proof}
@@ -516,8 +516,8 @@ Therefore, we have $\mathsf{Var}_{H_2}[D_r] \le
 
 Finally, by Chebyshev, we have that for all $a \leq r \leq b$,
 \begin{align*} \label{eq:chebyshev}
-\Pr_{H_2}\left [D_r \notin [e^{-\epsilon/3} (E^{n'_R}_{k_b, r}), e^{\epsilon/3} (E^{n'_R}_{k_b, r})]  \right ] & \leq \Pr\left [|D_r -E^{n'_R}_{k_b, r}| \geq  (1-e^{-\epsilon/3}) \cdot E^{n'_R}_{k_b, r} \right ] \\
-& \leq  \frac{\mathsf{Var}[D_r]}{(1-e^{-\epsilon/3})^{2} \cdot (E^{n'_R}_{k_b, r})^2} 
+&\Pr_{H_2}\left [D_r \notin [e^{-\epsilon/3} (E^{n'_R}_{k_b, r}), e^{\epsilon/3} (E^{n'_R}_{k_b, r})]  \right ] \\ &\qquad \leq \Pr\left [|D_r -E^{n'_R}_{k_b, r}| \geq  (1-e^{-\epsilon/3}) \cdot E^{n'_R}_{k_b, r} \right ] \\
+&\qquad \leq  \frac{\mathsf{Var}[D_r]}{(1-e^{-\epsilon/3})^{2} \cdot (E^{n'_R}_{k_b, r})^2} 
 \leq  \frac{16 \lg^3(\kappa)}{(1-e^{-\epsilon/3})^{2}\sqrt{n_R}}. 
 \end{align*}
 
@@ -576,8 +576,8 @@ Images except $\bot$ have at least $\frac{\epsilon |Dom(f)|}{|Im(f)|}$ pre-image
     Conditioned on any $y \in Im(f) \setminus \{\bot\}$, 
     for every $i \in V$, every element in distribution $R_i \mid R_{<i}$ has low probability weight, i.e.,
     \begin{align*}
-    &\forall y \in Im(f) \setminus \{\bot\}, \forall r \mbox{ s.t. } f(r) = y, \forall i \in V: ~~
-    \Pr\left[R_i = r_i~ \Bigg |~R_{<i} = r_{<i},~ y\right]
+    &\forall y \in Im(f) \setminus \{\bot\}, \forall r \mbox{ s.t. } f(r) = y, \forall i \in V:\\
+    &\qquad \Pr\left[R_i = r_i~ \Bigg |~R_{<i} = r_{<i},~ y\right]
     \leq  \frac{2^{\delta}}{n^{1.5}}.
     \end{align*}
     \item Conditioned on any $y \in Im(f) \setminus \{\bot\}$, 
@@ -652,7 +652,7 @@ $N$ refers to the neighbors (restricted to $K_{\theta,*}$) of the input set of n
 Condition 2 follows from how $V$ is computed in step 3. We now show that condition 3 holds. In particular, 
 $\forall y \in Im(f(\cdot)) \setminus \{\bot\}, \forall r \mbox{ s.t. } f(r) = y, \forall i \in V$ we have
 \begin{align*}
-\Pr[r_i \mid r_{<i}, y] & = \Pr[r_i \mid r_{<i}, y_{\geq i}] = \frac{\Pr[r_i \land r_{<i} \land y_{\geq i}]}{\Pr[r_{<i} \land y_{\geq i}]}
+\Pr[r_i \mid r_{<i}, y] & = \Pr[r_i \mid r_{<i}, y_{\geq i}] = \frac{\Pr[r_i \land r_{<i} \land y_{\geq i}]}{\Pr[r_{<i} \land y_{\geq i}]} \\
 &= \frac{\Pr[r_i \land r_{<i} \land y_{> i} ]}{\Pr[r_{<i} \land y_{>i} ]\Pr[y_i \mid r_{<i} \land y_{>i} ]  } 
 \end{align*} 
 
@@ -870,9 +870,9 @@ Moreover, for every $r$ such that $f'(r) = y$, we have
 %\frac{2^{-(3n\lg n+n)} }{(\ee n/2) \cdot 2^{-0.6n \lg n}} = 2^{-(2.4n\lg n + n)} \cdot (2/\ee n),
 %\end{equation}
 \begin{align}
-\Pr_{\DDD}[r] = \Pr_{\DDD_\leak}[r \mid y] = \frac{\Pr_{\DDD_\leak}[r \wedge y]}{\Pr_{\DDD_\leak}[y]} \le
-\frac{2^{-(\frac{8n}{9} \lg \ell+n)} }{(\ee n/2) \cdot 2^{-0.5n \lg n}} 
-= 2^{-(\frac{8}{9} \log \ell - 0.5 \lg n + 1) \cdot n} \cdot (2/\ee n), \label{eq:min-ent-leak_2}
+\Pr_{\DDD}[r] &= \Pr_{\DDD_\leak}[r \mid y] = \frac{\Pr_{\DDD_\leak}[r \wedge y]}{\Pr_{\DDD_\leak}[y]} \le
+\frac{2^{-(\frac{8n}{9} \lg \ell+n)} }{(\ee n/2) \cdot 2^{-0.5n \lg n}} \nonumber \\
+&= 2^{-(\frac{8}{9} \log \ell - 0.5 \lg n + 1) \cdot n} \cdot (2/\ee n), \label{eq:min-ent-leak_2}
 \end{align}
 which suggests $\DDD$ has min-entropy at least 
 %$2.4 n \lg(n) + n - \lg (2/\ee n)$

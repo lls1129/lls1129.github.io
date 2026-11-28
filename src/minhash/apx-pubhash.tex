@@ -36,10 +36,12 @@ The above discussion can be formalized into the following definition.
 Let $n_R = n_B - n_I$, we define 
 $\good_\theta(h_j, A, I, n_B)$ to be true if and only if the following
 holds: 
-\[ \min h_j(A) = \min h_j(I), ~\mbox{and}~
-    \min h_j(I) \in
+\begin{align*}
+    &\min h_j(A) = \min h_j(I), ~\mbox{and}~\\
+    &\min h_j(I) \in
     \left[1-\left(\frac{1}{2}+\theta\right)^{1/n_R}, 
-        1-\left(\frac{1}{2}-\theta\right)^{1/n_R}\right].\]
+        1-\left(\frac{1}{2}-\theta\right)^{1/n_R}\right].
+\end{align*}
 \end{definition}
 The second condition of the definition requires that $\min h_j(I)$ is somewhere in the middle (parameterized by $\theta \in \Theta(1)$) so that the distribution of $R$ (i.e., random $v_j^R$) may reduce the final count with a decent chance (and also keep the count with a decent chance).
 %

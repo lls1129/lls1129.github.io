@@ -157,18 +157,19 @@ step?
 In this paper, we answer both of the above questions affirmatively. 
 
 \begin{figure*}
-\begin{tabular}{lccccccc}
+\centering\small\setlength{\tabcolsep}{3pt}
+\fitwidth{\begin{tabular}{lccccccc}
 %\begin{tabular*}{\textwidth}{c @{\extracolsep{\fill}} lccccccc}
 %\small
 \hline 
-  & rounds & \#Match & ${\sf hmult}$ & ${\sf hadd}$ & ${\sf smult}$ & communication  & plaintext modulus \\
+  & rounds & \#Match & ${\sf hmult}$ & ${\sf hadd}$ & ${\sf smult}$ & communication  & \begin{tabular}[b]{@{}c@{}}plaintext\\ modulus\end{tabular} \\
 \hline 
 LEAF~\cite{CCS:WYXZ20}    & $s$ & $s$ & $O(ns)$   &  $O(ns\log n)$     & 0      & $O(s \cdot \log n \cdot |C|)$ & 2 \\ 
 Protocol w/ BF-COIE   & $3$ & 1 &  0 & $O(n \log \frac n s)$ & 0               & $O(s^{1+\e} \log \frac n s \cdot |C| + pir(s))$ & prime \\
 Protocol w/ PS-COIE   & $3$ & 1 & 0 & $n \cdot s$   &  $n \cdot s$                  & $O(s \cdot |C| + pir(s) )$ & prime \\ 
 Protocol w/ BFS-CODE  & $2$ & 1 & $n$    &    $O(\secparam n)$ &   0        & $O(s \secparam \cdot |C|)$ & prime \\ 
 \hline
-\end{tabular}
+\end{tabular}}
 
 
 \BI
