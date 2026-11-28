@@ -1560,18 +1560,18 @@ class="math inline">\(2\)</span></td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;"><span
 class="math inline">\(n\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(O(\kappa
+<td style="text-align: center;"><span class="math inline">\(O(\lambda
 n)\)</span></td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;"><span class="math inline">\(O(s
-\kappa\cdot |C|)\)</span></td>
+\lambda\cdot |C|)\)</span></td>
 <td style="text-align: center;">prime</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><p><span class="math inline">\(\kappa\)</span>: statistical security
-parameter.</p></li>
+<li><p><span class="math inline">\(\lambda\)</span>: statistical
+security parameter.</p></li>
 <li><p><span class="math inline">\(n\)</span>: number of uploaded
 encrypted records.</p></li>
 <li><p><span class="math inline">\(s\)</span>: number of matching
@@ -1700,7 +1700,7 @@ schemes outperform the fetching procedure of prior work by a factor of
 full search functionality.</p>
 <h2 data-number="3.2" id="preliminaries"><span
 class="header-section-number">3.2</span> Preliminaries</h2>
-<p>Let <span class="math inline">\(\kappa\)</span> be the security
+<p>Let <span class="math inline">\(\lambda\)</span> be the security
 parameter. For a vector <span class="math inline">\(a\)</span>, let
 <span class="math inline">\(\mathsf{idx}(a)\)</span> denote the set of
 all the positions <span class="math inline">\(i\)</span> such that <span
@@ -1990,7 +1990,7 @@ non-zero positions, and for all <span class="math inline">\(i \in
 \in \mathsf{Decode}( {\mathsf Dec}(\mathsf{Encode}(\unicode{x27E6}v_1
 \unicode{x27E7}, \ldots, \unicode{x27E6}v_n \unicode{x27E7})))\]</span>
 with probability at least <span
-class="math inline">\(1-\mathsf{negl}(\kappa)\)</span> where the random
+class="math inline">\(1-\mathsf{negl}(\lambda)\)</span> where the random
 coins are taken from <span
 class="math inline">\(\mathsf{Encode}\)</span>.</p></li>
 <li><p>(Few false positives) For all <span class="math inline">\(v \in
@@ -2069,7 +2069,7 @@ class="math display">\[\boxed{v_i \in \mathsf{Decode}( {\mathsf
 Dec}(\mathsf{Encode}(\unicode{x27E6}v_1 \unicode{x27E7}, \ldots,
 \unicode{x27E6}v_n \unicode{x27E7})))}\]</span></p>
 <p>with probability <span
-class="math inline">\(1-\mathsf{negl}(\kappa)\)</span> where the random
+class="math inline">\(1-\mathsf{negl}(\lambda)\)</span> where the random
 coins are taken from <span
 class="math inline">\(\mathsf{Encode}\)</span>.</p></li>
 <li><p>(Few false positives) For all <span class="math inline">\(v \in
@@ -2158,10 +2158,10 @@ there are <span class="math inline">\(n\)</span> operations of <span
 class="math inline">\(\mathsf BF.Check\)</span>, the expected number of
 false positives is 1, and from the Chernoff bound, the number of false
 positives is bounded by <span class="math inline">\(\Omega(\log
-\kappa)\)</span> with overwhelming probability in <span
-class="math inline">\(\kappa\)</span>. This implies that we have <span
+\lambda)\)</span> with overwhelming probability in <span
+class="math inline">\(\lambda\)</span>. This implies that we have <span
 class="math inline">\(f_p = \Omega(\log
-\kappa).\)</span></p>
+\lambda).\)</span></p>
 <p>The dimension <span class="math inline">\(c\)</span> of the Bloom
 filter <span class="math inline">\(B\)</span> can be computed using the
 following equation of BF false positive ratio:</p>
@@ -2390,15 +2390,15 @@ false positives} \ge 1+\delta]
 data-reference="app:proof41">8.1.1</a>.</p>
 <p>Regarding the above Lemma, we remark that setting <span
 class="math inline">\(\delta =
-\Omega(\log \kappa)\)</span>, we have <span
+\Omega(\log \lambda)\)</span>, we have <span
 class="math display">\[\Pr\left[\sum_{i=1}^m X_i \ge 1 +
-\delta \right]  = \mathsf{negl}(\kappa).\]</span></p>
+\delta \right]  = \mathsf{negl}(\lambda).\]</span></p>
 <h4 data-number="3.4.2.4" id="parameters-c-and-f_p.-1"><span
 class="header-section-number">3.4.2.4</span> Parameters <span
 class="math inline">\(c\)</span> and <span
 class="math inline">\(f_p\)</span>.</h4>
 <p>We set the false positive upperbound <span class="math inline">\(f_p
-:= \Omega(\log \kappa)\)</span> for the BF-COIE scheme. In our
+:= \Omega(\log \lambda)\)</span> for the BF-COIE scheme. In our
 experiments, we set <span class="math inline">\(f_p = 16\)</span>.</p>
 <p>Now, let <span class="math inline">\(m = \max(2s, s+2f_p)\)</span>,
 we set the BF false positive rate to <span
@@ -2411,7 +2411,7 @@ data-reference-type="ref" data-reference="alg:BFCOIED">2</a>. Using the
 above Lemma, the number of false positives in the top level BF <span
 class="math inline">\(B^t\)</span> is at most <span
 class="math inline">\(f_p\)</span> with all but negligible probability
-in <span class="math inline">\(\kappa\)</span>. Furthermore, the index
+in <span class="math inline">\(\lambda\)</span>. Furthermore, the index
 <span class="math inline">\(i\)</span> in <span
 class="math inline">\(B^t\)</span> is expanded into two indices <span
 class="math inline">\(2i-1\)</span> and <span
@@ -2447,7 +2447,7 @@ class="math inline">\(f_p\)</span> false positives, and the overall
 BF-COIE scheme will have at most <span
 class="math inline">\(f_p\)</span> false positives with all but
 negligible probability in <span
-class="math inline">\(\kappa\)</span>.</p>
+class="math inline">\(\lambda\)</span>.</p>
 <p>For the compactness parameter <span class="math inline">\(c\)</span>,
 we must determine the dimension <span
 class="math inline">\(\ell\)</span> of each BF. Recall that we set the
@@ -2643,7 +2643,7 @@ inserted data. Specifically, we assume that all inserted values contain
 a unique checksum (e.g., a cryptographic hash of the value). We assume
 that this checksum is sufficiently long that a random sum of checksums
 does not give a valid checksum except with negligible probability (as a
-function of <span class="math inline">\(\kappa)\)</span>.</p>
+function of <span class="math inline">\(\lambda)\)</span>.</p>
 <h4 data-number="3.5.1.2" id="construction."><span
 class="header-section-number">3.5.1.2</span> Construction.</h4>
 <p>We first describe the construction of the data structure. We show
@@ -2742,7 +2742,7 @@ class="math display">\[\Pr[{\mathsf TCOL}(k_i) ] \le
 (1/2)^\eta\]</span></p>
 <p>Taking a union bound over all <span class="math inline">\(s\)</span>
 inserted values, we have <span class="math display">\[\Pr[ \exists k_i :
-{\mathsf TCOL}(k_i) ] \le s \cdot (1/2)^\eta\]</span>. ◻</p>
+{\mathsf TCOL}(k_i) ] \le s \cdot (1/2)^\eta.\]</span> ◻</p>
 </div>
 <h3 data-number="3.5.2" id="code-scheme-based-on-bf-set"><span
 class="header-section-number">3.5.2</span> CODE Scheme Based on BF
@@ -2782,7 +2782,7 @@ shown below.</p>
 <div class="htmlAlgorithm">
 <p><strong>Algorithm 5</strong>. </p>
 <ol>
-<li><p><span class="math inline">\(\eta = \kappa+\lg{s}\)</span>; <span
+<li><p><span class="math inline">\(\eta = \lambda+\lg{s}\)</span>; <span
 class="math inline">\(\ell = 2 (\eta s - 1)\)</span></p></li>
 <li><p>Initialize <span class="math inline">\(\unicode{x27E6}B
 \unicode{x27E7}= (\unicode{x27E6}B_1 \unicode{x27E7}, \ldots,
@@ -2835,9 +2835,9 @@ class="header-section-number">3.5.2.3</span> Correctness.</h4>
 <p>This is immediate from the additive homomorphism of the underlying
 encryption scheme and the parameters for the <span
 class="math inline">\(\mathsf BFS\)</span>. In particular, we set <span
-class="math inline">\(\eta = \kappa+\lg{s}\)</span> so that the
+class="math inline">\(\eta = \lambda+\lg{s}\)</span> so that the
 probability of recovery error is at most <span
-class="math inline">\(2^\kappa\)</span>.</p>
+class="math inline">\(2^\lambda\)</span>.</p>
 <h4 data-number="3.5.2.4" id="parameters-c-and-f_p.-3"><span
 class="header-section-number">3.5.2.4</span> Parameters <span
 class="math inline">\(c\)</span> and <span
@@ -2961,26 +2961,6 @@ class="math inline">\(\mathsf{Adv}_\mathsf{FHE}^\mathsf{sec\mbox{-}search}(\math
 <h3 data-number="3.6.3" id="sec:coie-to-ss"><span
 class="header-section-number">3.6.3</span> From COIE to Secure
 Search</h3>
-<p>We next present our framework for obtaining Secure Search from COIE.
-The intuition is likely already clear from the previous
-descriptions: the encrypted client query is applied to the dataset,
-returning an encrypted bit vector indicating where index matches lie.
-The server homomorphically computes the hamming weight of this vector,
-and sends it to the client for decryption. This provides the result set
-size to the Server, allowing it to encode the result vector in the
-COIE.<a href="#fn3" class="footnote-ref" id="fnref3"
-role="doc-noteref"><sup>3</sup></a> The encoding is sent to the client
-for decryption and decoding.</p>
-<p>Because the COIE only encodes the indices, and not the data values,
-we then add a PIR step to fetch the corresponding data. Note that if the
-COIE scheme admits false positives, it is possible that the number of
-false positives, and therefore the number of PIR queries, depends on the
-data, leaking something to the Server. To fix this problem, the client
-pads the number of PIR queries as follows. It fixes a bound <span
-class="math inline">\(f_p\)</span> on the number of false positives, and
-aborts if the actual number of false positives exceeds this bound.
-Otherwise, the client uses enough dummy queries to pad the number of PIR
-queries to <span class="math inline">\(s+ f_p\)</span>.</p>
 <hr />
 <div id="alg:ssCOIE" class="htmlAlgorithm">
 <p><strong>Algorithm 7</strong>. </p>
@@ -3039,6 +3019,26 @@ class="math inline">\(\mathcal{S}&#39;\)</span>.</p></li>
 f_p)\)</span>-COIE scheme.</strong></p>
 </div>
 <hr />
+<p>We next present our framework for obtaining Secure Search from COIE.
+The intuition is likely already clear from the previous
+descriptions: the encrypted client query is applied to the dataset,
+returning an encrypted bit vector indicating where index matches lie.
+The server homomorphically computes the hamming weight of this vector,
+and sends it to the client for decryption. This provides the result set
+size to the Server, allowing it to encode the result vector in the
+COIE.<a href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a> The encoding is sent to the client
+for decryption and decoding.</p>
+<p>Because the COIE only encodes the indices, and not the data values,
+we then add a PIR step to fetch the corresponding data. Note that if the
+COIE scheme admits false positives, it is possible that the number of
+false positives, and therefore the number of PIR queries, depends on the
+data, leaking something to the Server. To fix this problem, the client
+pads the number of PIR queries as follows. It fixes a bound <span
+class="math inline">\(f_p\)</span> on the number of false positives, and
+aborts if the actual number of false positives exceeds this bound.
+Otherwise, the client uses enough dummy queries to pad the number of PIR
+queries to <span class="math inline">\(s+ f_p\)</span>.</p>
 <div class="theorem">
 <p><strong>Theorem 7</strong>. Given an FHE scheme, a <span
 class="math inline">\((n, s, c, f_p)\)</span>-COIE scheme in the random
@@ -3085,9 +3085,9 @@ requested during the PIR step.</p>
 received false positives <span class="math inline">\(e\)</span> is
 greater than the bound <span class="math inline">\(f_p\)</span>, which
 only happened with probability <span
-class="math inline">\(\mathsf{negl}(\kappa)\)</span> for a statistical
-security parameter <span class="math inline">\(\kappa\)</span>. Thus, we
-ignore this possibility in the following.</p>
+class="math inline">\(\mathsf{negl}(\lambda)\)</span> for a statistical
+security parameter <span class="math inline">\(\lambda\)</span>. Thus,
+we ignore this possibility in the following.</p>
 <p>We can now proceed via a standard hybrid argument:</p>
 <ul>
 <li><p>We first consider the real experiment with <span
@@ -3276,7 +3276,7 @@ data-reference="sec:BF-COIE">3.4.2</a>.</p>
 class="math inline">\(f_p = 16\)</span>. Recall that the client aborts
 (without executing the PIR) if the actual number of false positives
 exceeds this, but this only happens with probability negligible in the
-security parameter, which we set <span class="math inline">\(\kappa=
+security parameter, which we set <span class="math inline">\(\lambda=
 40\)</span>.</p></li>
 <li><p>We set the number of hash function <span
 class="math inline">\(\eta=2\)</span> for each Bloom filter, so each BF
@@ -3287,14 +3287,14 @@ class="math inline">\(\ell = 2s \cdot \sqrt{s +
 </ul>
 <h4 data-number="3.7.1.4" id="bfs-code-parameters."><span
 class="header-section-number">3.7.1.4</span> BFS-CODE parameters.</h4>
-<p>For BFS-CODE secure search, with <span class="math inline">\(\kappa=
+<p>For BFS-CODE secure search, with <span class="math inline">\(\lambda=
 40\)</span>, the number of hash functions <span
 class="math inline">\(\eta\)</span> is set to <span
-class="math inline">\(\kappa+\lg{s}\)</span>, and the Bloom filter size
+class="math inline">\(\lambda+\lg{s}\)</span>, and the Bloom filter size
 is set to <span class="math inline">\(2(\eta s - 1)\)</span>.
 Additionally, each data item is attached with a 40-bit checksum to
-guarantee a <span class="math inline">\(2^{-\kappa}\)</span> probability
-of collision. We used SHA2 to compute a checksum.</p>
+guarantee a <span class="math inline">\(2^{-\lambda}\)</span>
+probability of collision. We used SHA2 to compute a checksum.</p>
 <h4 data-number="3.7.1.5" id="implementing-leaf."><span
 class="header-section-number">3.7.1.5</span> Implementing LEAF+.</h4>
 <p>For a comparison we also implemented the fetch step of the LEAF+
@@ -4436,10 +4436,10 @@ class="math inline">\({\boldsymbol{d}}&#39; := {\boldsymbol{d}}_1&#39;
 <span class="math inline">\(\mathsf{negl}(\cdot)\)</span> such that,
 <span class="math display">\[\Pr[{\cal
 D}(\mathsf{view}^\Pi_A({\boldsymbol{d}}_1,
-{\boldsymbol{d}}_2),1^\kappa)=1] \le e^\epsilon\cdot
+{\boldsymbol{d}}_2),1^\lambda)=1] \le e^\epsilon\cdot
 \Pr[{\cal D}(\mathsf{view}^\Pi_A({\boldsymbol{d}}_1&#39;,
-{\boldsymbol{d}}_2&#39;),1^\kappa)=1] + \delta +
-\mathsf{negl}(\kappa)\]</span></p>
+{\boldsymbol{d}}_2&#39;),1^\lambda)=1] + \delta +
+\mathsf{negl}(\lambda)\]</span></p>
 </div>
 <h2 data-number="4.3" id="sec:l1"><span
 class="header-section-number">4.3</span> Two-party <span
@@ -4859,8 +4859,8 @@ circuit, security of the protocol is immediate.</p>
 <ol>
 <li><p><span class="math inline">\(C_{\mathsf{coinflip}}(
 \|\boldsymbol{w}_1\|_1,
-\{r_{1,j}\}_{j=1}^\kappa, b_1, \|\boldsymbol{w}_2\|_1, \{ r_{2,j}
-\}_{j=1}^\kappa, b_2)\)</span>    <span
+\{r_{1,j}\}_{j=1}^\lambda, b_1, \|\boldsymbol{w}_2\|_1, \{ r_{2,j}
+\}_{j=1}^\lambda, b_2)\)</span>    <span
 class="math inline">\(\rhd\)</span> <span class="math inline">\(r_j,
 b_j\)</span> are random bits.</p></li>
 <li><p><span class="math inline">\(P_1\)</span>’s input is <span
@@ -4870,13 +4870,13 @@ b_1)\)</span> and <span class="math inline">\(P_2\)</span>’s input is
 b_2)\)</span>. We require <span
 class="math inline">\(\|\boldsymbol{w}_1\|_1,
 \|\boldsymbol{w}_2\|_1, \{r_{1,j}\}, \{r_{2,j}\} \in
-\{0,1\}^\kappa\)</span>, and <span class="math inline">\(b_1, b_2 \in
+\{0,1\}^\lambda\)</span>, and <span class="math inline">\(b_1, b_2 \in
 \{0,1\}\)</span>.</p></li>
 <li><p>Let <span class="math inline">\(s_1 =
 \|\boldsymbol{w}_1\|_1\)</span> and <span class="math inline">\(s_2 =
 \|\boldsymbol{w}_2\|_1\)</span>. Let <span class="math inline">\(s = s_1
 + s_2\)</span>. Compute <span class="math inline">\({\mathsf mask}=
-0^{\kappa-h}1^h\)</span> such that <span class="math inline">\(s
+0^{\lambda-h}1^h\)</span> such that <span class="math inline">\(s
 \&amp; {\mathsf mask}= s\)</span> and <span class="math inline">\(s |
 {\mathsf mask}= {\mathsf mask}\)</span> where <span
 class="math inline">\(\&amp;\)</span> (resp., <span
@@ -4888,7 +4888,7 @@ class="math inline">\(s\)</span> with <span
 class="math inline">\(2^{h-1} \le s &lt; 2^h\)</span>. This computation
 can be done by checking all possible candidates of <span
 class="math inline">\(h\)</span> one by one in <span
-class="math inline">\(O(\kappa)\)</span> steps.</p></li>
+class="math inline">\(O(\lambda)\)</span> steps.</p></li>
 <li><p>For <span class="math inline">\(j = 1,...,\lambda\)</span>, let
 <span class="math inline">\(r_j = (r_{1,j} \oplus r_{2,j}) \&amp;
 {\mathsf mask}\)</span>. Note that it holds <span
@@ -4926,62 +4926,6 @@ prepares an <span class="math inline">\(m\)</span>-dimensional input
 vector that encodes the <span class="math inline">\(L_1\)</span>
 distribution of <span class="math inline">\(\boldsymbol{w}\)</span> in a
 way that we will describe soon.</p>
-<hr />
-<div id="fig:osample-ot" class="htmlProtocol">
-<p><strong>Protocol 11</strong>. <strong>Inputs:</strong> The sender has
-input <span class="math inline">\(\boldsymbol{w}\)</span>. We require
-every <span class="math inline">\(w_{i}/\|\boldsymbol{w}\|_1\)</span> is
-a multiple of <span class="math inline">\(\mu := \frac 1 m\)</span>.</p>
-<ol>
-<li><p>The sender computes the following:</p>
-<ol>
-<li><p>Given <span class="math inline">\(\boldsymbol{w}\)</span>, the
-sender prepares an <span class="math inline">\(m\)</span>-dimensional
-input vector as follows:</p></li>
-<li><p>For <span class="math inline">\(i = 1, \ldots, n\)</span>,
-do:</p>
-<ol>
-<li><p>Let <span class="math inline">\(k_i =
-\frac{w_i}{\|\boldsymbol{w}\|_1} \cdot m\)</span>. Insert <span
-class="math inline">\(k_i\)</span> copies of the index <span
-class="math inline">\(i\)</span> into the <span
-class="math inline">\(m\)</span>-dimensional vector <span
-class="math inline">\(\boldsymbol{v}\)</span>; that is, there should be
-<span class="math inline">\(k_i\)</span> slots (out of <span
-class="math inline">\(m\)</span>) whose value is <span
-class="math inline">\(i\)</span> in the <span
-class="math inline">\(m\)</span>-dimensional vector <span
-class="math inline">\(\boldsymbol{v}\)</span>.</p></li>
-</ol>
-<p>Note that for each <span class="math inline">\(i\)</span>, the
-fraction of the slots containing the index <span
-class="math inline">\(i\)</span> in <span
-class="math inline">\(\boldsymbol{v}\)</span> is <span
-class="math inline">\(\frac{k_i}{m} =
-\frac{w_i}{\|\boldsymbol{w}\|_1}\)</span>.</p></li>
-<li><p>The sender chooses a random pad <span
-class="math inline">\(\pi\)</span> uniformly at random.</p></li>
-<li><p>Let <span class="math inline">\(\boldsymbol{v} = (v_{1}, \ldots,
-v_{m})\)</span>. The sender shuffles <span
-class="math inline">\(\boldsymbol{v}\)</span> and blinds it by updating
-<span class="math inline">\(v_{i} := v_{i} \oplus\pi\)</span> with a
-randomly chosen <span class="math inline">\(\pi\)</span>.</p></li>
-</ol></li>
-<li><p>Execute an OT protocol where the sender is the OT sender with
-input <span class="math inline">\(\boldsymbol{v}\)</span> and the
-receiver is the OT receiver with a randomly chosen number from <span
-class="math inline">\([m]\)</span>. Let <span
-class="math inline">\(u\)</span> be the output to the OT
-receiver.</p></li>
-<li><p>Output <span class="math inline">\(\pi\)</span> to the sender and
-output <span class="math inline">\(u\)</span> to the receiver.</p></li>
-</ol>
-<p><strong>Oblivious sampling protocol realizing <span
-class="math inline">\(\mathcal{F}_{{\mathsf{osample(L_1)}}}\)</span>
-based on <span class="math inline">\(1\)</span>-out-of-<span
-class="math inline">\(m\)</span> OT</strong></p>
-</div>
-<hr />
 <h4 data-number="4.3.3.1"
 id="assumption-about-the-level-of-precision-of-the-input."><span
 class="header-section-number">4.3.3.1</span> Assumption about the level
@@ -5074,6 +5018,62 @@ protocol.</h4>
 <span class="math inline">\(\boldsymbol{w}\)</span>, we can implement
 oblivious sampling. See Protocol <a href="#fig:osample-ot"
 data-reference-type="ref" data-reference="fig:osample-ot">11</a>.</p>
+<hr />
+<div id="fig:osample-ot" class="htmlProtocol">
+<p><strong>Protocol 11</strong>. <strong>Inputs:</strong> The sender has
+input <span class="math inline">\(\boldsymbol{w}\)</span>. We require
+every <span class="math inline">\(w_{i}/\|\boldsymbol{w}\|_1\)</span> is
+a multiple of <span class="math inline">\(\mu := \frac 1 m\)</span>.</p>
+<ol>
+<li><p>The sender computes the following:</p>
+<ol>
+<li><p>Given <span class="math inline">\(\boldsymbol{w}\)</span>, the
+sender prepares an <span class="math inline">\(m\)</span>-dimensional
+input vector as follows:</p></li>
+<li><p>For <span class="math inline">\(i = 1, \ldots, n\)</span>,
+do:</p>
+<ol>
+<li><p>Let <span class="math inline">\(k_i =
+\frac{w_i}{\|\boldsymbol{w}\|_1} \cdot m\)</span>. Insert <span
+class="math inline">\(k_i\)</span> copies of the index <span
+class="math inline">\(i\)</span> into the <span
+class="math inline">\(m\)</span>-dimensional vector <span
+class="math inline">\(\boldsymbol{v}\)</span>; that is, there should be
+<span class="math inline">\(k_i\)</span> slots (out of <span
+class="math inline">\(m\)</span>) whose value is <span
+class="math inline">\(i\)</span> in the <span
+class="math inline">\(m\)</span>-dimensional vector <span
+class="math inline">\(\boldsymbol{v}\)</span>.</p></li>
+</ol>
+<p>Note that for each <span class="math inline">\(i\)</span>, the
+fraction of the slots containing the index <span
+class="math inline">\(i\)</span> in <span
+class="math inline">\(\boldsymbol{v}\)</span> is <span
+class="math inline">\(\frac{k_i}{m} =
+\frac{w_i}{\|\boldsymbol{w}\|_1}\)</span>.</p></li>
+<li><p>The sender chooses a random pad <span
+class="math inline">\(\pi\)</span> uniformly at random.</p></li>
+<li><p>Let <span class="math inline">\(\boldsymbol{v} = (v_{1}, \ldots,
+v_{m})\)</span>. The sender shuffles <span
+class="math inline">\(\boldsymbol{v}\)</span> and blinds it by updating
+<span class="math inline">\(v_{i} := v_{i} \oplus\pi\)</span> with a
+randomly chosen <span class="math inline">\(\pi\)</span>.</p></li>
+</ol></li>
+<li><p>Execute an OT protocol where the sender is the OT sender with
+input <span class="math inline">\(\boldsymbol{v}\)</span> and the
+receiver is the OT receiver with a randomly chosen number from <span
+class="math inline">\([m]\)</span>. Let <span
+class="math inline">\(u\)</span> be the output to the OT
+receiver.</p></li>
+<li><p>Output <span class="math inline">\(\pi\)</span> to the sender and
+output <span class="math inline">\(u\)</span> to the receiver.</p></li>
+</ol>
+<p><strong>Oblivious sampling protocol realizing <span
+class="math inline">\(\mathcal{F}_{{\mathsf{osample(L_1)}}}\)</span>
+based on <span class="math inline">\(1\)</span>-out-of-<span
+class="math inline">\(m\)</span> OT</strong></p>
+</div>
+<hr />
 <p>Due to security of the OT protocol, the OT sender won’t know the OT
 receiver’s choice. However, since the OT receiver does know the sampled
 index, which leaks information about the data array, we hide this
@@ -6623,16 +6623,17 @@ class="math inline">\(p = \langle\boldsymbol{w}_1, \boldsymbol{w}_2
 parallel so that the probability that all <span
 class="math inline">\(r\)</span> trials fail is negligible. In other
 words, we should have <span class="math display">\[(1 - p)^{r} \le e^{-p
-\cdot r} \le e^{-\omega(\log \kappa)}.\]</span> This means that we
+\cdot r} \le e^{-\omega(\log \lambda)}.\]</span> This means that we
 should have <span class="math inline">\(r &gt; \frac {\omega(\log
-\kappa)}{p}\)</span>.</p>
+\lambda)}{p}\)</span>.</p>
 <p>Moreover, in the previous subsection, we discussed how to obtain a
 good estimate <span class="math inline">\(\tilde p = (1 \pm \epsilon)
 p\)</span>. Therefore, we should have <span class="math display">\[r
-&gt; \frac {(1+\epsilon) \cdot \omega(\log \kappa) }{\tilde p}&gt; \frac
-{\omega(\log \kappa)} p .\]</span></p>
+&gt; \frac {(1+\epsilon) \cdot \omega(\log \lambda) }{\tilde p}&gt;
+\frac
+{\omega(\log \lambda)} p .\]</span></p>
 <p>In summary, by running <span class="math inline">\(\frac
-{(1+\epsilon) \cdot \omega(\log \kappa)
+{(1+\epsilon) \cdot \omega(\log \lambda)
 }{\tilde p}\)</span> instances in parallel, we achieve constant round
 protocols for product sampling with negligible failure probability. The
 final protocol should perform extra steps to hide from which trial the
@@ -6706,7 +6707,7 @@ n})\)</span>, where <span class="math inline">\(v_{b,i} = e^{-\epsilon
 f^{c_i}_{\mathsf{loss}}(D_b)}{2 \Delta u}}\)</span> and <span
 class="math inline">\(\Delta u =
 \frac{\epsilon}{40(\log n + t)}\)</span>, and <span
-class="math inline">\(\kappa\)</span> is the security
+class="math inline">\(\lambda\)</span> is the security
 parameter.</p></li>
 </ul>
 <p>Then, each party <span class="math inline">\(P_b\)</span> computes
@@ -6720,7 +6721,7 @@ class="math inline">\(\frac{w_{i,i} \cdot w_{i,2}}{\langle
 \boldsymbol{w}_1, \boldsymbol{w}_2 \rangle}\)</span>.</p>
 <div class="lemma">
 <p><strong>Lemma 35</strong>. If <span class="math inline">\(|D| \ge 40
-(\log n + \kappa)/\epsilon\)</span>, our mechanism provides <span
+(\log n + \lambda)/\epsilon\)</span>, our mechanism provides <span
 class="math inline">\((\epsilon, 0)\)</span>-DP.</p>
 </div>
 <div class="proof">
@@ -6760,7 +6761,7 @@ class="math inline">\(1/|D|\)</span>, our mechanism uses a larger value
 <span class="math inline">\(\Delta u\)</span>. Since the <span
 class="math inline">\(\Delta u\)</span> is larger than the sensitivity
 whenever <span class="math inline">\(|D| \ge 40
-(\log{n}+\kappa)/\epsilon\)</span>, and our mechanism is a simple
+(\log{n}+\lambda)/\epsilon\)</span>, and our mechanism is a simple
 exponential mechanism, <span class="math inline">\((\epsilon,
 0)\)</span>-DP holds. ◻</p>
 </div>
@@ -6772,13 +6773,13 @@ utility is still acceptable. Applying Theorem 3.11 in <span
 class="citation" data-cites="DR14">[158]</span> to our setting, we have
 <span class="math display">\[\Pr\left[f_{\mathsf loss}^{c_i}(D)
 \le f_{\mathsf loss}^{c_{opt}}(D) - \frac{2 \Delta u}{\epsilon} \cdot
-(\log n + \kappa)
-\right] \le e^{-\kappa}.\]</span></p>
+(\log n + \lambda)
+\right] \le e^{-\lambda}.\]</span></p>
 <p>Noting that <span class="math inline">\(\Delta u =
 \frac{\epsilon}{40(\log
-n + \kappa)}\)</span>, we have <span
+n + \lambda)}\)</span>, we have <span
 class="math display">\[\Pr\left[f_{\mathsf loss}^{c_i}(D) \le f_{\mathsf
-loss}^{c_{opt}}(D) - 1/20 \right] \le e^{-\kappa}.\]</span> Viewing
+loss}^{c_{opt}}(D) - 1/20 \right] \le e^{-\lambda}.\]</span> Viewing
 <span class="math inline">\(f_{\mathsf
 loss}^{c_{opt}}(D)\)</span> as the optimal accuracy for the chosen
 classifier. This implies that our mechanism returns a classifier that is
@@ -6879,7 +6880,7 @@ additive loss functions <span
 class="math inline">\(f^{c_i}_\mathsf{loss}\)</span>.</p>
 <div class="theorem">
 <p><strong>Theorem 36</strong>. If <span class="math inline">\(|D| \ge
-40 \cdot (\log n + \kappa)/\epsilon\)</span>, the mechanism <span
+40 \cdot (\log n + \lambda)/\epsilon\)</span>, the mechanism <span
 class="math inline">\(\mathsf{DP}\mbox{-}\mathsf{approxIP}\)</span> is
 <span class="math inline">\(\epsilon\)</span>-differentially private
 w.r.t a database <span class="math inline">\(D_1\)</span> (resp., <span
@@ -6929,8 +6930,8 @@ class="math inline">\(\mathsf{Lap}(1/(\Delta u \cdot |D|))\)</span>, the
 probability that <span class="math inline">\(|x| \geq \epsilon\)</span>
 is at most <span class="math inline">\(e^{-\Delta u \cdot
 |D|}\)</span>. When <span class="math inline">\(|D| &gt; \Delta u \cdot
-\kappa/\epsilon\)</span>, this probability is at most <span
-class="math inline">\(e^{-\kappa}\)</span>, which is negligible.</p>
+\lambda/\epsilon\)</span>, this probability is at most <span
+class="math inline">\(e^{-\lambda}\)</span>, which is negligible.</p>
 <p>In other words, when <span class="math inline">\(D\)</span> is a
 sufficiently large dataset, with overwhelming probability, the incurred
 multiplicative error is <span class="math inline">\(e^{|x|}
@@ -6961,9 +6962,8 @@ class="math inline">\(D_b\)</span> and the loss functions have low
 sensitivity. This protocol is in the <span
 class="math inline">\(\mathcal{F}_{\mathsf{osample(L_1)}}\)</span>-hybrid
 model.</p>
-<p><span id="prot:prodsampdp" data-label="prot:prodsampdp"></span></p>
 <hr />
-<div class="htmlProtocol">
+<div id="prot:prodsampdp" class="htmlProtocol">
 <p><strong>Protocol 18</strong>. <strong>Inputs:</strong> Party <span
 class="math inline">\(P_b\)</span> has input <span
 class="math inline">\(D_b\)</span></p>
@@ -6974,7 +6974,7 @@ v_{b,n})\)</span> such that <span class="math inline">\({v}_{b,i} =
 e^{-\epsilon \cdot
     \frac{f^{c_i}_{\mathsf{loss}}(D^b)}{2 \Delta u}}\)</span>, where
 <span class="math inline">\(\Delta u =
-    \frac{\epsilon}{40(\log n + \kappa)}\)</span>. Let <span
+    \frac{\epsilon}{40(\log n + \lambda)}\)</span>. Let <span
 class="math inline">\(\boldsymbol{w}_{b}=\frac{\boldsymbol{v}_{b}}{||\boldsymbol{v}_b||_1}\)</span>.</p></li>
 <li><p>Invoke the <span class="math inline">\(\mathcal{F}_{2PC}\)</span>
 ideal functionality to evaluate <span class="math inline">\(\eta =
@@ -6985,7 +6985,7 @@ class="math inline">\((1+2\epsilon)\)</span>-approximation of the inner
 product.</p></li>
 <li><p>The parties execute the following steps <span
 class="math inline">\(m=\frac{(1+2\epsilon) \cdot
-    \omega(\log{\kappa})}{\eta}\)</span> times in parallel.</p>
+    \omega(\log{\lambda})}{\eta}\)</span> times in parallel.</p>
 <ol>
 <li><p>Invoke the <span
 class="math inline">\(\mathcal{F}_{\mathsf{osample(L_1)}}\)</span> ideal
@@ -7032,7 +7032,7 @@ class="math inline">\(i\)</span> or <span
 class="math inline">\(\mathsf{abort}\)</span>.</p>
 <p><strong>Exponential Mechanism Protocol (<span
 class="math inline">\(\Pi_{\mathsf{EM}}\)</span>) in the <span
-class="math inline">\(\{\mathcal{F}_{2PC},
+class="math inline">\(\{\mathcal{F}_{2PC},\allowbreak
 \mathcal{F}_{\mathsf{osample(L_1)}}\}\)</span>-hybrid model</strong></p>
 </div>
 <hr />
@@ -7041,9 +7041,9 @@ class="header-section-number">4.7.3.2</span> Security.</h4>
 <p>We will prove the following theorem.</p>
 <div id="thm:prodDP" class="theorem">
 <p><strong>Theorem 37</strong>. If <span class="math inline">\(|D| \ge
-40 \cdot \kappa(\log n + \kappa)/\epsilon^2\)</span>, protocol <span
+40 \cdot \lambda(\log n + \lambda)/\epsilon^2\)</span>, protocol <span
 class="math inline">\(\Pi_{\mathsf{EM}}\)</span> is <span
-class="math inline">\((2\epsilon,\mathsf{negl}(\kappa))\)</span>-DP.</p>
+class="math inline">\((2\epsilon,\mathsf{negl}(\lambda))\)</span>-DP.</p>
 </div>
 <p>It is easy to see that this protocol runs an enough number of product
 samplings in parallel so that it does not output <span
@@ -8871,7 +8871,7 @@ class="math inline">\((\mathcal{X}, \mathcal{Y},
 \mathcal{E})\)</span>.</p></li>
 </ol>
 <div class="minipage">
-<p><img src="src/minhash/Images/bipartilenew.png" style="width:55.0%"
+<p><img src="src/minhash/Images/bipartilenew.png" style="width:40.0%"
 alt="image" /> <span id="fig:bigraph"
 data-label="fig:bigraph"></span></p>
 </div>
@@ -9469,8 +9469,8 @@ comparison between our protocol and the SFM protocol. Further details on
 this matter are provided in the discussion of the SFM protocol
 below.</p>
 <p>In Figure <a href="#fig:mh_sfm_grr_acc" data-reference-type="ref"
-data-reference="fig:mh_sfm_grr_acc">[fig:mh_sfm_grr_acc]</a>, we
-demonstrate the comparison of NMH, SFM, and GRR.</p></li>
+data-reference="fig:mh_sfm_grr_acc">6</a>, we demonstrate the comparison
+of NMH, SFM, and GRR.</p></li>
 </ul>
 <h4 data-number="5.9.1.1" id="our-protocol."><span
 class="header-section-number">5.9.1.1</span> Our protocol.</h4>
@@ -9616,35 +9616,36 @@ their privacy and utility analysis. As with the other protocols, we
 perform 1000 estimates to lower the variance of the errors. To align
 with our other comparison with SFM, we report the relative root mean
 squared error of the union size.</p>
-<div class="minipage">
-<p><img src="src/minhash/Images/MHL_SFM_GRR_Accuracy_1eps.png"
-alt="image" /> <span id="fig:mh_sfm_grr_acc"
-data-label="fig:mh_sfm_grr_acc"></span></p>
-</div>
-<p>  </p>
-<div class="minipage">
-<p><img src="src/minhash/Images/MH_k_vs_eps_1mil.png" alt="image" />
-<span id="fig:mh_k_vs_eps" data-label="fig:mh_k_vs_eps"></span></p>
-</div>
+<figure id="fig:mh_sfm_grr_acc">
+<img src="src/minhash/Images/MHL_SFM_GRR_Accuracy_1eps.png"
+style="width:90.0%" />
+<figcaption>Accuracy: NMH, SFM, GRR. </figcaption>
+</figure>
+<figure id="fig:mh_k_vs_eps">
+<img src="src/minhash/Images/MH_k_vs_eps_1mil.png"
+style="width:90.0%" />
+<figcaption>DDP based on <span class="math inline">\(k\)</span>, and
+<span class="math inline">\(JI\)</span></figcaption>
+</figure>
 <h4 data-number="5.9.1.4" id="comparison-results."><span
 class="header-section-number">5.9.1.4</span> Comparison Results.</h4>
 <p>In Figure <a href="#fig:mh_sfm_grr_acc" data-reference-type="ref"
-data-reference="fig:mh_sfm_grr_acc">[fig:mh_sfm_grr_acc]</a>, we
-demonstrate the comparison of NMH, SFM, and GRR. We set <span
-class="math inline">\(n = 10^6\)</span>. The result shows that our error
-is consistently smaller than both SFM and GRR for a reasonable range of
-communication costs, which corresponds to the usage of <span
-class="math inline">\(k \in [100, 500]\)</span> hashes for our noisy
-min-hash protocol. Specifically, as we increase the number of hash
-functions, both our protocol and SFM achieve increased accuracy, due to
-larger sketch sizes that better represent the input sets. On the other
-hand, while GRR performs well with smaller communication, adding more
-communication becomes counter productive. This is because each
-additional bit in their protocol corresponds to an extra hash function
-output, which increases the noise needed to achieve the same privacy
-guarantee. Finally, both GRR and our protocol exhibit spikes in the
-accuracy trends, corresponding to crossover points where a significant
-amount of additional noise is required to keep <span
+data-reference="fig:mh_sfm_grr_acc">6</a>, we demonstrate the comparison
+of NMH, SFM, and GRR. We set <span class="math inline">\(n =
+10^6\)</span>. The result shows that our error is consistently smaller
+than both SFM and GRR for a reasonable range of communication costs,
+which corresponds to the usage of <span class="math inline">\(k \in
+[100, 500]\)</span> hashes for our noisy min-hash protocol.
+Specifically, as we increase the number of hash functions, both our
+protocol and SFM achieve increased accuracy, due to larger sketch sizes
+that better represent the input sets. On the other hand, while GRR
+performs well with smaller communication, adding more communication
+becomes counter productive. This is because each additional bit in their
+protocol corresponds to an extra hash function output, which increases
+the noise needed to achieve the same privacy guarantee. Finally, both
+GRR and our protocol exhibit spikes in the accuracy trends,
+corresponding to crossover points where a significant amount of
+additional noise is required to keep <span
 class="math inline">\(\delta\)</span> from getting above <span
 class="math inline">\(2^{-40}\)</span>.</p>
 <p>In concluding remarks, it is noteworthy that both SFM and GRR
@@ -9665,17 +9666,17 @@ Protocol</h3>
 protocol in the public hash setting, in which each element in the secret
 set has high entropy. As before we set <span class="math inline">\(n_A =
 n_B = 10^6\)</span>. Figure <a href="#fig:mh_k_vs_eps"
-data-reference-type="ref"
-data-reference="fig:mh_k_vs_eps">[fig:mh_k_vs_eps]</a> shows how the
-privacy parameter <span class="math inline">\(\epsilon\)</span> changes
-with the number <span class="math inline">\(k\)</span> of iterations.
-Although we demonstrate the results for <span class="math inline">\(JI
-\leq 0.5\)</span>, the results for <span class="math inline">\(JI &gt;
-0.5\)</span> are similar. We omit the data points where <span
-class="math inline">\(\epsilon\)</span> is greater than 5, which happens
-when <span class="math inline">\(k\)</span> is small, and focus on the
-more meaningful <span class="math inline">\(\epsilon\)</span> range. We
-observe the following:</p>
+data-reference-type="ref" data-reference="fig:mh_k_vs_eps">7</a> shows
+how the privacy parameter <span class="math inline">\(\epsilon\)</span>
+changes with the number <span class="math inline">\(k\)</span> of
+iterations. Although we demonstrate the results for <span
+class="math inline">\(JI \leq 0.5\)</span>, the results for <span
+class="math inline">\(JI &gt; 0.5\)</span> are similar. We omit the data
+points where <span class="math inline">\(\epsilon\)</span> is greater
+than 5, which happens when <span class="math inline">\(k\)</span> is
+small, and focus on the more meaningful <span
+class="math inline">\(\epsilon\)</span> range. We observe the
+following:</p>
 <ul>
 <li><p>Roughly speaking, when the number <span
 class="math inline">\(k\)</span> of iterations of the min-hash protocol
@@ -10028,7 +10029,7 @@ class="header-section-number">6.2</span> Preliminaries</h2>
 class="math inline">\(x \gets X\)</span> to indicate that the value
 <span class="math inline">\(x\)</span> is sampled uniformly at random
 from the set <span class="math inline">\(X\)</span>. We use <span
-class="math inline">\(\kappa\)</span> to denote a statistical security
+class="math inline">\(\lambda\)</span> to denote a statistical security
 parameter and <span class="math inline">\(\kappa\)</span> to denote a
 computational security parameter. We also assume the existence of a hash
 function <span class="math inline">\(H:\{0,1\}^* \rightarrow
@@ -10683,7 +10684,7 @@ across messages to change the identity of the originator.</p>
 <ol>
 <li><p>To originate a message <span class="math inline">\(x\)</span>,
 the originator <span class="math inline">\(A\)</span> chooses a random
-salt <span class="math inline">\(r \gets \{0,1\}^\kappa\)</span>,
+salt <span class="math inline">\(r \gets \{0,1\}^\lambda\)</span>,
 computes a salted hash <span class="math inline">\(h = H(r ||
 x)\)</span>, and sends <span class="math inline">\(h\)</span> to <span
 class="math inline">\(S\)</span>.</p></li>
@@ -10911,8 +10912,11 @@ size <span class="math inline">\(u\)</span> varies from (approximately)
 class="math inline">\(v\)</span> goes from (approximately) 740 to
 7400.</p>
 <figure id="fig:Accuracy">
-<img src="src/facts/imgs/ExplicitThresholdPlotsTitleless.png" />
-<figcaption>The (left) Mean and (right) Relative Standard Deviation of
+<img src="src/facts/imgs/ExplicitThresholdMean.png"
+style="width:78.0%" />
+<img src="src/facts/imgs/ExplicitThresholdRSD.png"
+style="width:78.0%" />
+<figcaption>The (top) Mean and (bottom) Relative Standard Deviation of
 Experimental Explicit Threshold vs. The Number of Background
 Complaints.</figcaption>
 </figure>
@@ -10936,15 +10940,15 @@ statistically meaningful estimate of these, our experiments run 1000
 iterations of each parameter configuration.</p>
 <p>The results of our experiments are presented in Figure <a
 href="#fig:Accuracy" data-reference-type="ref"
-data-reference="fig:Accuracy">6</a>. The left side of this figure shows
+data-reference="fig:Accuracy">8</a>. The top plot of this figure shows
 the mean number of complaints to trigger an audit for a given threshold
 <span class="math inline">\(t\)</span>. As can be seen from the error
 bars, the absolute errors in number of complaints is quite small, with a
 maximum deviation of about 10 complaints at a threshold of 1000. Not
 surprisingly, we see that this error increases as the background noise
 increases, but the mean number of complaints remains remarkably steady
-at the desired value. The right side of Figure <a href="#fig:Accuracy"
-data-reference-type="ref" data-reference="fig:Accuracy">6</a> shows the
+at the desired value. The bottom plot of Figure <a href="#fig:Accuracy"
+data-reference-type="ref" data-reference="fig:Accuracy">8</a> shows the
 relative standard deviation of the number of complaints as a function of
 background noise. From this graph we can see that the relative error is
 only a few percent, with a maximum relative error of about 3.5%. Not
@@ -10992,7 +10996,7 @@ the original message whereas in an E2EE messaging system this would just
 require a forward. Thus, the overhead of FACTS on a forward is slightly
 less than 100ms.</p>
 <p>Figure <a href="#fig:report_msg_threshold" data-reference-type="ref"
-data-reference="fig:report_msg_threshold">7</a> shows our measurements
+data-reference="fig:report_msg_threshold">9</a> shows our measurements
 of the time to issue a complaint as a function of the audit threshold.
 The time for this is dominated by the time to retrieve the user set
 (i.e., the bits that the user can write) from the server. Since the size
@@ -11099,7 +11103,7 @@ view.</p></li>
 <ul>
 <li><p>for each <span class="math inline">\(\textsf{SendMsg}\)</span>
 command, choose <span class="math inline">\(r \gets
-\{0,1\}^\kappa\)</span> and send this to <span
+\{0,1\}^\lambda\)</span> and send this to <span
 class="math inline">\(S\)</span>. Choose <span
 class="math inline">\(x&#39; \gets \{0,1\}^{|x|+|\tag_x|}\)</span> and
 send <span class="math inline">\(x&#39;\)</span> from <span
@@ -11131,7 +11135,7 @@ class="math display">\[\mathsf{Adv}_\mathsf{EEMS}^{\mathsf{server\mbox{-}privacy
 is <em>private against a semi-honest server</em> if the adversary has a
 negligible advantage in the game above <span
 class="math inline">\(\mathsf{Adv}_\mathsf{EEMS}^{\mathsf{server\mbox{-}privacy}}(\mathcal{A})\le
-\mathsf{negl}(\kappa)\)</span></p>
+\mathsf{negl}(\lambda)\)</span></p>
 </div>
 <div class="theorem">
 <p><strong>Theorem 67</strong>. FACTS is private against a semi-honest
@@ -11140,7 +11144,7 @@ server</p>
 <p>First, consider the server’s view on a <span
 class="math inline">\(\textsf{SendMsg}\)</span> command. This view
 consists of a message <span class="math inline">\(h = H(r||m)\)</span>
-for <span class="math inline">\(r \leftarrow\{0,1\}^\kappa\)</span> and
+for <span class="math inline">\(r \leftarrow\{0,1\}^\lambda\)</span> and
 the leakage from the E2EE messaging system’s <span
 class="math inline">\(\textrm{send}\)</span>, i.e., the identities <span
 class="math inline">\(A\)</span> and <span
@@ -11156,10 +11160,10 @@ class="math inline">\(\mathcal{A}\)</span> unless <span
 class="math inline">\(\mathcal{A}\)</span> queries <span
 class="math inline">\(H(r||m)\)</span>. However, since <span
 class="math inline">\(\mathcal{A}\)</span> makes at most <span
-class="math inline">\({\mathsf poly}(\kappa)\)</span> queries to <span
+class="math inline">\({\mathsf poly}(\lambda)\)</span> queries to <span
 class="math inline">\(H\)</span>, the probability that he makes this
 query is at most <span class="math inline">\({\mathsf
-poly}(\kappa)/2^{\kappa} \le \mathsf{negl}(\kappa)\)</span>.</p>
+poly}(\lambda)/2^{\lambda} \le \mathsf{negl}(\lambda)\)</span>.</p>
 <p>Next, we consider the <span
 class="math inline">\(\textsf{Complain}\)</span> commands. The server’s
 view on a complaint consists of the complainer’s ID <span
@@ -11181,7 +11185,7 @@ class="math inline">\(V_x\)</span> conditioned on them containing this
 location. Hence the location sent to the server is uniformly random
 unless <span class="math inline">\(\mathcal{A}\)</span> makes the
 corresponding <span class="math inline">\(H\)</span> query, which only
-happens with <span class="math inline">\(\mathsf{negl}(\kappa)\)</span>
+happens with <span class="math inline">\(\mathsf{negl}(\lambda)\)</span>
 probability. 0◻</p>
 <p>The above theorem states that, beyond the meta-data of who sent a
 message to whom and who has sent complaints and when, FACTS reveals no
@@ -11354,7 +11358,7 @@ class="math inline">\(\mathcal{A}\)</span> needs to produce a valid
 signature on <span class="math inline">\(h||{\mathsf Enc}(O)\)</span>.
 <span class="math inline">\(\mathcal{A}\)</span> can observe tags from
 polynomially many messages originated by Ø, but except with probability
-negligible in <span class="math inline">\(\kappa\)</span> none of them
+negligible in <span class="math inline">\(\lambda\)</span> none of them
 will have the same value <span class="math inline">\(h\)</span>. Thus,
 by the unforgeability of <span
 class="math inline">\(\mathop{\mathrm{\textsf{Sig}}}\)</span>, <span
@@ -11398,12 +11402,12 @@ n\)</span> if for any PPT <span
 class="math inline">\(\mathcal{A}\)</span>, <span
 class="math inline">\(\mathcal{A}\)</span> WINS in the above game with
 probability at most <span
-class="math inline">\(\mathsf{negl}(\kappa)\)</span>.</p>
+class="math inline">\(\mathsf{negl}(\lambda)\)</span>.</p>
 </div>
 <div class="theorem">
 <p><strong>Theorem 73</strong>. The FACTS scheme is <span
 class="math inline">\(\ell\)</span>-audit delay resilient for any <span
-class="math inline">\(\ell \ge 1.1t+.4\kappa+ .7\sqrt{\kappa
+class="math inline">\(\ell \ge 1.1t+.4\lambda+ .7\sqrt{\lambda
 t}\)</span>.</p>
 </div>
 <p><span> This follows immediately from Theorem <a href="#thm:fn"
@@ -11449,7 +11453,7 @@ class="math inline">\(\mathcal{A}\)</span> controlling at most <span
 class="math inline">\(\ell\)</span> users, <span
 class="math inline">\(\mathcal{A}\)</span> WINS in the above game with
 probability at most <span
-class="math inline">\(\mathsf{negl}(\kappa)\)</span>.</p>
+class="math inline">\(\mathsf{negl}(\lambda)\)</span>.</p>
 </div>
 <div class="theorem">
 <p><strong>Theorem 75</strong>. The FACTS scheme is <span
@@ -11852,7 +11856,7 @@ there are multiple reports from the same subtree rooted at a single
 recipient. This rule ensures that receivers cannot run a sybil attack to
 game the complaint count, as shown in <a
 href="#boss:fig:forwarding-example" data-reference-type="ref+label"
-data-reference="boss:fig:forwarding-example">8</a>.</p>
+data-reference="boss:fig:forwarding-example">10</a>.</p>
 <p>We also desire the usual security guarantees of reporting for
 encrypted messengers. Our integrity requirements are that true
 supersharers cannot be able to keep their identity hidden or cast blame
@@ -11879,7 +11883,7 @@ for abuse reporting (i.e., with threshold 1).</p>
 <p>Each message contains <span class="math inline">\(k\)</span> tags
 that encode identities on the forwarding graph (<a
 href="#boss:fig:forwarding-example" data-reference-type="ref+label"
-data-reference="boss:fig:forwarding-example">8</a>), where <span
+data-reference="boss:fig:forwarding-example">10</a>), where <span
 class="math inline">\(k\)</span> denotes the longest forwarding depth
 supported. The source of a new message creates one tag with their own
 identity and several dummy tags. Forwarders replace a dummy tag with a
@@ -12036,7 +12040,7 @@ community, storing information about messages that have been sent and
 forwarded with tags for this community. In other words, this section
 formalizes and generalizes notional diagrams like <a
 href="#boss:fig:forwarding-example" data-reference-type="ref+label"
-data-reference="boss:fig:forwarding-example">8</a>.</p>
+data-reference="boss:fig:forwarding-example">10</a>.</p>
 <p>Formally, the messaging graph <span class="math inline">\(G\)</span>
 for a given tracking community is a directed multigraph whose edge set
 forms a directed forest under a partial map <span
@@ -13475,7 +13479,7 @@ leakage or tampering, and to ensure this tag can only be reused or
 spliced into a different chain.</p>
 <p>The full tag structure is shown in <a
 href="#boss:fig:recursive-single-tag" data-reference-type="ref+label"
-data-reference="boss:fig:recursive-single-tag">9</a>. Tags come in
+data-reference="boss:fig:recursive-single-tag">11</a>. Tags come in
 <em>chains</em>, corresponding to each potential identity in the list of
 forwarders for a given message; this figure shows just a single tag at
 index <span class="math inline">\(a\)</span>. You can see that it
@@ -13528,7 +13532,7 @@ class="header-section-number">7.5.3.2</span> Layered tag
 encryption.</h4>
 <p>As shown in <a href="#boss:fig:recursive-single-tag"
 data-reference-type="ref+label"
-data-reference="boss:fig:recursive-single-tag">9</a>, each tag is
+data-reference="boss:fig:recursive-single-tag">11</a>, each tag is
 encrypted multiple times with layered AEAD encryption.</p>
 <p>Specifically, each <span
 class="math inline">\({c_{\mathsf{KEM}}}\)</span> in a single tag is
@@ -14641,7 +14645,7 @@ exactly.</p>
 <p>Table <a href="#boss:tab:params" data-reference-type="ref"
 data-reference="boss:tab:params">3</a> lists the protocol and the
 workload parameters. Figure <a href="#boss:fig:client-data"
-data-reference-type="ref" data-reference="boss:fig:client-data">13</a>
+data-reference-type="ref" data-reference="boss:fig:client-data">15</a>
 shows the bytes the client places on the wire. A report carries ten
 tags: the nine wrapped tags of a message and the stamp of its last
 sender. An epoch of <span class="math inline">\(10^5\)</span> reports
@@ -14836,9 +14840,9 @@ class="math inline">\(60\)</span> ms, for <span
 class="math inline">\(\$2.2\)</span> to <span
 class="math inline">\(\$3.5\)</span> of computation on two servers.
 Figure <a href="#boss:fig:scaling" data-reference-type="ref"
-data-reference="boss:fig:scaling">10</a> plots the times at all three
+data-reference="boss:fig:scaling">12</a> plots the times at all three
 round-trip times and Figure <a href="#boss:fig:comm"
-data-reference-type="ref" data-reference="boss:fig:comm">11</a> the
+data-reference-type="ref" data-reference="boss:fig:comm">13</a> the
 communication; the full table of results is in <a href="#boss:tab:e2e"
 data-reference-type="ref+Label" data-reference="boss:tab:e2e">5</a>.</p>
 <h4 data-number="7.8.3.1" id="time."><span
@@ -15360,10 +15364,10 @@ class="math inline">\(+\)</span> label</td>
 <h3 data-number="7.8.5" id="boss:sec:client-results"><span
 class="header-section-number">7.8.5</span> Client results</h3>
 <p>Figure <a href="#boss:fig:client-sending" data-reference-type="ref"
-data-reference="boss:fig:client-sending">12</a> shows the time of each
+data-reference="boss:fig:client-sending">14</a> shows the time of each
 client operation including sending and Figure <a
 href="#boss:fig:client-data" data-reference-type="ref"
-data-reference="boss:fig:client-data">13</a> the bytes that each
+data-reference="boss:fig:client-data">15</a> the bytes that each
 operation sends. The full table, with the computation, the total with
 the modeled sending time and the measured delivery between two clients
 for each operation, is in <a href="#boss:tab:client-results"
@@ -15503,7 +15507,7 @@ class="math inline">\(s\)</span> values to the client (in case of a
 false positive) or less than <span class="math inline">\(s\)</span>
 values (in case decoding fails), but both of these occur with
 probability at most <span
-class="math inline">\(\mathsf{negl}(\kappa)\)</span> and thus we can
+class="math inline">\(\mathsf{negl}(\lambda)\)</span> and thus we can
 ignore them in the following.</p>
 <p>Since the value of <span class="math inline">\(s\)</span> is the same
 for <span class="math inline">\(q_0\)</span> and <span
