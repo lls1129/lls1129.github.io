@@ -7177,7 +7177,7 @@ class="math inline">\(\mathcal{D}\)</span> on <span
 class="math inline">\(R\)</span> given leakage <span
 class="math inline">\(L\)</span>.</p></li>
 </ul>
-<div class="theorem">
+<div id="thm:ddpLeakInformal" class="theorem">
 <p><strong>Theorem 39</strong> (Informal). Assume the set <span
 class="math inline">\(R\)</span> is drawn from a distribution <span
 class="math inline">\(\mathcal{D} \in \mathcal{C}\)</span>. Then the
@@ -7287,9 +7287,13 @@ security twice with the same honest party’s input both times. Since each
 min-hash protocol outputs a single number between <span
 class="math inline">\(0\)</span> and <span
 class="math inline">\(k\)</span> (i.e., <span class="math inline">\(\lg
-k\)</span> bits long), when we apply Theorem 3, the leakage profile
+k\)</span> bits long), when we apply Theorem <a
+href="#thm:ddpLeakInformal" data-reference-type="ref"
+data-reference="thm:ddpLeakInformal">39</a>, the leakage profile
 increases to a total of at most <span class="math inline">\(L + 2 \cdot
-\lg k\)</span> bits. However, according to Theorem 3, as long as <span
+\lg k\)</span> bits. However, according to Theorem <a
+href="#thm:ddpLeakInformal" data-reference-type="ref"
+data-reference="thm:ddpLeakInformal">39</a>, as long as <span
 class="math inline">\(|L| + 2 \lg k \le c \cdot n \lg \ell\)</span>,
 each protocol execution will preserve DDP, and therefore the composition
 of the two protocol executions will preserve <span
@@ -15747,8 +15751,10 @@ if }  \mathsf{D}^\mathsf{hs}_{e^\epsilon}\left({X}, {Y}\right) \leq
 \delta\mbox{ and } \mathsf{D}^\mathsf{hs}_{e^\epsilon}\left({Y},
 {X}\right) \leq \delta.\]</span></p>
 </div>
-<h4 data-number="8.3.4.2" id="proof-of-lemma-6."><span
-class="header-section-number">8.3.4.2</span> Proof of Lemma 6.</h4>
+<h4 data-number="8.3.4.2" id="proof-of-lemma-lempb-dp."><span
+class="header-section-number">8.3.4.2</span> Proof of Lemma <a
+href="#lem:pb-dp" data-reference-type="ref"
+data-reference="lem:pb-dp">58</a>.</h4>
 <p>Let <span class="math inline">\({\eta_{-\theta}}= 1/2 -
 \theta\)</span> and <span class="math inline">\({\eta_{+\theta}}= 1/2 +
 \theta\)</span>. For brevity, we let <span
