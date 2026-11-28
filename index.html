@@ -2208,9 +2208,11 @@ class="header-section-number">3.4.2.2</span> BF-COIE.</h4>
 <p>We now describe our BF-COIE construction. As before, we will work out
 the parameters after describing our construction. The encoding algorithm
 is described in Algorithm <a href="#alg:BFCOIEE"
-data-reference-type="ref"
-data-reference="alg:BFCOIEE">[alg:BFCOIEE]</a>.</p>
-<p>For simplicity, <span class="math inline">\(n\)</span> and <span
+data-reference-type="ref" data-reference="alg:BFCOIEE">1</a>.</p>
+<hr />
+<div id="alg:BFCOIEE" class="htmlAlgorithm">
+<p><strong>Algorithm 1</strong>. For simplicity, <span
+class="math inline">\(n\)</span> and <span
 class="math inline">\(s\)</span> are assumed to be powers of 2.</p>
 <p><span class="math inline">\(t := \lg {\frac n {2s}}\)</span></p>
 <p>For <span class="math inline">\(k = 0, \ldots, t\)</span>:</p>
@@ -2237,12 +2239,10 @@ Otherwise, <span class="math inline">\(\unicode{x27E6}B^k_j
 <p>Output <span class="math inline">\(\unicode{x27E6}B^0
 \unicode{x27E7}, \ldots, \unicode{x27E6}B^t
 \unicode{x27E7}\)</span>.</p>
-<hr />
-<p><strong>Protocol : <span class="math inline">\({\mathsf
+<p><strong><span class="math inline">\({\mathsf
 BF\mbox{-}COIE}.\mathsf{Encode}(\unicode{x27E6}v_1 \unicode{x27E7},
 \ldots, \unicode{x27E6}v_n \unicode{x27E7})\)</span></strong></p>
-<hr />
-<p><span id="alg:BFCOIEE" data-label="alg:BFCOIEE"></span></p>
+</div>
 <hr />
 <p>Note that in steps (a) to (c) above, the warm-up construction is used
 to construct BF <span class="math inline">\(B^k\)</span> for indices
@@ -2257,9 +2257,11 @@ class="math inline">\(n/2^t = 2s\)</span> possible values thus
 maintaining our invariant.</p>
 <p>The decoding algorithm is described in Algorithm <a
 href="#alg:BFCOIED" data-reference-type="ref"
-data-reference="alg:BFCOIED">[alg:BFCOIED]</a>.</p>
-<p>Initialize <span class="math inline">\(I, I^0, \ldots, I^{t-1} :=
-\emptyset\)</span></p>
+data-reference="alg:BFCOIED">2</a>.</p>
+<hr />
+<div id="alg:BFCOIED" class="htmlAlgorithm">
+<p><strong>Algorithm 2</strong>. Initialize <span
+class="math inline">\(I, I^0, \ldots, I^{t-1} := \emptyset\)</span></p>
 <p>Initialize <span class="math inline">\(I^t := \{1, \ldots, n/2^t\} =
 [2s]\)</span></p>
 <p>For <span class="math inline">\(k = t, t-1, \ldots, 1\)</span>, and
@@ -2274,12 +2276,10 @@ class="math inline">\(I^{k-1}\)</span></p>
 class="math inline">\({\mathsf BF.Check}(B^0, i)\)</span> is “yes", add
 <span class="math inline">\(i\)</span> to <span
 class="math inline">\(I\)</span></p>
-<p>Output <span class="math inline">\(I\)</span></p>
-<hr />
-<p><strong>Protocol : <span class="math inline">\({\mathsf
-BF\mbox{-}COIE}.\mathsf{Decode}(B^0, \ldots, B^t)\)</span></strong></p>
-<hr />
-<p><span id="alg:BFCOIED" data-label="alg:BFCOIED"></span></p>
+<p>Output <span class="math inline">\(I\)</span> <strong><span
+class="math inline">\({\mathsf BF\mbox{-}COIE}.\mathsf{Decode}(B^0,
+\ldots, B^t)\)</span></strong></p>
+</div>
 <hr />
 <h4 data-number="3.4.2.3" id="useful-lemma."><span
 class="header-section-number">3.4.2.3</span> Useful lemma.</h4>
@@ -2319,9 +2319,8 @@ construction, the topmost BF <span class="math inline">\(B^t\)</span>
 performs the <span class="math inline">\(\mathsf
 BF.Check\)</span> operation with <span class="math inline">\(2s\)</span>
 times; see line (2) in Algorithm <a href="#alg:BFCOIED"
-data-reference-type="ref"
-data-reference="alg:BFCOIED">[alg:BFCOIED]</a>. Using the above Lemma,
-the number of false positives in the top level BF <span
+data-reference-type="ref" data-reference="alg:BFCOIED">2</a>. Using the
+above Lemma, the number of false positives in the top level BF <span
 class="math inline">\(B^t\)</span> is at most <span
 class="math inline">\(f_p\)</span> with all but negligible probability
 in <span class="math inline">\(\kappa\)</span>. Furthermore, the index
@@ -2337,7 +2336,7 @@ class="math inline">\(2f_p\)</span>.</p>
 <p>Now consider an index <span class="math inline">\(i\)</span> that
 belongs to <span class="math inline">\(B^{t}\)</span>. Algorithm <a
 href="#alg:BFCOIED" data-reference-type="ref"
-data-reference="alg:BFCOIED">[alg:BFCOIED]</a> will run <span
+data-reference="alg:BFCOIED">2</a> will run <span
 class="math inline">\({\mathsf BF.Check}\)</span> on the values <span
 class="math inline">\(2i-1\)</span> and <span
 class="math inline">\(2i\)</span> in <span
@@ -2423,18 +2422,19 @@ class="header-section-number">3.4.3.2</span> PS-COIE.</h4>
 <p>We describe a COIE scheme based on power sums, which we call PS-COIE.
 As before, we will work out the parameters after describing our
 construction. The encoding algorithm is shown below.</p>
-<p>For <span class="math inline">\(j = 1, \ldots, s\)</span>:<br />
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 3</strong>. For <span class="math inline">\(j = 1,
+\ldots, s\)</span>:<br />
 <span class="math inline">\(~~~\)</span> Compute <span
 class="math inline">\(\unicode{x27E6}w_j \unicode{x27E7}= \sum_{i=1}^n
 i^j \cdot \unicode{x27E6}v_i \unicode{x27E7}\)</span></p>
 <p>Output <span class="math inline">\(\unicode{x27E6}w_1
-\unicode{x27E7}, \ldots, \unicode{x27E6}w_s
-\unicode{x27E7}.\)</span></p>
-<hr />
-<p><strong>Protocol : <span class="math inline">\({\mathsf
+\unicode{x27E7}, \ldots, \unicode{x27E6}w_s \unicode{x27E7}.\)</span>
+<strong><span class="math inline">\({\mathsf
 PS\mbox{-}COIE}.\mathsf{Encode}(\unicode{x27E6}v_1 \unicode{x27E7},
 \ldots, \unicode{x27E6}v_n \unicode{x27E7})\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <p>Note that the values of <span class="math inline">\(i^j\)</span>
 (modulo the underlying plaintext modulus) are publicly computable, so
@@ -2450,9 +2450,12 @@ class="math inline">\(w_j\)</span> is the <span
 class="math inline">\(j\)</span>th power sum of the indices. Using the
 power sums, we present the decoding algorithm in Algorithm <a
 href="#alg:pscoie" data-reference-type="ref"
-data-reference="alg:pscoie">[alg:pscoie]</a>.</p>
-<p>Recall that we have <span class="math inline">\(w_j = \sum_{x \in I}
-x^j,\)</span> for <span class="math inline">\(j = 1,
+data-reference="alg:pscoie">4</a>.</p>
+<hr />
+<div id="alg:pscoie" class="htmlAlgorithm">
+<p><strong>Algorithm 4</strong>. Recall that we have <span
+class="math inline">\(w_j = \sum_{x \in I} x^j,\)</span> for <span
+class="math inline">\(j = 1,
 \ldots, s\)</span>, and we would like to reconstruct all <span
 class="math inline">\(x\)</span>’s in <span
 class="math inline">\(I\)</span>.</p>
@@ -2470,13 +2473,11 @@ a_{s-3} &amp;= (a_{s-2} w_1 - a_{s-1} w_2 + w_3)/3\\
 a_{0} &amp;= (a_{1} w_1 - a_{2} w_2 + \cdots w_s)/s
 \end{aligned}\]</span></p>
 <p>Extract and output the roots of the polynomial <span
-class="math inline">\(f(x)\)</span>.</p>
-<hr />
-<p><strong>Protocol : <span class="math inline">\({\mathsf
+class="math inline">\(f(x)\)</span>. <strong><span
+class="math inline">\({\mathsf
 PS\mbox{-}COIE}.\mathsf{Decode}(\unicode{x27E6}w_1 \unicode{x27E7},
 \ldots, \unicode{x27E6}w_s \unicode{x27E7})\)</span></strong></p>
-<hr />
-<p><span id="alg:pscoie" data-label="alg:pscoie"></span></p>
+</div>
 <hr />
 <h4 data-number="3.4.3.3" id="parameters-c-and-f_p.-2"><span
 class="header-section-number">3.4.3.3</span> Parameters <span
@@ -2670,8 +2671,11 @@ f_p)\)</span>-BFS-CODE construction over domain <span
 class="math inline">\(D\)</span>. As before, we will work out the
 parameters after describing our construction. The encoding algorithm is
 shown below.</p>
-<p><span class="math inline">\(\eta = \kappa+\lg{s}\)</span>; <span
-class="math inline">\(\ell = 2 (\eta s - 1)\)</span></p>
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 5</strong>. <span class="math inline">\(\eta =
+\kappa+\lg{s}\)</span>; <span class="math inline">\(\ell = 2 (\eta s -
+1)\)</span></p>
 <p>Initialize <span class="math inline">\(\unicode{x27E6}B
 \unicode{x27E7}= (\unicode{x27E6}B_1 \unicode{x27E7}, \ldots,
 \unicode{x27E6}
@@ -2687,11 +2691,10 @@ class="math inline">\(\unicode{x27E6}B_j \unicode{x27E7}=
 \unicode{x27E7}\)</span></p>
 <p>Output <span class="math inline">\(\unicode{x27E6}B
 \unicode{x27E7}\)</span>.</p>
-<hr />
-<p><strong>Protocol : <span class="math inline">\({\mathsf
+<p><strong><span class="math inline">\({\mathsf
 BFS\mbox{-}CODE}.\mathsf{Encode}(\unicode{x27E6}v_1 \unicode{x27E7},
 \ldots, \unicode{x27E6}v_n \unicode{x27E7})\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <p>Note that at step 4 in the above, if <span
 class="math inline">\(v_i\)</span> is 0, then <span
@@ -2704,14 +2707,14 @@ operations <span class="math inline">\(\{{\mathsf BFS.Insert}(B,
 \mathcal{H}, i, v_i): i \in \mathsf{idx}(v) \}.\)</span></p>
 <p>The decoding algorithm is simple, and it’s described in Algorithm <a
 href="#alg:BFSD" data-reference-type="ref"
-data-reference="alg:BFSD">[alg:BFSD]</a>.</p>
-<p>Output <span class="math inline">\({\mathsf
-BFS.Values}(B)\)</span></p>
+data-reference="alg:BFSD">6</a>.</p>
 <hr />
-<p><strong>Protocol : <span class="math inline">\({\mathsf
+<div id="alg:BFSD" class="htmlAlgorithm">
+<p><strong>Algorithm 6</strong>. Output <span
+class="math inline">\({\mathsf BFS.Values}(B)\)</span> <strong><span
+class="math inline">\({\mathsf
 BFS\mbox{-}CODE}.\mathsf{Decode}(B)\)</span></strong></p>
-<hr />
-<p><span id="alg:BFSD" data-label="alg:BFSD"></span></p>
+</div>
 <hr />
 <h4 data-number="3.5.2.3" id="correctness.-2"><span
 class="header-section-number">3.5.2.3</span> Correctness.</h4>
@@ -2862,6 +2865,9 @@ class="math inline">\(f_p\)</span> on the number of false positives, and
 aborts if the actual number of false positives exceeds this bound.
 Otherwise, the client uses enough dummy queries to pad the number of PIR
 queries to <span class="math inline">\(s+ f_p\)</span>.</p>
+<hr />
+<div id="alg:ssCOIE" class="htmlAlgorithm">
+<p><strong>Algorithm 7</strong>. </p>
 <ol>
 <li><p>Client runs the FHE key generation algorithm and encrypts
 database <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span>
@@ -2913,11 +2919,9 @@ class="math inline">\(\mathcal{S}&#39;\)</span>.</p></li>
 corresponding to the indexes in <span
 class="math inline">\(\mathcal{S}&#39;\)</span>.</p></li>
 </ol>
-<hr />
-<p><strong>Protocol : Secure search with a <span
-class="math inline">\((n, s, c, f_p)\)</span>-COIE scheme.</strong></p>
-<hr />
-<p><span id="alg:ssCOIE" data-label="alg:ssCOIE"></span></p>
+<p><strong>Secure search with a <span class="math inline">\((n, s, c,
+f_p)\)</span>-COIE scheme.</strong></p>
+</div>
 <hr />
 <div class="theorem">
 <p><strong>Theorem 5</strong>. Given an FHE scheme, a <span
@@ -2926,11 +2930,11 @@ oracle model, and a PIR scheme in the random oracle model with
 communication complexity <span class="math inline">\(\ell_p\)</span> for
 records in <span class="math inline">\(\{0,1\}^m\)</span>, the
 construction in Algorithm <a href="#alg:ssCOIE"
-data-reference-type="ref" data-reference="alg:ssCOIE">[alg:ssCOIE]</a>
-yields a <span class="math inline">\((\ell,f_p)\)</span>-secure search
-scheme for records in <span class="math inline">\(\{0,1\}^m\)</span> in
-the Random Oracle Model, where <span class="math inline">\(\ell =
-\frac{c\cdot \ell_c + (s+f_p)\cdot \ell_{p}}{s}\)</span>, <span
+data-reference-type="ref" data-reference="alg:ssCOIE">7</a> yields a
+<span class="math inline">\((\ell,f_p)\)</span>-secure search scheme for
+records in <span class="math inline">\(\{0,1\}^m\)</span> in the Random
+Oracle Model, where <span class="math inline">\(\ell = \frac{c\cdot
+\ell_c + (s+f_p)\cdot \ell_{p}}{s}\)</span>, <span
 class="math inline">\(\ell_c\)</span> is the length of an FHE
 ciphertext, and <span class="math inline">\(s\)</span> is the number of
 matching records.</p>
@@ -2999,6 +3003,9 @@ class="header-section-number">3.6.4</span> From CODE to Secure
 Search</h3>
 <p>We next present our framework for obtaining Secure Search from
 CODE.</p>
+<hr />
+<div id="alg:ssCODE" class="htmlAlgorithm">
+<p><strong>Algorithm 8</strong>. </p>
 <ol>
 <li><p>Client runs the FHE key generation algorithm and encrypts
 database <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span>
@@ -3050,19 +3057,17 @@ decodes <span class="math inline">\(C\)</span> to obtain a set <span
 class="math inline">\(\mathcal{S}\)</span> of size <span
 class="math inline">\(s\)</span> matching records.</p></li>
 </ol>
-<hr />
-<p><strong>Protocol : Secure search with a <span
-class="math inline">\((n, s, c, f_p)\)</span>-CODE scheme.</strong></p>
-<hr />
-<p><span id="alg:ssCODE" data-label="alg:ssCODE"></span></p>
+<p><strong>Secure search with a <span class="math inline">\((n, s, c,
+f_p)\)</span>-CODE scheme.</strong></p>
+</div>
 <hr />
 <div id="thm:ssp-code" class="theorem">
 <p><strong>Theorem 6</strong>. Given an FHE scheme, and a <span
 class="math inline">\((n, s, c, f_p)\)</span>-CODE scheme over domain
 <span class="math inline">\(D\)</span> in the random oracle model, the
 construction in Algorithm <a href="#alg:ssCODE"
-data-reference-type="ref" data-reference="alg:ssCODE">[alg:ssCODE]</a>
-yields a <span class="math inline">\((\ell,
+data-reference-type="ref" data-reference="alg:ssCODE">8</a> yields a
+<span class="math inline">\((\ell,
 f_p)\)</span>-secure search scheme for records in domain <span
 class="math inline">\(D\)</span> in the random oracle model, where <span
 class="math inline">\(\ell = \frac{c(s)\cdot \ell_c}{s}\)</span>, <span
@@ -3131,9 +3136,9 @@ i.e., <span class="math inline">\((\unicode{x27E6}b_1 \unicode{x27E7},
 class="math inline">\(s\)</span> records matching the query.
 Specifically, we measure the cost of steps 4 and up in Algorithms <a
 href="#alg:ssCOIE" data-reference-type="ref"
-data-reference="alg:ssCOIE">[alg:ssCOIE]</a> and <a href="#alg:ssCODE"
-data-reference-type="ref" data-reference="alg:ssCODE">[alg:ssCODE]</a>.
-Similarly, for LEAF+, we only measure the cost of the Fetch step.</p>
+data-reference="alg:ssCOIE">7</a> and <a href="#alg:ssCODE"
+data-reference-type="ref" data-reference="alg:ssCODE">8</a>. Similarly,
+for LEAF+, we only measure the cost of the Fetch step.</p>
 <h4 data-number="3.7.1.2" id="database."><span
 class="header-section-number">3.7.1.2</span> Database.</h4>
 <p>To measure the performance of our protocols, we run experiments with
@@ -3842,7 +3847,7 @@ an interesting type of rejection sampling. In what follows, we describe
 an insecure version of our protocol to give the intuition behind it. To
 make it secure, we carry out the corrective sampling under FHE as
 described in Protocol <a href="#fig:l2" data-reference-type="ref"
-data-reference="fig:l2">[fig:l2]</a>.</p>
+data-reference="fig:l2">14</a>.</p>
 <p>The main challenge that we face here, unlike in the case of <span
 class="math inline">\(L_1\)</span> sampling, is that it is impossible to
 compute <span class="math inline">\(||\boldsymbol{w}_1 +
@@ -4540,7 +4545,9 @@ class="math inline">\(L_1\)</span> sampling protocol.</h4>
 realizing <span class="math inline">\(\mathcal{F}_{L_1}\)</span> in the
 <span class="math inline">\((\mathcal{F}_{\mathsf{osample(L_1)}},
 \mathcal{F}_{\mathsf{biasCoin}})\)</span>-hybrid.</p>
-<p><strong>Inputs:</strong> Party <span
+<hr />
+<div id="fig:l1" class="htmlProtocol">
+<p><strong>Protocol 9</strong>. <strong>Inputs:</strong> Party <span
 class="math inline">\(P_b\)</span> has input <span
 class="math inline">\(\boldsymbol{w}_b\)</span>.</p>
 <p>Execute <span
@@ -4571,17 +4578,14 @@ the following circuit:</p>
 \rangle, \langle b \rangle\)</span>.</p>
 <p>Output: <span class="math inline">\(i_1 \cdot (1-b) + i_2 \cdot
 b\)</span>.</p>
-<hr />
-<p><strong>Protocol : Two-party <span class="math inline">\(L_1\)</span>
-sampling in the <span
-class="math inline">\((\mathcal{F}_{\mathsf{osample(L_1)}},
+<p><strong>Two-party <span class="math inline">\(L_1\)</span> sampling
+in the <span class="math inline">\((\mathcal{F}_{\mathsf{osample(L_1)}},
 \mathcal{F}_{\mathsf{biasCoin}})\)</span>-hybrid.</strong></p>
-<hr />
-<p><span id="fig:l1" data-label="fig:l1"></span></p>
+</div>
 <hr />
 <div id="th:l1" class="theorem">
 <p><strong>Theorem 9</strong>. Protocol <a href="#fig:l1"
-data-reference-type="ref" data-reference="fig:l1">[fig:l1]</a> securely
+data-reference-type="ref" data-reference="fig:l1">9</a> securely
 realizes <span class="math inline">\(\mathcal{F}_{L_1}\)</span> with
 semi-honest security in the <span
 class="math inline">\((\mathcal{F}_{\mathsf{osample(L_1)}},
@@ -4599,9 +4603,12 @@ random number <span class="math inline">\(r\)</span> from <span
 class="math inline">\([s]\)</span>, where <span class="math inline">\(s
 := \| \boldsymbol{w} \|_1\)</span>. Our construction is found in
 Protocol <a href="#fig:os-fhe" data-reference-type="ref"
-data-reference="fig:os-fhe">[fig:os-fhe]</a>.</p>
-<p><strong>Inputs:</strong> The sender has input <span
-class="math inline">\(\boldsymbol{w} = (w_1, \ldots, w_n)\)</span>.</p>
+data-reference="fig:os-fhe">10</a>.</p>
+<hr />
+<div id="fig:os-fhe" class="htmlProtocol">
+<p><strong>Protocol 10</strong>. <strong>Inputs:</strong> The sender has
+input <span class="math inline">\(\boldsymbol{w} = (w_1, \ldots,
+w_n)\)</span>.</p>
 <p>The sender computes <span class="math inline">\(s := \|
 \boldsymbol{w} \|_1\)</span>.</p>
 <p>The sender and the receiver execute <span
@@ -4643,18 +4650,16 @@ class="math inline">\(\unicode{x27E6}c \unicode{x27E7}=
 class="math inline">\(c\)</span> is decrypted to the receiver.</p>
 <p>The sender outputs <span class="math inline">\(\pi\)</span> and the
 receiver outputs the decryption of <span
-class="math inline">\(c\)</span>.</p>
-<hr />
-<p><strong>Protocol : Oblivious sampling from threshold FHE</strong></p>
-<hr />
-<p><span id="fig:os-fhe" data-label="fig:os-fhe"></span></p>
+class="math inline">\(c\)</span>. <strong>Oblivious sampling from
+threshold FHE</strong></p>
+</div>
 <hr />
 <div id="thm:os-fhe" class="theorem">
 <p><strong>Theorem 10</strong>. Assuming the existence of threshold FHE
 with <span
 class="math inline">\(\mathsf{IND}\mbox{-}\mathsf{CPA}\)</span>
 security, Protocol <a href="#fig:os-fhe" data-reference-type="ref"
-data-reference="fig:os-fhe">[fig:os-fhe]</a> securely realizes <span
+data-reference="fig:os-fhe">10</a> securely realizes <span
 class="math inline">\(\mathcal{F}_{{\mathsf{osample(L_1)}}}\)</span> in
 the semi-honest security model.</p>
 </div>
@@ -4744,10 +4749,12 @@ prepares an <span class="math inline">\(m\)</span>-dimensional input
 vector that encodes the <span class="math inline">\(L_1\)</span>
 distribution of <span class="math inline">\(\boldsymbol{w}\)</span> in a
 way that we will describe soon.</p>
-<p><strong>Inputs:</strong> The sender has input <span
-class="math inline">\(\boldsymbol{w}\)</span>. We require every <span
-class="math inline">\(w_{i}/\|\boldsymbol{w}\|_1\)</span> is a multiple
-of <span class="math inline">\(\mu := \frac 1 m\)</span>.</p>
+<hr />
+<div id="fig:osample-ot" class="htmlProtocol">
+<p><strong>Protocol 11</strong>. <strong>Inputs:</strong> The sender has
+input <span class="math inline">\(\boldsymbol{w}\)</span>. We require
+every <span class="math inline">\(w_{i}/\|\boldsymbol{w}\|_1\)</span> is
+a multiple of <span class="math inline">\(\mu := \frac 1 m\)</span>.</p>
 <p>The sender computes the following:</p>
 <p>Given <span class="math inline">\(\boldsymbol{w}\)</span>, the sender
 prepares an <span class="math inline">\(m\)</span>-dimensional input
@@ -4783,13 +4790,11 @@ class="math inline">\([m]\)</span>. Let <span
 class="math inline">\(u\)</span> be the output to the OT receiver.</p>
 <p>Output <span class="math inline">\(\pi\)</span> to the sender and
 output <span class="math inline">\(u\)</span> to the receiver.</p>
-<hr />
-<p><strong>Protocol : Oblivious sampling protocol realizing <span
+<p><strong>Oblivious sampling protocol realizing <span
 class="math inline">\(\mathcal{F}_{{\mathsf{osample(L_1)}}}\)</span>
 based on <span class="math inline">\(1\)</span>-out-of-<span
 class="math inline">\(m\)</span> OT</strong></p>
-<hr />
-<p><span id="fig:osample-ot" data-label="fig:osample-ot"></span></p>
+</div>
 <hr />
 <h4 data-number="4.3.3.1"
 id="assumption-about-the-level-of-precision-of-the-input."><span
@@ -4874,8 +4879,7 @@ protocol.</h4>
 <p>With the assumption about the level of precision of the input vector
 <span class="math inline">\(\boldsymbol{w}\)</span>, we can implement
 oblivious sampling. See Protocol <a href="#fig:osample-ot"
-data-reference-type="ref"
-data-reference="fig:osample-ot">[fig:osample-ot]</a>.</p>
+data-reference-type="ref" data-reference="fig:osample-ot">11</a>.</p>
 <p>Due to security of the OT protocol, the OT sender won’t know the OT
 receiver’s choice. However, since the OT receiver does know the sampled
 index, which leaks information about the data array, we hide this
@@ -4895,9 +4899,8 @@ class="header-section-number">4.3.3.3</span> Security.</h4>
 <p>We will prove the following theorem.</p>
 <div id="thm:osample-ot" class="theorem">
 <p><strong>Theorem 11</strong>. Protocol <a href="#fig:osample-ot"
-data-reference-type="ref"
-data-reference="fig:osample-ot">[fig:osample-ot]</a> securely realizes
-<span
+data-reference-type="ref" data-reference="fig:osample-ot">11</a>
+securely realizes <span
 class="math inline">\(\mathcal{F}_{{\mathsf{osample(L_1)}}}\)</span> in
 the semi-honest security model.</p>
 </div>
@@ -4945,7 +4948,9 @@ class="math inline">\(P_1\)</span> and <span class="math inline">\(i
 class="math inline">\(\mathcal{F}_{L_1}^{ss}\)</span> in the <span
 class="math inline">\((\mathcal{F}_{\mathsf{osample(L_1)}},
 \mathcal{F}_{\mathsf{biasCoin}})\)</span>-hybrid.</p>
-<p><strong>Inputs:</strong> Party <span
+<hr />
+<div id="fig:l1ss" class="htmlProtocol">
+<p><strong>Protocol 12</strong>. <strong>Inputs:</strong> Party <span
 class="math inline">\(P_b\)</span> has input <span
 class="math inline">\(\boldsymbol{w}_b\)</span>.</p>
 <p>Execute <span
@@ -4980,13 +4985,11 @@ b\)</span>.</p>
 <p>Output <span class="math inline">\(\pi\)</span> to <span
 class="math inline">\(P_1\)</span> and <span class="math inline">\(\pi
 \oplus i\)</span> to <span class="math inline">\(P_2\)</span>.</p>
-<hr />
-<p><strong>Protocol : Protocol securely realizing <span
+<p><strong>Protocol securely realizing <span
 class="math inline">\(\mathcal{F}_{L_1}^{ss}\)</span> in the <span
 class="math inline">\((\mathcal{F}_{\mathsf{osample(L_1)}},
 \mathcal{F}_{\mathsf{biasCoin}})\)</span>-hybrid.</strong></p>
-<hr />
-<p><span id="fig:l1ss" data-label="fig:l1ss"></span></p>
+</div>
 <hr />
 <p>Security of the protocol can be shown similarly to Theorem <a
 href="#th:l1" data-reference-type="ref"
@@ -5011,8 +5014,8 @@ class="math inline">\(\tilde{O}(1)\)</span> communication in Section <a
 href="#sec:insecure" data-reference-type="ref"
 data-reference="sec:insecure">4.4.1</a>, the construction is found in
 Protocol <a href="#fig:l2approx" data-reference-type="ref"
-data-reference="fig:l2approx">[fig:l2approx]</a>. We then show how to
-implement the protocol securely in Section <a href="#sec:secure"
+data-reference="fig:l2approx">13</a>. We then show how to implement the
+protocol securely in Section <a href="#sec:secure"
 data-reference-type="ref" data-reference="sec:secure">4.4.2</a>.</p>
 <h3 data-number="4.4.1" id="sec:insecure"><span
 class="header-section-number">4.4.1</span> A non-private <span
@@ -5103,8 +5106,11 @@ class="math display">\[\begin{aligned}
 <p>We now present the <span class="math inline">\(L_2\)</span> sampling
 protocol <span class="math inline">\(\Pi_{L_2}\)</span>, which is
 described in Protocol <a href="#fig:l2approx" data-reference-type="ref"
-data-reference="fig:l2approx">[fig:l2approx]</a>. We show the
-correctness and efficiency of the protocol.</p>
+data-reference="fig:l2approx">13</a>. We show the correctness and
+efficiency of the protocol.</p>
+<hr />
+<div id="fig:l2approx" class="htmlProtocol">
+<p><strong>Protocol 13</strong>. </p>
 <h4 data-number="4.4.1.1" id="inputs"><span
 class="header-section-number">4.4.1.1</span> Inputs:</h4>
 <p>Parties <span class="math inline">\(P_1\)</span> and <span
@@ -5144,12 +5150,9 @@ probability <span class="math display">\[\begin{aligned}
 \Pr_{D_{\mathsf{ignore}}(\boldsymbol{w}_1, \boldsymbol{w}_2)}[i]}
         
 \end{aligned}\]</span> and otherwise return to step 1.</p>
-<hr />
-<p><strong>Protocol : Protocol for exact <span
-class="math inline">\(L_2\)</span> sampling (<span
-class="math inline">\(\Pi_{L_2}\)</span>)</strong></p>
-<hr />
-<p><span id="fig:l2approx" data-label="fig:l2approx"></span></p>
+<p><strong>Protocol for exact <span class="math inline">\(L_2\)</span>
+sampling (<span class="math inline">\(\Pi_{L_2}\)</span>)</strong></p>
+</div>
 <hr />
 <div id="lem:insecure_L2_prot" class="lemma">
 <p><strong>Lemma 17</strong>. With all but negligible probability, on
@@ -5213,7 +5216,9 @@ class="math inline">\(1\)</span> or to each other.</p>
 <h3 data-number="4.4.2" id="sec:secure"><span
 class="header-section-number">4.4.2</span> Secure <span
 class="math inline">\(L_2\)</span> Sampling From FHE</h3>
-<p><strong>Inputs:</strong> Party <span
+<hr />
+<div id="fig:l2" class="htmlProtocol">
+<p><strong>Protocol 14</strong>. <strong>Inputs:</strong> Party <span
 class="math inline">\(P_b\)</span> has input <span
 class="math inline">\(\boldsymbol{w}_b\)</span>.</p>
 <p>Let <span class="math inline">\(B \in \tilde{O}(1)\)</span>. The
@@ -5272,20 +5277,18 @@ class="math inline">\(\widehat{\mathsf{out}}_j\)</span> decrypts to
 <span class="math inline">\(i_j \neq 0\)</span>. Or <span
 class="math inline">\(\bot\)</span> if no such <span
 class="math inline">\(j \in [B]\)</span> exists.</p>
-<hr />
-<p><strong>Protocol : Two-party <span class="math inline">\(L_2\)</span>
-sampling in the <span class="math inline">\((\mathcal{F}_{L_1},
+<p><strong>Two-party <span class="math inline">\(L_2\)</span> sampling
+in the <span class="math inline">\((\mathcal{F}_{L_1},
 F_{2PC})\)</span>-hybrid.</strong></p>
-<hr />
-<p><span id="fig:l2" data-label="fig:l2"></span></p>
+</div>
 <hr />
 <h4 data-number="4.4.2.1" id="l_2-sampling-protocol."><span
 class="header-section-number">4.4.2.1</span> <span
 class="math inline">\(L_2\)</span> sampling protocol.</h4>
 <p>We present our secure <span class="math inline">\(L_2\)</span>
 sampling protocol in Protocol <a href="#fig:l2"
-data-reference-type="ref" data-reference="fig:l2">[fig:l2]</a>. For two
-<span class="math inline">\(n\)</span>-dimensional vectors <span
+data-reference-type="ref" data-reference="fig:l2">14</a>. For two <span
+class="math inline">\(n\)</span>-dimensional vectors <span
 class="math inline">\(\boldsymbol{w}_1\)</span> and <span
 class="math inline">\(\boldsymbol{w}_2\)</span>, we denote by <span
 class="math inline">\(\boldsymbol{w}_1 \odot \boldsymbol{w}_2\)</span>
@@ -5324,7 +5327,7 @@ class="header-section-number">4.4.2.3</span> Security.</h4>
 with <span
 class="math inline">\(\mathsf{IND}\mbox{-}\mathsf{CPA}\)</span>
 security, Protocol <a href="#fig:l2" data-reference-type="ref"
-data-reference="fig:l2">[fig:l2]</a> securely realizes the <span
+data-reference="fig:l2">14</a> securely realizes the <span
 class="math inline">\(L_2\)</span> sampling functionality in the <span
 class="math inline">\(\{\mathcal{F}_{L_1}^{ss}, \allowbreak
 \mathcal{F}_{2PC}\}\)</span>-hybrid model with semi-honest security.</p>
@@ -5335,6 +5338,9 @@ data-reference-type="ref" data-reference="apx:pfTheorem3">8.2.4</a>.</p>
 class="header-section-number">4.4.3</span> A non-private <span
 class="math inline">\(L_p\)</span> sampling protocol with <span
 class="math inline">\(\tilde{O}(1)\)</span> communication</h3>
+<hr />
+<div id="fig:lpexact" class="htmlProtocol">
+<p><strong>Protocol 15</strong>. </p>
 <h4 data-number="4.4.3.1" id="inputs-1"><span
 class="header-section-number">4.4.3.1</span> Inputs:</h4>
 <p>Parties <span class="math inline">\(P_1\)</span> and <span
@@ -5372,12 +5378,9 @@ p}(\boldsymbol{w}_1, \boldsymbol{w}_2)}[i]}\\
 p}(\boldsymbol{w}_1, \boldsymbol{w}_2)}[i]}
         
 \end{aligned}\]</span> and otherwise return to step 1.</p>
-<hr />
-<p><strong>Protocol : Protocol for exact <span
-class="math inline">\(L_p\)</span> sampling (<span
-class="math inline">\(\Pi_{L_p}\)</span>)</strong></p>
-<hr />
-<p><span id="fig:lpexact" data-label="fig:lpexact"></span></p>
+<p><strong>Protocol for exact <span class="math inline">\(L_p\)</span>
+sampling (<span class="math inline">\(\Pi_{L_p}\)</span>)</strong></p>
+</div>
 <hr />
 <p>In this section we present a <span
 class="math inline">\(\tilde{O}(1)\)</span> sampling protocol for <span
@@ -5464,8 +5467,8 @@ data-reference-type="ref" data-reference="apx:pfLemma5">8.2.5</a>.</p>
 <p>We now present the <span class="math inline">\(L_p\)</span> sampling
 protocol <span class="math inline">\(\Pi_{L_p}\)</span> in Protocol <a
 href="#fig:lpexact" data-reference-type="ref"
-data-reference="fig:lpexact">[fig:lpexact]</a>. We show the correctness
-and efficiency of the protocol below.</p>
+data-reference="fig:lpexact">15</a>. We show the correctness and
+efficiency of the protocol below.</p>
 <div id="lem:lp" class="lemma">
 <p><strong>Lemma 25</strong>. With all but negligible probability, on
 inputs <span class="math inline">\(\boldsymbol{w}_1\)</span> and <span
@@ -5917,12 +5920,13 @@ equal, output the sampled index. If the two sampled indices are not
 equal, the parties move to the next round.</p>
 <p>We describe a private two-party protocol for product sampling leaking
 at most the inner product (see Protocol <a href="#prot:prodsampapx"
-data-reference-type="ref"
-data-reference="prot:prodsampapx">[prot:prodsampapx]</a>). This protocol
-is in the <span
+data-reference-type="ref" data-reference="prot:prodsampapx">16</a>).
+This protocol is in the <span
 class="math inline">\(\{\mathcal{F}_{\mathsf{osample(L_1)}}, \allowbreak
 \mathcal{F}_{2PC} \}\)</span>-hybrid model.</p>
-<p><strong>Inputs:</strong> Party <span
+<hr />
+<div id="prot:prodsampapx" class="htmlProtocol">
+<p><strong>Protocol 16</strong>. <strong>Inputs:</strong> Party <span
 class="math inline">\(P_b\)</span> has input <span
 class="math inline">\(\boldsymbol{w}_b\)</span> of length <span
 class="math inline">\(n\)</span>.</p>
@@ -5965,13 +5969,11 @@ outputs.</p></li>
 </ol>
 <p><strong>Output:</strong> Both parties output the sampled value <span
 class="math inline">\(i\)</span>.</p>
-<hr />
-<p><strong>Protocol : Product sampling (<span
+<p><strong>Product sampling (<span
 class="math inline">\(\Pi_{\mathsf{prod}}^{IP}\)</span>) in the <span
 class="math inline">\(\{\mathcal{F}_{\mathsf{osample(L_1)}},
-\mathcal{F}_{2PC} \}\)</span>-hybrid. <span id="prot:prodsampapx"
-data-label="prot:prodsampapx"></span></strong></p>
-<hr />
+\mathcal{F}_{2PC} \}\)</span>-hybrid.</strong></p>
+</div>
 <hr />
 <h4 data-number="4.5.2.4" id="security.-2"><span
 class="header-section-number">4.5.2.4</span> Security.</h4>
@@ -6319,9 +6321,12 @@ class="header-section-number">4.6.1.4</span> Private protocol via
 JLT.</h4>
 <p>Using the JLT sketch, we can design a private protocol approximating
 the inner product. See Protocol <a href="#fig:ip-fhe"
-data-reference-type="ref" data-reference="fig:ip-fhe">[fig:ip-fhe]</a>.
-The protocol uses threshold FHE (e.g.,  <span class="citation"
+data-reference-type="ref" data-reference="fig:ip-fhe">17</a>. The
+protocol uses threshold FHE (e.g.,  <span class="citation"
 data-cites="popets:MTBH21">[157]</span>).</p>
+<hr />
+<div id="fig:ip-fhe" class="htmlProtocol">
+<p><strong>Protocol 17</strong>. </p>
 <h4 data-number="4.6.1.5" id="inputs-2"><span
 class="header-section-number">4.6.1.5</span> Inputs:</h4>
 <p>Parties <span class="math inline">\(P_1\)</span> and <span
@@ -6357,12 +6362,9 @@ evaluates <span class="math inline">\(\unicode{x27E6}\langle \tilde
 class="math inline">\(P_1\)</span>.</p>
 <p>Parties execute threshold decryption to obtain and output <span
 class="math inline">\(\frac 1 k \cdot \langle \tilde{\boldsymbol{w}}_1,
-\tilde {\boldsymbol{w}}_2 \rangle\)</span>.</p>
-<hr />
-<p><strong>Protocol : Private protocol for computing approximate inner
-product</strong></p>
-<hr />
-<p><span id="fig:ip-fhe" data-label="fig:ip-fhe"></span></p>
+\tilde {\boldsymbol{w}}_2 \rangle\)</span>. <strong>Private protocol for
+computing approximate inner product</strong></p>
+</div>
 <hr />
 <h4 data-number="4.6.1.6" id="security.-3"><span
 class="header-section-number">4.6.1.6</span> Security.</h4>
@@ -6381,14 +6383,13 @@ class="math inline">\(\langle \boldsymbol{w}_1, \boldsymbol{w}_2
 class="header-section-number">4.6.2</span> Constant-round protocol for
 product sampling</h3>
 <p>Note that the Protocol <a href="#prot:prodsampapx"
-data-reference-type="ref"
-data-reference="prot:prodsampapx">[prot:prodsampapx]</a> has the
-following structure. In particular:</p>
+data-reference-type="ref" data-reference="prot:prodsampapx">16</a> has
+the following structure. In particular:</p>
 <p>The probability that Protocol <a href="#prot:prodsampapx"
-data-reference-type="ref"
-data-reference="prot:prodsampapx">[prot:prodsampapx]</a> samples a good
-index and halts in a given trial is <span class="math inline">\(p =
-\langle\boldsymbol{w}_1, \boldsymbol{w}_2 \rangle\)</span>.</p>
+data-reference-type="ref" data-reference="prot:prodsampapx">16</a>
+samples a good index and halts in a given trial is <span
+class="math inline">\(p = \langle\boldsymbol{w}_1, \boldsymbol{w}_2
+\rangle\)</span>.</p>
 <p>We need to repeat <span class="math inline">\(r\)</span> trials in
 parallel so that the probability that all <span
 class="math inline">\(r\)</span> trials fail is negligible. In other
@@ -6727,7 +6728,9 @@ sensitivity. This protocol is in the <span
 class="math inline">\(\mathcal{F}_{\mathsf{osample(L_1)}}\)</span>-hybrid
 model.</p>
 <p><span id="prot:prodsampdp" data-label="prot:prodsampdp"></span></p>
-<p><strong>Inputs:</strong> Party <span
+<hr />
+<div class="htmlProtocol">
+<p><strong>Protocol 18</strong>. <strong>Inputs:</strong> Party <span
 class="math inline">\(P_b\)</span> has input <span
 class="math inline">\(D_b\)</span></p>
 <ol>
@@ -6789,12 +6792,11 @@ class="math inline">\(\mathsf{abort}\)</span>.</p></li>
 <p><strong>Output:</strong> Both parties output the sampled index <span
 class="math inline">\(i\)</span> or <span
 class="math inline">\(\mathsf{abort}\)</span>.</p>
-<hr />
-<p><strong>Protocol : Exponential Mechanism Protocol (<span
+<p><strong>Exponential Mechanism Protocol (<span
 class="math inline">\(\Pi_{\mathsf{EM}}\)</span>) in the <span
 class="math inline">\(\{\mathcal{F}_{2PC},
 \mathcal{F}_{\mathsf{osample(L_1)}}\}\)</span>-hybrid model</strong></p>
-<hr />
+</div>
 <hr />
 <h4 data-number="4.7.3.2" id="security.-4"><span
 class="header-section-number">4.7.3.2</span> Security.</h4>
@@ -6974,8 +6976,8 @@ class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span>,
 parameterized by <span class="math inline">\((\epsilon, \delta)\)</span>
 which adds (properly-tuned) Laplace noise to the output of the min hash
 (See Figure <a href="#prot:noisy" data-reference-type="ref"
-data-reference="prot:noisy">[prot:noisy]</a> for details.) We then prove
-the following theorem about this functionality.</p>
+data-reference="prot:noisy">20</a> for details.) We then prove the
+following theorem about this functionality.</p>
 <div class="theorem">
 <p><strong>Theorem 36</strong> (Informal). <span
 class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span>
@@ -7464,13 +7466,12 @@ class="header-section-number">5.3.0.3</span> Basic min-hash
 functionality.</h4>
 <p>We describe the basic min-hash functionality in Figure <a
 href="#prot:pb" data-reference-type="ref"
-data-reference="prot:pb">[prot:pb]</a>. In this work, we will consider
-several variants and consider privacy implications.</p>
+data-reference="prot:pb">19</a>. In this work, we will consider several
+variants and consider privacy implications.</p>
 <hr />
-<p><strong>Protocol : The Basic Min-Hash Functionality <span
-class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span></strong></p>
-<hr />
-<p><span id="prot:pb" data-label="prot:pb"></span></p>
+<div id="prot:pb" class="htmlProtocol">
+<p><strong>Protocol 19</strong> (The Basic Min-Hash Functionality <span
+class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span>). </p>
 <p>The functionality is parameterized with a random oracle <span
 class="math inline">\(\mathcal{O}\)</span>.</p>
 <p><strong>Input:</strong> <span class="math inline">\(P_1\)</span> and
@@ -7512,6 +7513,7 @@ Eq}(u^A_j, u^B_j).\)</span></p></li>
 class="math inline">\((\mathsf{pre}, c)\)</span> to <span
 class="math inline">\(P_1\)</span> and <span
 class="math inline">\(P_2\)</span>.</p>
+</div>
 <hr />
 <h4 data-number="5.3.0.4" id="differential-privacy.-1"><span
 class="header-section-number">5.3.0.4</span> Differential privacy.</h4>
@@ -7709,9 +7711,9 @@ class="math inline">\(B_{+x^*}\)</span> affects the final count. Let
 class="math inline">\((n_B+1)\)</span>-th element of <span
 class="math inline">\(B_{+x^*}\)</span>. Consider iteration <span
 class="math inline">\(j\)</span> of Step 2 in Figure <a href="#prot:pb"
-data-reference-type="ref" data-reference="prot:pb">[prot:pb]</a>. Since
-we model each hash function <span class="math inline">\(h_j\)</span> as
-a random oracle, <span class="math inline">\((y^B_{1, j},
+data-reference-type="ref" data-reference="prot:pb">19</a>. Since we
+model each hash function <span class="math inline">\(h_j\)</span> as a
+random oracle, <span class="math inline">\((y^B_{1, j},
 \ldots, y^B_{n_B+1, j})\)</span> will be uniformly distributed. Now,
 consider how the min-hash <span class="math inline">\(u_j^B\)</span> is
 computed. <span><em>The value <span class="math inline">\({x^*}\)</span>
@@ -7763,12 +7765,12 @@ class="header-section-number">5.4.2</span> Noisy Min-Hash</h3>
 class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span>
 of <span class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span>
 described in Figure <a href="#prot:noisy" data-reference-type="ref"
-data-reference="prot:noisy">[prot:noisy]</a>.</p>
+data-reference="prot:noisy">20</a>.</p>
 <hr />
-<p><strong>Protocol : Noisy Min-Hash Functionality <span
-class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span></strong></p>
-<hr />
-<p><span id="prot:noisy" data-label="prot:noisy"></span></p>
+<div id="prot:noisy" class="htmlProtocol">
+<p><strong>Protocol 20</strong> (Noisy Min-Hash Functionality <span
+class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span>).
+</p>
 <ol>
 <li><p>Run <span
 class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span> and let <span
@@ -7798,6 +7800,7 @@ class="math inline">\(P_1\)</span> and <span
 class="math inline">\(({\mathsf pre}, {\mathsf coins}_B, \mathsf{r}(c +
 \zeta^A))\)</span> to <span class="math inline">\(P_2\)</span>.</p></li>
 </ol>
+</div>
 <hr />
 <div class="theorem">
 <p><strong>Theorem 49</strong>. <span
@@ -7835,13 +7838,13 @@ private set intersection cardinality (PSI-CA) <span class="citation"
 data-cites="DGT12">[167]</span> that computes the exact cardinality of
 the intersection of the two input sets, as described in Figure <a
 href="#func:psica" data-reference-type="ref"
-data-reference="func:psica">[func:psica]</a>.</p>
+data-reference="func:psica">21</a>.</p>
 <hr />
-<p><strong>Protocol : Functionality of Private Set Intersection
-Cardinality <span class="math inline">\(\mathcal{F}_{{\mathsf
-psi\mbox{-}ca}}\)</span></strong></p>
-<hr />
-<p><span id="func:psica" data-label="func:psica"></span></p>
+<div id="func:psica" class="htmlProtocol">
+<p><strong>Protocol 21</strong> (Functionality of Private Set
+Intersection Cardinality <span
+class="math inline">\(\mathcal{F}_{{\mathsf psi\mbox{-}ca}}\)</span>).
+</p>
 <p><strong>Input:</strong> <span class="math inline">\(P_1\)</span> has
 a set <span class="math inline">\(A\)</span> and <span
 class="math inline">\(P_2\)</span> has a set <span
@@ -7850,6 +7853,7 @@ class="math inline">\(B\)</span>.</p>
 B|\)</span> to <span class="math inline">\(P_1\)</span> and <span
 class="math inline">\(\bot\)</span> to <span
 class="math inline">\(P_2\)</span>.</p>
+</div>
 <hr />
 <p>In particular, in order to compute the noisy min-hash match counts,
 the parties construct two sets consisting min-hash values and additional
@@ -7861,7 +7865,7 @@ However, as the tail probability of Laplace noise decreases
 exponentially, the unary encoding length can be bounded with a small
 value, and the protocol’s overall efficiency is still maintained.
 Detailed steps of the protocol are provided in Figure <a href="#pro:ph"
-data-reference-type="ref" data-reference="pro:ph">[pro:ph]</a>.</p>
+data-reference-type="ref" data-reference="pro:ph">22</a>.</p>
 <p>It is worth noting that the above task could also be implemented
 using a generic two-party computation (2PC) protocol. However,  <span
 class="citation" data-cites="DGT12">[167]</span> proposed an efficient
@@ -7886,11 +7890,9 @@ class="math inline">\(n_B\)</span></em></span> even when the protocol
 implementing <span class="math inline">\(\mathcal{F}_{{\mathsf
 psi\mbox{-}ca}}\)</span> has a linear communication complexity.</p>
 <hr />
-<p><strong>Protocol : Two-party Noisy Min-hash Protocol <span
-class="math inline">\(\pi_{\mathsf
-NMH}^{\mathcal{O}}\)</span></strong></p>
-<hr />
-<p><span id="pro:ph" data-label="pro:ph"></span></p>
+<div id="pro:ph" class="htmlProtocol">
+<p><strong>Protocol 22</strong> (Two-party Noisy Min-hash Protocol <span
+class="math inline">\(\pi_{\mathsf NMH}^{\mathcal{O}}\)</span>). </p>
 <p><strong>Input:</strong> <span class="math inline">\(P_1\)</span> and
 <span class="math inline">\(P_2\)</span>’s input vectors <span
 class="math inline">\(A = (x^A_1, \ldots,
@@ -7969,12 +7971,13 @@ class="math inline">\(c^B = c^{+} -
 class="math inline">\((\mathsf{pre}, {\mathsf coins}_A, c^A)\)</span>
 and <span class="math inline">\((\mathsf{pre}, {\mathsf coins}_B,
 c^B)\)</span> respectively.</p>
+</div>
 <hr />
 <div class="proposition">
 <p><strong>Proposition 50</strong>. Protocol <span
 class="math inline">\(\pi_{\mathsf NMH}^{\mathcal{O}}\)</span> described
 in Figure <a href="#pro:ph" data-reference-type="ref"
-data-reference="pro:ph">[pro:ph]</a> securely realizes <span
+data-reference="pro:ph">22</a> securely realizes <span
 class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span>
 in the semi-honest model.</p>
 </div>
@@ -8014,8 +8017,7 @@ class="math inline">\({\mathcal{F}_\mathsf{noisy\mbox{-}minH}}\)</span>. ◻</p
 class="header-section-number">5.5</span> Noiseless Protocol in the
 Private Hash Setting</h2>
 <p>In Figure <a href="#prot:cu" data-reference-type="ref"
-data-reference="prot:cu">[prot:cu]</a>, we describe the min-hash
-protocol <span
+data-reference="prot:cu">23</a>, we describe the min-hash protocol <span
 class="math inline">\({\mathcal{F}_\mathsf{privH}}\)</span> in the
 private hash setting. We show that if <span class="math inline">\(J(A,
 B)\)</span> is a constant, there exist parameter regimes where <span
@@ -8025,16 +8027,16 @@ count <span class="math inline">\(c\)</span> follows a binomial
 distribution in the private hash setting, which can be treated as noise
 to obscure the sensitivity.</p>
 <hr />
-<p><strong>Protocol : Min-Hash in the Private Hash Setting <span
-class="math inline">\({\mathcal{F}_\mathsf{privH}}\)</span></strong></p>
-<hr />
-<p><span id="prot:cu" data-label="prot:cu"></span></p>
+<div id="prot:cu" class="htmlProtocol">
+<p><strong>Protocol 23</strong> (Min-Hash in the Private Hash Setting
+<span class="math inline">\({\mathcal{F}_\mathsf{privH}}\)</span>). </p>
 <p><span class="math inline">\({\mathcal{F}_\mathsf{privH}}\)</span>
 works exactly the same as <span
 class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span> except that
 it outputs only the final count <span class="math inline">\(c\)</span>
 (with the prefix <span class="math inline">\({\mathsf{pre}}\)</span>
 hidden to the participants).</p>
+</div>
 <hr />
 <div id="thm:PrivH" class="theorem">
 <p><strong>Theorem 51</strong>. For any constant <span
@@ -8123,18 +8125,17 @@ class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span></h2>
 public min-hash protocol <span
 class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span> can satisfy
 DDP without adding noise. In Figure <a href="#fig:dist"
-data-reference-type="ref" data-reference="fig:dist">[fig:dist]</a>, we
-first describe the family of distributions we consider in the context of
-our min-hash protocol. The distribution models a situation in which the
+data-reference-type="ref" data-reference="fig:dist">24</a>, we first
+describe the family of distributions we consider in the context of our
+min-hash protocol. The distribution models a situation in which the
 adversary, having corrupted one of the two parties, has access to the
 view of the party and even the actual intersection. However, the
 adversary does not know the other party’s input set (except from the
 intersection).</p>
 <hr />
-<p><strong>Protocol : Distribution Family <span
-class="math inline">\(\Delta_\mathsf{PH}\)</span></strong></p>
-<hr />
-<p><span id="fig:dist" data-label="fig:dist"></span></p>
+<div id="fig:dist" class="htmlProtocol">
+<p><strong>Protocol 24</strong> (Distribution Family <span
+class="math inline">\(\Delta_\mathsf{PH}\)</span>). </p>
 <p>Parameterized with <span class="math inline">\((n_A, n_B,
 n_I)\)</span>, a distribution <span class="math inline">\({\cal D}_{A,
 B}\)</span> in this family samples <span class="math inline">\((A,
@@ -8154,6 +8155,7 @@ class="math inline">\(B\)</span> respectively.</p></li>
 <li><p>Give <span class="math inline">\(I\)</span> to the adversary as
 the auxiliary information.</p></li>
 </ul>
+</div>
 <hr />
 <p>Below, we show that <span
 class="math inline">\({\mathcal{F}_\mathsf{minH}}\)</span> achieves DDP
@@ -9236,9 +9238,9 @@ class="math inline">\(\pi_{\mathsf NMH}\)</span> with <span
 class="math inline">\(\mathcal{F}_{{\mathsf psi\mbox{-}ca}}\)</span>
 instantiated with the PSI-CA protocol described in Figure <a
 href="#pro:psica" data-reference-type="ref"
-data-reference="pro:psica">[pro:psica]</a>. It is a variant of the
-protocol in <span class="citation" data-cites="DGT12">[167]</span>,
-where <span class="math inline">\(H_2\)</span> is applied to <span
+data-reference="pro:psica">25</a>. It is a variant of the protocol
+in <span class="citation" data-cites="DGT12">[167]</span>, where <span
+class="math inline">\(H_2\)</span> is applied to <span
 class="math inline">\(\{a&#39;_i\}_{i \in [v]}\)</span> and <span
 class="math inline">\(\{b&#39;_j\}_{j \in [w]}\)</span> in order to
 reduce the communication. The original protocol is secure under the DDH
@@ -9247,9 +9249,9 @@ proof found in the original paper can be applied to show the security of
 this variant, when <span class="math inline">\(H_2\)</span> is also
 modeled as a random oracle.</p>
 <hr />
-<p><strong>Protocol : Private Set Intersection Cardinality</strong></p>
-<hr />
-<p><span id="pro:psica" data-label="pro:psica"></span></p>
+<div id="pro:psica" class="htmlProtocol">
+<p><strong>Protocol 25</strong> (Private Set Intersection Cardinality).
+</p>
 <p>Let <span class="math inline">\(G\)</span> be a multiplicative group
 of order <span class="math inline">\(q\)</span>. Let <span
 class="math inline">\(H_1:\{0,1\}^* \to G\)</span> and <span
@@ -9285,6 +9287,7 @@ the following value: <span class="math display">\[| ~\{H_2(a&#39;_1),
 \ldots, H_2(a&#39;_v)\} \cap \{H_2(b&#39;_1), \ldots,
 H_2(b&#39;_w)\}|.\]</span></p></li>
 </ol>
+</div>
 <hr />
 <p>We briefly sketch the security proof here while referring the full
 proof to the original paper <span class="citation"
@@ -10001,19 +10004,17 @@ or whenever a client initiates a or protocol. However, the bit vector
 server.</p>
 <p>The <span class="math inline">\(\mathsf{Increment}(x,C)\)</span>
 protocol, outlined in <a href="#alg:increment"
-data-reference-type="ref+label"
-data-reference="alg:increment">[alg:increment]</a>, involves the User
-attempting to set a single bit from 0 to 1 within the item set for <span
-class="math inline">\(x\)</span>. However, the user is only allowed to
-write locations within their own user set. So, if there are no 0 bits in
-the intersection of these two index sets, the user instead changes any
-other arbitrary 0 bit in its own user set in order to maintain item
-obliviousness.</p>
+data-reference-type="ref+label" data-reference="alg:increment">26</a>,
+involves the User attempting to set a single bit from 0 to 1 within the
+item set for <span class="math inline">\(x\)</span>. However, the user
+is only allowed to write locations within their own user set. So, if
+there are no 0 bits in the intersection of these two index sets, the
+user instead changes any other arbitrary 0 bit in its own user set in
+order to maintain item obliviousness.</p>
 <hr />
-<p><strong>Protocol : <span
-class="math inline">\(\mathsf{Increment}(x,C)\)</span><span
-id="alg:increment" data-label="alg:increment"></span></strong></p>
-<hr />
+<div id="alg:increment" class="htmlAlgorithm">
+<p><strong>Algorithm 26</strong>. <strong><span
+class="math inline">\(\mathsf{Increment}(x,C)\)</span></strong></p>
 <ol>
 <li><p>User and server separately compute the list of <span
 class="math inline">\(u\)</span> user locations for user <span
@@ -10043,6 +10044,7 @@ class="math inline">\(U_C\)</span> and that <span
 class="math inline">\(T[i] = 0\)</span>, then sets <span
 class="math inline">\(T[i]\)</span> to 1.</p></li>
 </ol>
+</div>
 <hr />
 <p>Since the bit vector <span class="math inline">\(T\)</span> is
 considered world-readable, the only communication here is the single
@@ -10066,12 +10068,11 @@ class="math inline">\(x\)</span> and could for example be performed once
 by the server and saved without violating item obliviousness.</p>
 <p>This protocol is detailed in <a href="#alg:testcount"
 data-reference-type="ref+label"
-data-reference="alg:testcount">[alg:testcount]</a>.</p>
+data-reference="alg:testcount">27</a>.</p>
 <hr />
-<p><strong>Protocol : <span
-class="math inline">\(\mathsf{TestCount}(x,t)\)</span><span
-id="alg:testcount" data-label="alg:testcount"></span></strong></p>
-<hr />
+<div id="alg:testcount" class="htmlAlgorithm">
+<p><strong>Algorithm 27</strong>. <strong><span
+class="math inline">\(\mathsf{TestCount}(x,t)\)</span></strong></p>
 <ol>
 <li><p>Use parameters <span class="math inline">\(s,u,v\)</span> and
 current value of <span class="math inline">\(m\)</span> total number of
@@ -10085,6 +10086,7 @@ set for indices in <span class="math inline">\(V_x\)</span>. Return
 <strong>true</strong> if and only if this count is greater than or equal
 to <span class="math inline">\(\tau\)</span>.</p></li>
 </ol>
+</div>
 <hr />
 <h3 data-number="6.4.2" id="calculating-the-tipping-point"><span
 class="header-section-number">6.4.2</span> Calculating the tipping
@@ -10441,6 +10443,9 @@ this signature prevents a malicious originator from including the wrong
 identity in the message. Moreover, since the tag is bound to the
 message, this prevents a replay attack where an adversary reuses tags
 across messages to change the identity of the originator.</p>
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 28</strong>. </p>
 <ol>
 <li><p>To originate a message <span class="math inline">\(x\)</span>,
 the originator <span class="math inline">\(A\)</span> chooses a random
@@ -10458,10 +10463,9 @@ class="math inline">\(A\)</span>.</p></li>
 <li><p><span class="math inline">\(A\)</span> outputs <span
 class="math inline">\(\mathsf{tag}_m = (r,e,\sigma)\)</span>.</p></li>
 </ol>
-<hr />
-<p><strong>Protocol : <span
+<p><strong><span
 class="math inline">\(\textsf{Originate}(A,x)\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <p>Next, we describe the <span
 class="math inline">\(\textsf{SendMsg}\)</span> protocol which makes use
@@ -10480,6 +10484,9 @@ class="math inline">\(x\)</span>. In the case of a new message, <span
 class="math inline">\(_x\)</span> is sent along with the message, while
 in the case of a forward, it is discarded and the message is forwarded
 along with its original tag instead.</p>
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 29</strong>. </p>
 <ol>
 <li><p>If <span class="math inline">\(\mathsf{tag}_x=\perp\)</span>,
 then <span class="math inline">\(x\)</span> is a new message <span
@@ -10498,10 +10505,9 @@ class="math inline">\((\mathsf{tag}_x,x)\)</span> to <span
 class="math inline">\(B\)</span> using the E2E messaging platform’s
 <span class="math inline">\(\textrm{send}\)</span> protocol.</p></li>
 </ol>
-<hr />
-<p><strong>Protocol : <span
+<p><strong><span
 class="math inline">\(\textsf{SendMsg}(A,B,\mathsf{tag}_x,x)\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <p><span class="math inline">\(\textsf{RcvMsg}\)</span> is a
 non-interactive algorithm that allows a receiving user to verify the
@@ -10516,6 +10522,9 @@ perform this verification without learning the identity of the
 originator since the tag contains an encryption of this identity (this
 ciphertext is what is verified by <span
 class="math inline">\(B\)</span>).</p>
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 30</strong>. </p>
 <ol>
 <li><p>Parse <span class="math inline">\(\mathsf{tag}_x\)</span> as
 <span
@@ -10527,10 +10536,9 @@ to check that <span class="math inline">\(\sigma\)</span> is a valid
 signature by the server on <span class="math inline">\((h||e)\)</span>.
 If not, then discard the received message.</p></li>
 </ol>
-<hr />
-<p><strong>Protocol : <span
+<p><strong><span
 class="math inline">\(\textsf{RcvMsg}(A,B,\mathsf{tag}_x,x)\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <h4 data-number="6.5.0.3" id="complaints-and-audit"><span
 class="header-section-number">6.5.0.3</span> Complaints and Audit:</h4>
@@ -10577,6 +10585,9 @@ minimize the impact of this bottleneck. In case multiple clients call
 <span class="math inline">\(\textsf{Complain}\)</span> at overlapping
 times, the server can queue these complaints and process them one at a
 time.</p>
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 31</strong>. </p>
 <ol>
 <li><p>Parse <span class="math inline">\(\mathsf{tag}_x\)</span> as
 <span
@@ -10584,10 +10595,9 @@ class="math inline">\(\mathsf{tag}_x=(r,e,\sigma)\)</span></p></li>
 <li><p>Call CCBF.<span
 class="math inline">\(\mathsf{Increment}(C,\mathsf{tag}_x)\)</span></p></li>
 </ol>
-<hr />
-<p><strong>Protocol : <span class="math inline">\(\textsf{Complain}(C,
+<p><strong><span class="math inline">\(\textsf{Complain}(C,
 \mathsf{tag}_x,x)\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <p>The <span class="math inline">\(\textsf{Audit}\)</span> protocol
 checks whether a threshold of complaints has been reached for a given
@@ -10606,6 +10616,9 @@ and thus does not need to block. Thus, unlike the <span
 class="math inline">\(\textsf{Complain}\)</span> command, many clients
 can execute the <span class="math inline">\(\textsf{Audit}\)</span>
 command in parallel.</p>
+<hr />
+<div class="htmlAlgorithm">
+<p><strong>Algorithm 32</strong>. </p>
 <ol>
 <li><p>Parse <span class="math inline">\(\mathsf{tag}_x\)</span> as
 <span
@@ -10625,10 +10638,9 @@ identity (<span class="math inline">\(A\)</span>) of the originator by
 computing <span class="math inline">\(A={\mathsf
 Dec}_{SK_S}(e)\)</span>.</p></li>
 </ol>
-<hr />
-<p><strong>Protocol : <span class="math inline">\(\textsf{Audit}(C,
+<p><strong><span class="math inline">\(\textsf{Audit}(C,
 \mathsf{tag}_x,x)\)</span></strong></p>
-<hr />
+</div>
 <hr />
 <p>We note that <span class="math inline">\(\textsf{Audit}\)</span>
 allows the server to learn the message <span
@@ -11621,11 +11633,10 @@ participants.</h4>
 <p>Our construction works on top of any (encrypted) messaging service
 <span class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span>,
 specified in <a href="#boss:fig:fmsg" data-reference-type="ref+label"
-data-reference="boss:fig:fmsg">[boss:fig:fmsg]</a>, that allows many
-clients to send and receive messages. If a client wishes to use a
-moderation service, then our construction appends extra cryptographic
-<em>tags</em> to outgoing messages, which are sent via the messaging
-service <span
+data-reference="boss:fig:fmsg">3</a>, that allows many clients to send
+and receive messages. If a client wishes to use a moderation service,
+then our construction appends extra cryptographic <em>tags</em> to
+outgoing messages, which are sent via the messaging service <span
 class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span>.</p>
 <p>Our design allows moderation to be optional and also supports
 multiple distinct moderation services. This feature was also recently
@@ -11678,12 +11689,12 @@ class="header-section-number">7.1.0.6</span> Contributions.</h4>
 supersharer complaint tracking (<span
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>, <a
 href="#boss:func:track" data-reference-type="ref+label"
-data-reference="boss:func:track">[boss:func:track]</a>) and of an
-encrypted messaging system with supersharer moderation (<span
+data-reference="boss:func:track">2</a>) and of an encrypted messaging
+system with supersharer moderation (<span
 class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span>, <a
 href="#boss:fig:fsys" data-reference-type="ref+label"
-data-reference="boss:fig:fsys">[boss:fig:fsys]</a>) using the simplified
-UC security framework.</p></li>
+data-reference="boss:fig:fsys">1</a>) using the simplified UC security
+framework.</p></li>
 <li><p>We construct a supersharer moderation protocol <span
 class="math inline">\(\Pi_{\mathsf{BoSS}}\)</span> in the two-server
 setting and provide a modular security analysis that it realizes <span
@@ -12033,8 +12044,8 @@ all community members whose tally has reached the threshold.</p>
 communities for a single epoch, is captured in <span
 class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span> (<a
 href="#boss:fig:fsys" data-reference-type="ref+label"
-data-reference="boss:fig:fsys">[boss:fig:fsys]</a>). Some notable
-features of this ideal functionality:</p>
+data-reference="boss:fig:fsys">1</a>). Some notable features of this
+ideal functionality:</p>
 <ul>
 <li><p>The <span class="math inline">\(\mathsf{tsids}\)</span> represent
 the list of tracking communities for a given message. Each sender or
@@ -12070,9 +12081,10 @@ class="math inline">\(\mathsf{tsids}\)</span> — nothing about the
 message contents or metadata beyond what the messaging platform leaks
 already.</p></li>
 </ul>
-<p><strong>Functionality: Message &amp; Content Moderation</strong><span
-id="boss:fig:fsys" data-label="boss:fig:fsys"></span></p>
-<p>This functionality <span
+<hr />
+<div id="boss:fig:fsys" class="htmlbossfunctionality">
+<p><strong>Functionality 1</strong> (Message &amp; Content Moderation).
+This functionality <span
 class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span> is
 parameterized by messaging leakage function <span
 class="math inline">\(f_{\mathrm{leak}}\)</span>, complaint threshold
@@ -12273,10 +12285,13 @@ class="math inline">\((\mathrm{AuditResult},
 class="math inline">\(\mathsf{mod}_i\)</span>.</p></li>
 </ol></li>
 </ol>
-<p><strong>Functionality: Complaint Tracking <span
-class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span></strong><span
-id="boss:func:track" data-label="boss:func:track"></span></p>
-<p>This functionality is parameterized by complaint threshold <span
+</div>
+<hr />
+<hr />
+<div id="boss:func:track" class="htmlbossfunctionality">
+<p><strong>Functionality 2</strong> (Complaint Tracking <span
+class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>). This
+functionality is parameterized by complaint threshold <span
 class="math inline">\(t\)</span> and forwarding limit <span
 class="math inline">\(k\)</span>, and uses session id <span
 class="math inline">\(\mathsf{sid}= (\mathsf{moderators},
@@ -12453,6 +12468,8 @@ class="math inline">\((\mathrm{AuditResult},
 class="math inline">\(\mathsf{mod}_i\)</span>.</p></li>
 </ol></li>
 </ol>
+</div>
+<hr />
 <p>Note that we do <em>not</em> say anything about what the moderators
 should do with the identities they learn during an audit. Depending on
 the context and community preferences, some reasonable choices could be
@@ -12467,9 +12484,9 @@ class="header-section-number">7.4.3</span> Tracking system</h3>
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span> is the
 primary focus of our constructions, and it is presented in <a
 href="#boss:func:track" data-reference-type="ref+label"
-data-reference="boss:func:track">[boss:func:track]</a>. The main role of
-this functionality is to produce and verify <em>message labels</em>
-which are attached (by the protocol <span
+data-reference="boss:func:track">2</a>. The main role of this
+functionality is to produce and verify <em>message labels</em> which are
+attached (by the protocol <span
 class="math inline">\(\Pi_{\mathsf{SYS}}\)</span>) to actual messages
 sent over the platform, and to accumulate reports from message label
 recipients.</p>
@@ -12523,19 +12540,20 @@ class="header-section-number">7.4.4</span> Messaging platform</h3>
 functionality <span
 class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span> as given in <a
 href="#boss:fig:fmsg" data-reference-type="ref+label"
-data-reference="boss:fig:fmsg">[boss:fig:fmsg]</a>, which supports
-sending messages from one party to another, and receiving a single
-message via a “pull” request from the recipient. Note that the SUC
-modeling explicitly allows the adversary to see which party is
-performing each send or pull request, and to arbitrarily delay or drop
-such requests and responses. However, the adversary does not
-<em>necessarily</em> learn the recipient of each sent message, or the
-sender of each received message, or the contents of any message.</p>
-<p><strong>Functionality: Messaging Platform <span
-class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span></strong><span
-id="boss:fig:fmsg" data-label="boss:fig:fmsg"></span></p>
-<p>This functionality is parameterized by messaging leakage function
-<span class="math inline">\(f_{\mathrm{leak}}\)</span>. It stores an
+data-reference="boss:fig:fmsg">3</a>, which supports sending messages
+from one party to another, and receiving a single message via a “pull”
+request from the recipient. Note that the SUC modeling explicitly allows
+the adversary to see which party is performing each send or pull
+request, and to arbitrarily delay or drop such requests and responses.
+However, the adversary does not <em>necessarily</em> learn the recipient
+of each sent message, or the sender of each received message, or the
+contents of any message.</p>
+<hr />
+<div id="boss:fig:fmsg" class="htmlbossfunctionality">
+<p><strong>Functionality 3</strong> (Messaging Platform <span
+class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span>). This
+functionality is parameterized by messaging leakage function <span
+class="math inline">\(f_{\mathrm{leak}}\)</span>. It stores an
 initially-empty list <span
 class="math inline">\(\mathsf{history}\)</span> and an initially-empty
 queue <span
@@ -12582,6 +12600,8 @@ class="math inline">\(\mathsf{inbox}_{\mathsf{recipient}}\)</span>.</p></li>
 class="math inline">\(\mathsf{recipient}\)</span>.</p></li>
 </ol></li>
 </ol>
+</div>
+<hr />
 <p>In order to encompass a wide variety of messaging platforms which may
 in fact have more leakage than this, our functionality is parameterized
 by an arbitrary leakage function <span
@@ -12613,13 +12633,14 @@ functionalities</h3>
 <p>We provide the key registration functionality <span
 class="math inline">\(\mathcal{F}_{\mathsf{KR}}\)</span> in <a
 href="#boss:func:kr" data-reference-type="ref+Label"
-data-reference="boss:func:kr">[boss:func:kr]</a> and the secure
-two-party computation functionality in <a href="#boss:func:2pc"
+data-reference="boss:func:kr">4</a> and the secure two-party computation
+functionality in <a href="#boss:func:2pc"
 data-reference-type="ref+Label"
-data-reference="boss:func:2pc">[boss:func:2pc]</a>.</p>
-<p><strong>Functionality: Key Registration <span
-class="math inline">\(\mathcal{F}_{\mathsf{KR}}\)</span></strong><span
-id="boss:func:kr" data-label="boss:func:kr"></span></p>
+data-reference="boss:func:2pc">5</a>.</p>
+<hr />
+<div id="boss:func:kr" class="htmlbossfunctionality">
+<p><strong>Functionality 4</strong> (Key Registration <span
+class="math inline">\(\mathcal{F}_{\mathsf{KR}}\)</span>). </p>
 <p>This functionality is adapted from the global bulletin board in <span
 class="citation" data-cites="PKC:CanShaVal16">[263, Fig. 3]</span>. It
 is a local functionality used by all parties. Note: <span
@@ -12651,10 +12672,13 @@ class="math inline">\(p \gets \bot\)</span>.</p></li>
 class="math inline">\(Q\)</span>.</p></li>
 </ol></li>
 </ol>
-<p><strong>Functionality: Two-party computation <span
-class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{f}}\)</span></strong><span
-id="boss:func:2pc" data-label="boss:func:2pc"></span></p>
-<p>This functionality has a session id <span
+</div>
+<hr />
+<hr />
+<div id="boss:func:2pc" class="htmlbossfunctionality">
+<p><strong>Functionality 5</strong> (Two-party computation <span
+class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{f}}\)</span>).
+This functionality has a session id <span
 class="math inline">\(\mathsf{sid}= (\mathsf{pid}_0, \mathsf{pid}_1,
 \mathsf{nonce})\)</span> that includes the party ids of two parties,
 which we call <span class="math inline">\(\mathsf{mod}_0\)</span> and
@@ -12692,6 +12716,8 @@ y_j)\)</span> to party <span
 class="math inline">\(\mathsf{mod}_j\)</span>.</p></li>
 </ol></li>
 </ol>
+</div>
+<hr />
 <h2 data-number="7.5" id="boss:sec:boss-protocol"><span
 class="header-section-number">7.5</span> The BoSS Protocol</h2>
 <p>We now describe the main BoSS protocol to realize <span
@@ -12969,12 +12995,12 @@ class="math inline">\((\mathsf{ksk}_{\mathsf{mod}_0},\mathsf{ksk}_{\mathsf{mod}_
 The moderators then register the public keys with <span
 class="math inline">\(\mathcal{F}_{\mathsf{KR}}\)</span>. Details of
 this procedure are given in Protocol <a href="#boss:prot:init"
-data-reference-type="ref"
-data-reference="boss:prot:init">[boss:prot:init]</a>.</p>
-<p><strong>Protocol: Moderator initialization</strong><span
-id="boss:prot:init" data-label="boss:prot:init"></span></p>
-<p>Moderators initializing an epoch. Mods generate their keys that will
-be used for the duration of the epoch.</p>
+data-reference-type="ref" data-reference="boss:prot:init">1</a>.</p>
+<hr />
+<div id="boss:prot:init" class="htmlbossprotocol">
+<p><strong>Protocol 1</strong> (Moderator initialization). Moderators
+initializing an epoch. Mods generate their keys that will be used for
+the duration of the epoch.</p>
 <p><strong>Moderator <span
 class="math inline">\(\mathsf{mod}_0\)</span>.</strong> Upon input <span
 class="math inline">\((\mathrm{init}, \mathsf{sid};)\)</span> from <span
@@ -13059,6 +13085,8 @@ class="math inline">\(\mathsf{mod}_1\)</span>).</p></li>
 class="math inline">\((\mathsf{sid}||\mathsf{init},\mathrm{initialized})\)</span>
 to <span class="math inline">\(\mathsf{mod}_0\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <h3 data-number="7.5.2" id="boss:sub:client-registration"><span
 class="header-section-number">7.5.2</span> Client registration</h3>
 <p>In order to be able to issue complaints about messages sent in an
@@ -13079,11 +13107,11 @@ public key encryption schemes, and then registers the public keys
 together with the moderators’ signature with <span
 class="math inline">\(\mathcal{F}_{\mathsf{KR}}\)</span>. Details are
 provided in Protocol <a href="#boss:prot:register"
-data-reference-type="ref"
-data-reference="boss:prot:register">[boss:prot:register]</a>.</p>
-<p><strong>Protocol: Client registration</strong><span
-id="boss:prot:register" data-label="boss:prot:register"></span></p>
-<p>Each client registers at the start of an epoch.</p>
+data-reference-type="ref" data-reference="boss:prot:register">2</a>.</p>
+<hr />
+<div id="boss:prot:register" class="htmlbossprotocol">
+<p><strong>Protocol 2</strong> (Client registration). Each client
+registers at the start of an epoch.</p>
 <p><strong>Client.</strong> Upon input <span
 class="math inline">\((\mathrm{register}, \mathsf{sid};)\)</span> from
 <span class="math inline">\(\mathcal{Z}\)</span> on behalf of client
@@ -13179,6 +13207,8 @@ class="math inline">\((\mathsf{sid}||\mathsf{reg\text{-}sigs},(\sigma_{\mathsf{s
 \sigma_{\mathsf{auth}_{c}}))\)</span> to <span
 class="math inline">\(c\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <h3 data-number="7.5.3" id="boss:sub:message-structure"><span
 class="header-section-number">7.5.3</span> Message structure</h3>
 <p>Before describing how clients exchange messages, complain about
@@ -13364,11 +13394,11 @@ class="math inline">\(\mathsf{epk}_{\mathsf{recipient}}\)</span>, and
 signs the resulting ciphertext to produce <span
 class="math inline">\(\mathsf{label}\)</span>. Details are given in
 Protocol <a href="#boss:prot:originate" data-reference-type="ref"
-data-reference="boss:prot:originate">[boss:prot:originate]</a>.</p>
-<p><strong>Protocol: CreateMsgLabel</strong><span
-id="boss:prot:originate" data-label="boss:prot:originate"></span></p>
-<p>This creates the necessary tags for originating or forwarding a
-message.</p>
+data-reference="boss:prot:originate">3</a>.</p>
+<hr />
+<div id="boss:prot:originate" class="htmlbossprotocol">
+<p><strong>Protocol 3</strong> (CreateMsgLabel). This creates the
+necessary tags for originating or forwarding a message.</p>
 <p><strong>Client.</strong> Upon input <span
 class="math inline">\((\mathrm{CreateMsgLabel},\mathsf{sid};\mathsf{recipient},\mathsf{contents},\mathsf{forwardOf},\bot)\)</span>
 from <span class="math inline">\(\mathcal{Z}\)</span> on behalf of
@@ -13458,6 +13488,8 @@ class="math inline">\(\sigma_{\mathsf{ct}}\gets
 class="math inline">\(\mathsf{label}=(\mathsf{ct},\sigma_{\mathsf{ct}},\mathsf{spk}_\mathsf{sender},\sigma_{\mathsf{auth}_{\mathsf{sender}}})\)</span>
 to <span class="math inline">\(\mathcal{Z}\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <h3 data-number="7.5.5" id="boss:sub:check"><span
 class="header-section-number">7.5.5</span> Checking a message label
 after receiving it</h3>
@@ -13501,12 +13533,13 @@ class="math inline">\(\mathsf{sender}\)</span>, records the verified
 message tuple and counter, and outputs <span
 class="math inline">\((\mathsf{LabelOK})\)</span>. Details are given in
 Protocol <a href="#boss:prot:check" data-reference-type="ref"
-data-reference="boss:prot:check">[boss:prot:check]</a>.</p>
-<p><strong>Protocol: CheckMsgLabel</strong><span id="boss:prot:check"
-data-label="boss:prot:check"></span></p>
-<p>This checks that the last hop in the label of a received message is
-correct. I.e., that the <span
-class="math inline">\(\mathsf{stamp}\)</span> is generated validly.</p>
+data-reference="boss:prot:check">4</a>.</p>
+<hr />
+<div id="boss:prot:check" class="htmlbossprotocol">
+<p><strong>Protocol 4</strong> (CheckMsgLabel). This checks that the
+last hop in the label of a received message is correct. I.e., that the
+<span class="math inline">\(\mathsf{stamp}\)</span> is generated
+validly.</p>
 <p><strong>Client.</strong> Upon input <span
 class="math inline">\((\mathrm{CheckMsgLabel}, \mathsf{sid};
 \mathsf{label}, \mathsf{sender}, \mathsf{contents})\)</span> from <span
@@ -13554,6 +13587,8 @@ class="math inline">\(\mathsf{sender}\)</span>.</p></li>
 <li><p>Output <span class="math inline">\((\mathsf{LabelOK})\)</span> to
 <span class="math inline">\(\mathcal{Z}\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <h3 data-number="7.5.6" id="boss:sub:report"><span
 class="header-section-number">7.5.6</span> Creating a report</h3>
 <p>To report a previously verified message as unwanted, a client <span
@@ -13586,11 +13621,12 @@ class="math inline">\(\mathsf{kpk}_{\mathsf{mod}}\)</span> to obtain
 outputs the report <span class="math inline">\(\mathsf{report}=
 (\mathsf{ct},{c_{\mathsf{KEM}}}&#39;)\)</span>. Details are provided in
 Protocol <a href="#boss:prot:report" data-reference-type="ref"
-data-reference="boss:prot:report">[boss:prot:report]</a>.</p>
-<p><strong>Protocol: CreateReport</strong><span id="boss:prot:report"
-data-label="boss:prot:report"></span></p>
-<p>Create a report to report a received message. This assumes that the
-received message has already been checked.</p>
+data-reference="boss:prot:report">5</a>.</p>
+<hr />
+<div id="boss:prot:report" class="htmlbossprotocol">
+<p><strong>Protocol 5</strong> (CreateReport). Create a report to report
+a received message. This assumes that the received message has already
+been checked.</p>
 <p><strong>Client.</strong> Upon input <span
 class="math inline">\((\mathrm{CreateReport}, \mathsf{sid};
 \mathsf{label}, \bot)\)</span> from <span
@@ -13632,6 +13668,8 @@ class="math inline">\({c_{\mathsf{KEM}}}&#39;\gets\mathsf{KEM}.\mathsf{Encaps}_{
 class="math inline">\(\mathsf{report}=(\mathsf{ct},{c_{\mathsf{KEM}}}&#39;)\)</span>
 to <span class="math inline">\(\mathcal{Z}\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <h3 data-number="7.5.7" id="boss:sub:audit"><span
 class="header-section-number">7.5.7</span> Auditing the reports</h3>
 <p>At the end of the epoch, the moderators <span
@@ -13671,12 +13709,12 @@ and outputs the shuffled list <span class="math inline">\(L\)</span> so
 the moderators can look up the corresponding identities <span
 class="math inline">\(\mathsf{reportedClients}\)</span>. Details are
 given in Protocol <a href="#boss:prot:audit" data-reference-type="ref"
-data-reference="boss:prot:audit">[boss:prot:audit]</a>.</p>
-<p><strong>Protocol: Audit</strong><span id="boss:prot:audit"
-data-label="boss:prot:audit"></span></p>
-<p>Process all reports that the <span
-class="math inline">\(\mathsf{mod}\)</span> have received this epoch to
-detect any clients who have received more than a threshold of
+data-reference="boss:prot:audit">6</a>.</p>
+<hr />
+<div id="boss:prot:audit" class="htmlbossprotocol">
+<p><strong>Protocol 6</strong> (Audit). Process all reports that the
+<span class="math inline">\(\mathsf{mod}\)</span> have received this
+epoch to detect any clients who have received more than a threshold of
 complaints. The epoch ends after audit is called.</p>
 <p><strong>Moderator <span
 class="math inline">\(\mathsf{mod}_0\)</span>.</strong> Upon input <span
@@ -13822,15 +13860,17 @@ class="math inline">\(\mathsf{spk}_{\mathsf{sender}}\)</span>’s.</p></li>
 <li><p>Shuffle <span class="math inline">\(L\)</span> and return the
 resulting list.</p></li>
 </ol>
+</div>
+<hr />
 <h2 data-number="7.6" id="boss:sec:protocol-sys"><span
 class="header-section-number">7.6</span> Protocol for <span
 class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span></h2>
 <p>Recall that the ideal functionality <span
 class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span> (<a
 href="#boss:fig:fsys" data-reference-type="ref+label"
-data-reference="boss:fig:fsys">[boss:fig:fsys]</a>) is the high-level
-functionality that allows clients to send and receive messages with
-multiple tracking communities.</p>
+data-reference="boss:fig:fsys">1</a>) is the high-level functionality
+that allows clients to send and receive messages with multiple tracking
+communities.</p>
 <p>Writing a protocol <span
 class="math inline">\(\Pi_{\mathsf{SYS}}\)</span> which SUC-realizes
 <span class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span>,
@@ -13884,14 +13924,14 @@ class="math inline">\(\Pi_{\mathsf{SYS}}\)</span> for the top-level
 <span class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span>
 functionality is in <a href="#boss:fig:fmanager1"
 data-reference-type="ref+label"
-data-reference="boss:fig:fmanager1">[boss:fig:fmanager1]</a>.</p>
-<p><strong>Protocol: Messaging and Moderation Manager <span
-class="math inline">\(\Pi_{\mathsf{SYS}}\)</span></strong><span
-id="boss:fig:fmanager1" data-label="boss:fig:fmanager1"></span></p>
-<p>The protocol <span class="math inline">\(\Pi_{\mathsf{SYS}}\)</span>
-uses sub-functionality <span
-class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span> with session
-id <span class="math inline">\(\mathsf{msid}\)</span> and
+data-reference="boss:fig:fmanager1">7</a>.</p>
+<hr />
+<div id="boss:fig:fmanager1" class="htmlbossprotocol">
+<p><strong>Protocol 7</strong> (Messaging and Moderation Manager <span
+class="math inline">\(\Pi_{\mathsf{SYS}}\)</span>). The protocol <span
+class="math inline">\(\Pi_{\mathsf{SYS}}\)</span> uses sub-functionality
+<span class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span> with
+session id <span class="math inline">\(\mathsf{msid}\)</span> and
 sub-functionality <span
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span> with various
 tracking session ids <span class="math inline">\(\mathsf{tsid}\)</span>.
@@ -14087,6 +14127,8 @@ class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>, moderator
 \mathsf{reportedClients})\)</span> to <span
 class="math inline">\(\mathcal{Z}\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <p>A close inspection reveals that all of the ideal functionality in
 <span class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span> relies
 only on values set <em>by the same client</em> in previous calls to the
@@ -14168,7 +14210,7 @@ data-reference="boss:prot:init,boss:prot:register,boss:prot:originate,boss:prot:
 securely realizes <span
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span> (<a
 href="#boss:func:track" data-reference-type="ref+label"
-data-reference="boss:func:track">[boss:func:track]</a>) in the <span
+data-reference="boss:func:track">2</a>) in the <span
 class="math inline">\((\mathcal{F}_{\mathsf{KR}},
 \mathcal{F}_{\mathsf{2PC}}^{\mathit{\cdot}})\)</span>-hybrid SUC model
 against static corruptions in which at most one of the two moderators is
@@ -14220,9 +14262,9 @@ class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{\mathsf{Sign}.\mathsf{
 and <span
 class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{\mathsf{KEM}.\mathsf{KeyGen}}}\)</span>
 (<a href="#boss:prot:init" data-reference-type="ref+label"
-data-reference="boss:prot:init">[boss:prot:init]</a>), the simulator
-<span class="math inline">\({\mathsf{Sim}}\)</span> learns the full
-moderator secret keys <span
+data-reference="boss:prot:init">1</a>), the simulator <span
+class="math inline">\({\mathsf{Sim}}\)</span> learns the full moderator
+secret keys <span
 class="math inline">\(\mathsf{ssk}_\mathsf{mod}\)</span> and <span
 class="math inline">\(\mathsf{ksk}_\mathsf{mod}\)</span>, while <span
 class="math inline">\(\mathcal{A}\)</span> learns at most a single
@@ -14234,10 +14276,10 @@ class="math inline">\((\mathsf{recipient}, \mathsf{contents})\)</span>
 to <span class="math inline">\({\mathsf{Sim}}\)</span>; <span
 class="math inline">\({\mathsf{Sim}}\)</span> then runs the origination
 protocol (<a href="#boss:prot:originate" data-reference-type="ref+label"
-data-reference="boss:prot:originate">[boss:prot:originate]</a>) to
-construct the <span class="math inline">\(\mathsf{stamp}\)</span>
-honestly (which is the only part the recipient can view and verify) and
-fills the tags <span class="math inline">\((\mathsf{tag}_0, \ldots,
+data-reference="boss:prot:originate">3</a>) to construct the <span
+class="math inline">\(\mathsf{stamp}\)</span> honestly (which is the
+only part the recipient can view and verify) and fills the tags <span
+class="math inline">\((\mathsf{tag}_0, \ldots,
 \mathsf{tag}_{f_{\mathsf{limit}}-2})\)</span> with fresh random <span
 class="math inline">\(\mathsf{AEAD}\)</span> encryptions of
 zeros.</p></li>
@@ -14294,14 +14336,14 @@ class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span> with the
 underlying messaging platform <span
 class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span> (<a
 href="#boss:fig:fmsg" data-reference-type="ref+label"
-data-reference="boss:fig:fmsg">[boss:fig:fmsg]</a>) via the manager
-protocol <span class="math inline">\(\Pi_{\mathsf{SYS}}\)</span> (<a
+data-reference="boss:fig:fmsg">3</a>) via the manager protocol <span
+class="math inline">\(\Pi_{\mathsf{SYS}}\)</span> (<a
 href="#boss:fig:fmanager1" data-reference-type="ref+label"
-data-reference="boss:fig:fmanager1">[boss:fig:fmanager1]</a>) yields the
-full messaging and moderation functionality <span
+data-reference="boss:fig:fmanager1">7</a>) yields the full messaging and
+moderation functionality <span
 class="math inline">\(\mathcal{F}_{\mathsf{SYS}}\)</span> (<a
 href="#boss:fig:fsys" data-reference-type="ref+label"
-data-reference="boss:fig:fsys">[boss:fig:fsys]</a>). Because <span
+data-reference="boss:fig:fsys">1</a>). Because <span
 class="math inline">\(\Pi_{\mathsf{SYS}}\)</span> simply forwards inputs
 and outputs between <span
 class="math inline">\(\mathcal{F}_{\mathsf{MSG}}\)</span> and <span
@@ -15201,8 +15243,8 @@ FHE scheme, and a <span class="math inline">\((n, s, c,
 f_p)\)</span>-CODE scheme over domain <span
 class="math inline">\(D\)</span> in the random oracle model, the
 construction in Algorithm <a href="#alg:ssCODE"
-data-reference-type="ref" data-reference="alg:ssCODE">[alg:ssCODE]</a>
-yields a <span class="math inline">\((\ell,
+data-reference-type="ref" data-reference="alg:ssCODE">8</a> yields a
+<span class="math inline">\((\ell,
 f_p)\)</span>-secure search scheme for records in domain <span
 class="math inline">\(D\)</span> in the random oracle model, where <span
 class="math inline">\(\ell = \frac{c(s)\cdot \ell_c}{s}\)</span>, <span
@@ -17363,12 +17405,13 @@ class="math inline">\((\mathrm{deliver})\)</span>; when a rule is
 specified, <span class="math inline">\({\mathsf{Sim}}\)</span> withholds
 <span class="math inline">\((\mathrm{deliver})\)</span> on that message
 until the rule completes.</p>
-<p><strong>Simulator: Complaint Tracking Simulator <span
-class="math inline">\({\mathsf{Sim}}\)</span></strong><span
-id="boss:sim:track" data-label="boss:sim:track"></span></p>
-<p><strong>Init.</strong> Simulation of moderator initialization (<a
-href="#boss:prot:init" data-reference-type="ref+label"
-data-reference="boss:prot:init">[boss:prot:init]</a>):</p>
+<hr />
+<div id="boss:sim:track" class="htmlbosssimulator">
+<p><strong>Simulator 1</strong> (Complaint Tracking Simulator <span
+class="math inline">\({\mathsf{Sim}}\)</span>). <strong>Init.</strong>
+Simulation of moderator initialization (<a href="#boss:prot:init"
+data-reference-type="ref+label"
+data-reference="boss:prot:init">1</a>):</p>
 <ol>
 <li><p>Upon receiving <span class="math inline">\((\mathrm{RouterMsg},
 \mathsf{mod}_0, \mathcal{F}_{\mathsf{TRACK}}, \mathrm{init},
@@ -17378,8 +17421,7 @@ there is no private input, so <span
 class="math inline">\({\mathsf{Sim}}\)</span> simply runs the honest
 <span class="math inline">\(\mathsf{mod}_0\)</span> protocol from <a
 href="#boss:prot:init" data-reference-type="ref+label"
-data-reference="boss:prot:init">[boss:prot:init]</a> (including the
-<span
+data-reference="boss:prot:init">1</a> (including the <span
 class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{\cdot}}\)</span>
 and <span class="math inline">\(\mathcal{F}_{\mathsf{KR}}\)</span>
 sub-functionality invocations), and returns <span
@@ -17388,13 +17430,13 @@ once simulated <span class="math inline">\(\mathsf{mod}_0\)</span> sets
 <span class="math inline">\(\mathrm{initialized}\gets
 \mathsf{complete}\)</span> in <a href="#boss:prot:init"
 data-reference-type="ref+label"
-data-reference="boss:prot:init">[boss:prot:init]</a>.</p></li>
+data-reference="boss:prot:init">1</a>.</p></li>
 <li><p>Similarly, when <span
 class="math inline">\(\mathsf{mod}_1\)</span> is honest, <span
 class="math inline">\({\mathsf{Sim}}\)</span> runs the honest <span
 class="math inline">\(\mathsf{mod}_1\)</span> protocol from <a
 href="#boss:prot:init" data-reference-type="ref+label"
-data-reference="boss:prot:init">[boss:prot:init]</a> when <span
+data-reference="boss:prot:init">1</a> when <span
 class="math inline">\(\mathcal{A}\)</span> delivers <span
 class="math inline">\((\mathrm{RouterMsg}, \mathsf{mod}_0,
 \mathsf{mod}_1, \mathsf{sid}||\mathsf{init}, \mathrm{init})\)</span>
@@ -17425,11 +17467,14 @@ two <span
 class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{\cdot}}\)</span>
 invocations.</p></li>
 </ol>
-<p><strong>Simulator: Client registration</strong><span
-id="boss:sim:register" data-label="boss:sim:register"></span></p>
-<p><strong>Register.</strong> Simulation of client registration (<a
+</div>
+<hr />
+<hr />
+<div id="boss:sim:register" class="htmlbosssimulator">
+<p><strong>Simulator 2</strong> (Client registration).
+<strong>Register.</strong> Simulation of client registration (<a
 href="#boss:prot:register" data-reference-type="ref+label"
-data-reference="boss:prot:register">[boss:prot:register]</a>):</p>
+data-reference="boss:prot:register">2</a>):</p>
 <ol>
 <li><p>Upon receiving <span class="math inline">\((\mathrm{RouterMsg},
 c, \mathcal{F}_{\mathsf{TRACK}}, \mathrm{register},
@@ -17438,28 +17483,30 @@ class="math inline">\(c\)</span> is honest), note that there is no
 private input, so <span class="math inline">\({\mathsf{Sim}}\)</span>
 honestly runs the client protocol from <a href="#boss:prot:register"
 data-reference-type="ref+label"
-data-reference="boss:prot:register">[boss:prot:register]</a>,
-remembering the generated key pairs <span
-class="math inline">\((\mathsf{spk}_c, \mathsf{ssk}_c)\)</span> and
-<span class="math inline">\((\mathsf{epk}_c, \mathsf{esk}_c)\)</span> as
-well as <span class="math inline">\((\sigma_{\mathsf{spk}_{c}},
+data-reference="boss:prot:register">2</a>, remembering the generated key
+pairs <span class="math inline">\((\mathsf{spk}_c,
+\mathsf{ssk}_c)\)</span> and <span
+class="math inline">\((\mathsf{epk}_c, \mathsf{esk}_c)\)</span> as well
+as <span class="math inline">\((\sigma_{\mathsf{spk}_{c}},
 \sigma_{\mathsf{auth}_{c}})\)</span>, and returns <span
 class="math inline">\((\mathrm{deliver})\)</span> to the ideal router
 once simulated <span class="math inline">\(c\)</span> completes <a
 href="#boss:prot:register" data-reference-type="ref+label"
-data-reference="boss:prot:register">[boss:prot:register]</a>.</p></li>
+data-reference="boss:prot:register">2</a>.</p></li>
 <li><p><span class="math inline">\({\mathsf{Sim}}\)</span> also runs the
 moderators’ protocol from <a href="#boss:prot:register"
 data-reference-type="ref+label"
-data-reference="boss:prot:register">[boss:prot:register]</a> honestly
-for each honest moderator <span
-class="math inline">\(\mathsf{mod}_i\)</span>.</p></li>
+data-reference="boss:prot:register">2</a> honestly for each honest
+moderator <span class="math inline">\(\mathsf{mod}_i\)</span>.</p></li>
 </ol>
-<p><strong>Simulator: CreateMsgLabel</strong><span
-id="boss:sim:originate" data-label="boss:sim:originate"></span></p>
-<p><strong>CreateMsgLabel.</strong> Simulation of label creation (<a
+</div>
+<hr />
+<hr />
+<div id="boss:sim:originate" class="htmlbosssimulator">
+<p><strong>Simulator 3</strong> (CreateMsgLabel).
+<strong>CreateMsgLabel.</strong> Simulation of label creation (<a
 href="#boss:prot:originate" data-reference-type="ref+label"
-data-reference="boss:prot:originate">[boss:prot:originate]</a>):</p>
+data-reference="boss:prot:originate">3</a>):</p>
 <ol>
 <li><p>Upon receiving <span class="math inline">\((\mathrm{HonestSend},
 \mathsf{sid}, \mathsf{sender})\)</span> from <span
@@ -17501,13 +17548,13 @@ class="math inline">\((\mathrm{CorruptedSend}, \mathsf{sid},
 <li><p>Run the honest <span
 class="math inline">\(\mathrm{CreateMsgLabel}\)</span> protocol (<a
 href="#boss:prot:originate" data-reference-type="ref+label"
-data-reference="boss:prot:originate">[boss:prot:originate]</a>) on
-behalf of <span class="math inline">\(\mathsf{sender}\)</span> using the
-leaked <span class="math inline">\((\mathsf{recipient},
-\mathsf{contents})\)</span> and setting <span
-class="math inline">\(\mathsf{forwardOf}= \bot\)</span>, remembering the
-created <span class="math inline">\((\sigma_{\mathsf{edge}},
-\mathsf{label})\)</span> pair along with the dummy tag ciphertexts <span
+data-reference="boss:prot:originate">3</a>) on behalf of <span
+class="math inline">\(\mathsf{sender}\)</span> using the leaked <span
+class="math inline">\((\mathsf{recipient}, \mathsf{contents})\)</span>
+and setting <span class="math inline">\(\mathsf{forwardOf}=
+\bot\)</span>, remembering the created <span
+class="math inline">\((\sigma_{\mathsf{edge}}, \mathsf{label})\)</span>
+pair along with the dummy tag ciphertexts <span
 class="math inline">\((\mathsf{tag}_0, \ldots,
 \mathsf{tag}_{f_{\mathsf{limit}}-2})\)</span> for later reference, and
 return the resulting <span
@@ -17515,11 +17562,14 @@ class="math inline">\((\mathsf{label})\)</span> to <span
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>.</p></li>
 </ol></li>
 </ol>
-<p><strong>Simulator: CheckMsgLabel</strong><span id="boss:sim:check"
-data-label="boss:sim:check"></span></p>
-<p><strong>CheckMsgLabel.</strong> Simulation of label verification (<a
+</div>
+<hr />
+<hr />
+<div id="boss:sim:check" class="htmlbosssimulator">
+<p><strong>Simulator 4</strong> (CheckMsgLabel).
+<strong>CheckMsgLabel.</strong> Simulation of label verification (<a
 href="#boss:prot:check" data-reference-type="ref+label"
-data-reference="boss:prot:check">[boss:prot:check]</a>):</p>
+data-reference="boss:prot:check">4</a>):</p>
 <ol>
 <li><p>Upon receiving <span
 class="math inline">\((\mathrm{CorruptedReceive}, \mathsf{sid},
@@ -17530,7 +17580,7 @@ class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>:</p>
 <li><p>Run the honest <span
 class="math inline">\(\mathrm{CheckMsgLabel}\)</span> protocol (<a
 href="#boss:prot:check" data-reference-type="ref+label"
-data-reference="boss:prot:check">[boss:prot:check]</a>) as <span
+data-reference="boss:prot:check">4</a>) as <span
 class="math inline">\(\mathsf{recipient}\)</span> with inputs <span
 class="math inline">\((\mathsf{label}, \mathsf{sender},
 \mathsf{contents})\)</span>, saving the response (<span
@@ -17556,11 +17606,14 @@ class="math inline">\(\mathrm{FollowCorruptTags}(\mathsf{pt\text{-}tag},
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>.</p></li>
 </ol></li>
 </ol>
-<p><strong>Simulator: CreateReport</strong><span id="boss:sim:report"
-data-label="boss:sim:report"></span></p>
-<p><strong>CreateReport.</strong> Simulation of report creation (<a
+</div>
+<hr />
+<hr />
+<div id="boss:sim:report" class="htmlbosssimulator">
+<p><strong>Simulator 5</strong> (CreateReport).
+<strong>CreateReport.</strong> Simulation of report creation (<a
 href="#boss:prot:report" data-reference-type="ref+label"
-data-reference="boss:prot:report">[boss:prot:report]</a>):</p>
+data-reference="boss:prot:report">5</a>):</p>
 <ol>
 <li><p>Upon receiving <span class="math inline">\((\mathrm{Reporting},
 \mathsf{sid}, \mathsf{client})\)</span> from <span
@@ -17574,7 +17627,7 @@ class="math inline">\((\mathsf{tag}_0, \ldots,
 H(\mathsf{contents}), \mathsf{spk}_{\mathsf{client}},
 \sigma_{\mathsf{spk}_{\mathsf{client}}})\)</span> in <a
 href="#boss:prot:report" data-reference-type="ref+label"
-data-reference="boss:prot:report">[boss:prot:report]</a> to obtain <span
+data-reference="boss:prot:report">5</a> to obtain <span
 class="math inline">\(\mathsf{ct}\)</span>, and encapsulate <span
 class="math inline">\({c_{\mathsf{KEM}}}&#39; \gets
 \mathsf{KEM}.\mathsf{Encaps}_{\mathsf{kpk}_\mathsf{mod}}(k_{\mathsf{AEAD}})\)</span>.</p></li>
@@ -17585,11 +17638,14 @@ class="math inline">\((\mathsf{report})\)</span> to <span
 class="math inline">\(\mathcal{F}_{\mathsf{TRACK}}\)</span>.</p></li>
 </ol></li>
 </ol>
-<p><strong>Simulator: Audit</strong><span id="boss:sim:audit"
-data-label="boss:sim:audit"></span></p>
-<p><strong>Audit.</strong> Simulation of report auditing (<a
-href="#boss:prot:audit" data-reference-type="ref+label"
-data-reference="boss:prot:audit">[boss:prot:audit]</a>):</p>
+</div>
+<hr />
+<hr />
+<div id="boss:sim:audit" class="htmlbosssimulator">
+<p><strong>Simulator 6</strong> (Audit). <strong>Audit.</strong>
+Simulation of report auditing (<a href="#boss:prot:audit"
+data-reference-type="ref+label"
+data-reference="boss:prot:audit">6</a>):</p>
 <ol>
 <li><p>Upon receiving <span class="math inline">\((\mathrm{RouterMsg},
 \mathsf{mod}_0, \mathcal{F}_{\mathsf{TRACK}}, \mathrm{Audit},
@@ -17661,8 +17717,8 @@ f_{\mathsf{limit}}\)</span> padded with zeros.</p></li>
 <li><p>Simulate the honest <span
 class="math inline">\(\mathrm{Audit}\)</span> protocol (<a
 href="#boss:prot:audit" data-reference-type="ref+label"
-data-reference="boss:prot:audit">[boss:prot:audit]</a>) on behalf of all
-honest moderators, except that in the <span
+data-reference="boss:prot:audit">6</a>) on behalf of all honest
+moderators, except that in the <span
 class="math inline">\(\mathcal{F}_{\mathsf{2PC}}^{\mathit{\mathrm{ProcessReports}}}\)</span>
 call, substitute <span class="math inline">\(L\)</span> as the
 output.</p></li>
@@ -17670,14 +17726,17 @@ output.</p></li>
 class="math inline">\(\mathsf{mod}_i\)</span> sets <span
 class="math inline">\(\mathrm{audited}\gets \mathsf{complete}\)</span>
 in <a href="#boss:prot:audit" data-reference-type="ref+label"
-data-reference="boss:prot:audit">[boss:prot:audit]</a>, return <span
+data-reference="boss:prot:audit">6</a>, return <span
 class="math inline">\((\mathrm{deliver})\)</span> to the ideal
 router.</p></li>
 </ol></li>
 </ol>
-<p><strong>Simulator: FollowCorruptTags</strong><span
-id="boss:sim:follow" data-label="boss:sim:follow"></span></p>
-<p><strong>Subroutine <span
+</div>
+<hr />
+<hr />
+<div id="boss:sim:follow" class="htmlbosssimulator">
+<p><strong>Simulator 7</strong> (FollowCorruptTags). <strong>Subroutine
+<span
 class="math inline">\(\mathrm{FollowCorruptTags}(\mathsf{pt\text{-}tag},
 (\mathsf{tag}_0, \ldots, \mathsf{tag}_{f_{\mathsf{limit}}-2}),
 \mathsf{chash},\allowbreak \mathsf{spk}_{\mathsf{recipient}},
@@ -17718,7 +17777,7 @@ class="math inline">\((\mathsf{tag}_0&#39;, \ldots,
 \mathsf{tag}_{f_{\mathsf{limit}}-2}&#39;)\)</span> were saved during a
 <span class="math inline">\(\mathrm{CorruptedSend}\)</span> in <a
 href="#boss:sim:originate" data-reference-type="ref+label"
-data-reference="boss:sim:originate">[boss:sim:originate]</a>), let <span
+data-reference="boss:sim:originate">3</a>), let <span
 class="math inline">\(m \in \{0, \ldots, j+1\}\)</span> be the largest
 integer such that <span class="math inline">\(\mathsf{tag}_{j-r} =
 \mathsf{tag}_{f_{\mathsf{limit}}-2-r}&#39;\)</span> for all <span
@@ -17790,6 +17849,8 @@ class="math inline">\(\mathsf{forwardOf}\gets
 <li><p>Return <span class="math inline">\((\mathsf{forwardOf},
 \min(f_{\mathsf{limit}}, d + |T|))\)</span>.</p></li>
 </ol>
+</div>
+<hr />
 <h1 data-number="9" id="sec:conclusion"><span
 class="header-section-number">9</span> Conclusion</h1>
 <p>This dissertation addressed the tension between data privacy and
@@ -20175,6 +20236,94 @@ function topFunction() {
       history.replaceState(null, null, window.location.pathname);
   }
 }
+</script>
+<script>
+// Readable cross-references in the HTML version.
+// pandoc writes LaTeX \cref/\Cref references as a bare number ("6") and
+// references to list items (protocol steps) as "[label]". Add the name that
+// cleveref prints in the PDF ("Section 6", "Protocol 3") and the step numbers.
+(function () {
+  var BOX_NAMES = {
+    htmlAlgorithm: 'Algorithm', htmlProtocol: 'Protocol',
+    htmlbossprotocol: 'Protocol', htmlbossfunctionality: 'Functionality',
+    htmlbosssimulator: 'Simulator', theorem: 'Theorem', lemma: 'Lemma',
+    definition: 'Definition', corollary: 'Corollary', claim: 'Claim'
+  };
+  var ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+
+  // "3" or "3b" for an item of a (possibly nested) numbered list
+  function stepNumber(li) {
+    var parts = [];
+    while (li) {
+      var ol = li.parentElement;
+      if (!ol || ol.tagName !== 'OL') break;
+      var index = 0;
+      for (var c = ol.firstElementChild; c; c = c.nextElementSibling) {
+        if (c.tagName === 'LI') index++;
+        if (c === li) break;
+      }
+      var n = index + parseInt(ol.getAttribute('start') || '1', 10) - 1;
+      var type = ol.getAttribute('type');
+      parts.unshift(type === 'a' ? String.fromCharCode(96 + n) : type === 'i' ? (ROMAN[n] || n) : String(n));
+      li = ol.parentElement ? ol.parentElement.closest('li') : null;
+    }
+    return parts.join('');
+  }
+
+  // [name, number] for a reference target, or null
+  function describe(id) {
+    var t = document.getElementById(id);
+    if (!t) return null;
+    if (/^H[1-6]$/.test(t.tagName)) return ['Section', t.getAttribute('data-number')];
+    if (t.tagName === 'SECTION') {
+      var h = t.querySelector('h1, h2, h3, h4, h5, h6');
+      return ['Section', h && h.getAttribute('data-number')];
+    }
+    if (t.tagName === 'FIGURE') return ['Figure', null];
+    if (t.tagName === 'TABLE' || (t.firstElementChild && t.firstElementChild.tagName === 'TABLE'))
+      return ['Table', null];                    // pandoc wraps tables in a <div id=...>
+    if (t.closest('li')) return ['Step', stepNumber(t.closest('li'))];
+    for (var i = 0; i < t.classList.length; i++) {
+      var name = BOX_NAMES[t.classList[i]];
+      if (name) {
+        var s = t.querySelector('strong');
+        var m = s && s.textContent.match(/(\d+(?:\.\d+)*)\s*$/);
+        return [name, m ? m[1] : null];
+      }
+    }
+    return null;
+  }
+
+  function fix() {
+    var links = document.querySelectorAll('a[data-reference-type]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      var type = a.getAttribute('data-reference-type');
+      var ids = (a.getAttribute('data-reference') || '').split(',');
+      var text = a.textContent;
+      if (ids.length > 1) {                      // \cref{a,b}: "Sections 7.1 and 7.3"
+        var d = ids.map(describe);
+        if (d.some(function (x) { return !x || !x[1]; })) continue;
+        if (!d.every(function (x) { return x[0] === d[0][0]; })) continue;
+        var nums = d.map(function (x) { return x[1]; });
+        a.textContent = d[0][0] + 's ' + (nums.length === 2 ? nums.join(' and ')
+          : nums.slice(0, -1).join(', ') + ', and ' + nums[nums.length - 1]);
+        a.setAttribute('href', '#' + ids[0]);
+        continue;
+      }
+      var info = describe(ids[0]);
+      if (!info) continue;
+      if (text.charAt(0) === '[') {
+        if (info[0] === 'Step' && info[1]) a.textContent = info[1];   // "steps 3-10"
+      } else if ((type === 'ref+label' || type === 'ref+Label') && info[0] !== 'Step'
+                 && text.indexOf(info[0]) !== 0) {
+        a.textContent = info[0] + ' ' + text;                          // "Section 6"
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+  else fix();
+})();
 </script>
 </body>
 </html>
