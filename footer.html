@@ -66,3 +66,91 @@ function topFunction() {
   }
 }
 </script>
+<script>
+// Readable cross-references in the HTML version.
+// pandoc writes LaTeX \cref/\Cref references as a bare number ("6") and
+// references to list items (protocol steps) as "[label]". Add the name that
+// cleveref prints in the PDF ("Section 6", "Protocol 3") and the step numbers.
+(function () {
+  var BOX_NAMES = {
+    htmlAlgorithm: 'Algorithm', htmlProtocol: 'Protocol',
+    htmlbossprotocol: 'Protocol', htmlbossfunctionality: 'Functionality',
+    htmlbosssimulator: 'Simulator', theorem: 'Theorem', lemma: 'Lemma',
+    definition: 'Definition', corollary: 'Corollary', claim: 'Claim'
+  };
+  var ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+
+  // "3" or "3b" for an item of a (possibly nested) numbered list
+  function stepNumber(li) {
+    var parts = [];
+    while (li) {
+      var ol = li.parentElement;
+      if (!ol || ol.tagName !== 'OL') break;
+      var index = 0;
+      for (var c = ol.firstElementChild; c; c = c.nextElementSibling) {
+        if (c.tagName === 'LI') index++;
+        if (c === li) break;
+      }
+      var n = index + parseInt(ol.getAttribute('start') || '1', 10) - 1;
+      var type = ol.getAttribute('type');
+      parts.unshift(type === 'a' ? String.fromCharCode(96 + n) : type === 'i' ? (ROMAN[n] || n) : String(n));
+      li = ol.parentElement ? ol.parentElement.closest('li') : null;
+    }
+    return parts.join('');
+  }
+
+  // [name, number] for a reference target, or null
+  function describe(id) {
+    var t = document.getElementById(id);
+    if (!t) return null;
+    if (/^H[1-6]$/.test(t.tagName)) return ['Section', t.getAttribute('data-number')];
+    if (t.tagName === 'SECTION') {
+      var h = t.querySelector('h1, h2, h3, h4, h5, h6');
+      return ['Section', h && h.getAttribute('data-number')];
+    }
+    if (t.tagName === 'FIGURE') return ['Figure', null];
+    if (t.tagName === 'TABLE' || (t.firstElementChild && t.firstElementChild.tagName === 'TABLE'))
+      return ['Table', null];                    // pandoc wraps tables in a <div id=...>
+    if (t.closest('li')) return ['Step', stepNumber(t.closest('li'))];
+    for (var i = 0; i < t.classList.length; i++) {
+      var name = BOX_NAMES[t.classList[i]];
+      if (name) {
+        var s = t.querySelector('strong');
+        var m = s && s.textContent.match(/(\d+(?:\.\d+)*)\s*$/);
+        return [name, m ? m[1] : null];
+      }
+    }
+    return null;
+  }
+
+  function fix() {
+    var links = document.querySelectorAll('a[data-reference-type]');
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      var type = a.getAttribute('data-reference-type');
+      var ids = (a.getAttribute('data-reference') || '').split(',');
+      var text = a.textContent;
+      if (ids.length > 1) {                      // \cref{a,b}: "Sections 7.1 and 7.3"
+        var d = ids.map(describe);
+        if (d.some(function (x) { return !x || !x[1]; })) continue;
+        if (!d.every(function (x) { return x[0] === d[0][0]; })) continue;
+        var nums = d.map(function (x) { return x[1]; });
+        a.textContent = d[0][0] + 's ' + (nums.length === 2 ? nums.join(' and ')
+          : nums.slice(0, -1).join(', ') + ', and ' + nums[nums.length - 1]);
+        a.setAttribute('href', '#' + ids[0]);
+        continue;
+      }
+      var info = describe(ids[0]);
+      if (!info) continue;
+      if (text.charAt(0) === '[') {
+        if (info[0] === 'Step' && info[1]) a.textContent = info[1];   // "steps 3-10"
+      } else if ((type === 'ref+label' || type === 'ref+Label') && info[0] !== 'Step'
+                 && text.indexOf(info[0]) !== 0) {
+        a.textContent = info[0] + ' ' + text;                          // "Section 6"
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+  else fix();
+})();
+</script>

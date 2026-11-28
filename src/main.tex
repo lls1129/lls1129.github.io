@@ -389,54 +389,51 @@
   
     % % We define the end command to just add spacing
     % \def\endrestatable{\par\bigskip}
-    % Create a single counter so numbering is continuous
+    % Numbered algorithm and protocol boxes. pandoc has no counters, but it
+    % numbers theorem-like environments and the references to them, so in the
+    % HTML the boxes are theorem-like. The numbering follows the PDF: Algorithm
+    % and Protocol floats (and \protocol) share one counter, and
+    % \floatname{algorithm}{...} switches the name, as it does in the PDF.
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    \newcounter{protocolcount}
-    \setcounter{protocolcount}{0}
-    
-    % --- Helper command for the visual header ---
-    \newcommand{\printprotocolheader}[1]{%
-       \par\vspace{1em}
-       \noindent\rule{\linewidth}{2pt} % Thick Top Line
-       \par\noindent\textbf{Protocol \theprotocolcount: #1} 
-       \par\noindent\rule{\linewidth}{0.5pt} % Thin Separator
-       \par
-    }
+    \theoremstyle{definition}
+    \newtheorem{htmlAlgorithm}{Algorithm}
+    \newtheorem{htmlProtocol}[htmlAlgorithm]{Protocol}
 
     % --- A. Handle the \protocol{...} command ---
     \newcommand{\protocol}[5]{
-        \refstepcounter{protocolcount}
-        \phantomsection % Fixes the broken reference anchor
-        \addcontentsline{toc}{section}{Protocol \theprotocolcount: #1}
-        
-        \printprotocolheader{#1}
-        \label{#3} % Apply label immediately
-        
-        #5 % The Content
-        
-        \par\noindent\rule{\linewidth}{2pt} % Thick Bottom Line
-        \vspace{1em}
+        \par\noindent\rule{\linewidth}{2pt}\par
+        \begin{htmlProtocol}[#1]\label{#3}
+        #5
+        \end{htmlProtocol}
+        \par\noindent\rule{\linewidth}{2pt}\par
     }
 
 % --- B. Handle \begin{algorithm} environment ---
-    % pandoc has no grouping: a \caption redefined inside the environment
-    % would stay redefined for every later figure, so keep the original
-    % and restore it at \end{algorithm}
+    % The caption inside an algorithm prints its title. pandoc has no grouping,
+    % so a \caption redefined inside the environment would stay redefined for
+    % every later figure: keep the original and restore it at the end.
     \let\pandoccaption\caption
-    \renewenvironment{algorithm}[1][]{
-        \par\vspace{1em}
-        % Redefine caption to act as the header printer
-        \renewcommand{\caption}[2][]{
-            \refstepcounter{protocolcount}
-            \phantomsection % Fixes the broken reference anchor
-            \printprotocolheader{##2}
-        }
+    \newenvironment{Algorithm}{
+        \par\noindent\rule{\linewidth}{2pt}\par
+        \begin{htmlAlgorithm}
+        \renewcommand{\caption}[2][]{\textbf{##2}\par}
     }{
-        % This runs at \end{algorithm}
-        \par\noindent\rule{\linewidth}{2pt} % Thick Bottom Line
-        \vspace{1em}
+        \end{htmlAlgorithm}
+        \par\noindent\rule{\linewidth}{2pt}\par
         \let\caption\pandoccaption
     }
+    \newenvironment{Protocol}{
+        \par\noindent\rule{\linewidth}{2pt}\par
+        \begin{htmlProtocol}
+        \renewcommand{\caption}[2][]{\textbf{##2}\par}
+    }{
+        \end{htmlProtocol}
+        \par\noindent\rule{\linewidth}{2pt}\par
+        \let\caption\pandoccaption
+    }
+    \renewenvironment{algorithm}[1][]{\begin{Algorithm}}{\end{Algorithm}}
+    % the environment is named after the float name (Algorithm or Protocol)
+    \newcommand{\floatname}[2]{\renewenvironment{algorithm}[1][]{\begin{#2}}{\end{#2}}}
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

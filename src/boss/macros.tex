@@ -138,9 +138,13 @@
 % ---- boxed environments ----
 \ifdefined\pandoc
   % HTML build: plain, non-floating versions that pandoc can parse.
-  \newenvironment{protocolbox}[2]{\par\noindent\textbf{Protocol: #1}\label{#2}\par}{\par}
-  \newenvironment{simulatorbox}[2]{\par\noindent\textbf{Simulator: #1}\label{#2}\par}{\par}
-  \newenvironment{functionalitybox}[2]{\par\noindent\textbf{Functionality: #1}\label{#2}\par}{\par}
+  % numbered like the PDF boxes (own counters); references show the numbers
+  \newtheorem{htmlbossprotocol}{Protocol}
+  \newtheorem{htmlbosssimulator}{Simulator}
+  \newtheorem{htmlbossfunctionality}{Functionality}
+  \newenvironment{protocolbox}[2]{\par\noindent\rule{\linewidth}{2pt}\par\begin{htmlbossprotocol}[#1]\label{#2}}{\end{htmlbossprotocol}\par\noindent\rule{\linewidth}{2pt}\par}
+  \newenvironment{simulatorbox}[2]{\par\noindent\rule{\linewidth}{2pt}\par\begin{htmlbosssimulator}[#1]\label{#2}}{\end{htmlbosssimulator}\par\noindent\rule{\linewidth}{2pt}\par}
+  \newenvironment{functionalitybox}[2]{\par\noindent\rule{\linewidth}{2pt}\par\begin{htmlbossfunctionality}[#1]\label{#2}}{\end{htmlbossfunctionality}\par\noindent\rule{\linewidth}{2pt}\par}
   \newenvironment{protocolsteps}{\begin{enumerate}}{\end{enumerate}}
   \newcommand{\fitwidth}[1]{#1}
 \else

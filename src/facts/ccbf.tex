@@ -67,7 +67,7 @@ The $\Increment(x,C)$ protocol, outlined in \cref{alg:increment}, involves the U
 \floatname{algorithm}{Algorithm}
 
 \begin{algorithm}[htbp!]
-    \caption{$\Increment(x,C)$\label{alg:increment}}
+    \caption{$\Increment(x,C)$}\label{alg:increment}
 \begin{enumerate}
     \item User and server separately compute the list of $u$ user locations for user $C$, $U_C \subseteq \{0,\ldots,s-1\}$.
     \item User computes list of $v$ item locations for item $x$,
@@ -87,7 +87,7 @@ The $\TestCount(x,t)$ protocol is not interactive as it only requires reading th
 This protocol is detailed in \cref{alg:testcount}.
 
 \begin{algorithm}[htp!]
-    \caption{$\TestCount(x,t)$\label{alg:testcount}}
+    \caption{$\TestCount(x,t)$}\label{alg:testcount}
 \begin{enumerate}
     \item Use parameters $s,u,v$ and current value of $m$ total number of bits set in $T$, to compute the tipping point $\tau$.
     \item Compute list of $v$ item locations for item $x$, $V_x \subseteq \{0,\ldots,s-1\}$
