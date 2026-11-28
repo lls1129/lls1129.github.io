@@ -182,7 +182,7 @@ the length of the leakage $L$ is at most
  %We prove the following theorem:
 
  
- \begin{theorem}[Informal]
+ \begin{theorem}[Informal]\label{thm:ddpLeakInformal}
      Assume the set $R$ is drawn from a distribution $\mathcal{D} \in \mathcal{C}$.
      Then the min-hash protocol in the random oracle model (corresponding to functionality $\Pbase$)
      preserves $(\epsilon,\delta)$-DDP for negligible $\delta$,
@@ -245,7 +245,7 @@ Specifically, suppose that the
 adversary executes a min-hash protocol with $(\ee, \dd)$-DDP security
 %. Furthermore, suppose that he executes the protocol 
 twice with the same honest party's input both times. Since each
-min-hash protocol outputs a single number between $0$ and $k$ (i.e., $\lg k$ bits long), when we apply Theorem~3, the leakage profile increases to a total of at most $L + 2 \cdot \lg k$ bits. However, according to Theorem~3, as long as $|L| + 2 \lg k \le c \cdot n \lg \ell$, each protocol execution will preserve DDP, and therefore the composition of the two protocol executions will preserve $(2 \ee, 2\dd)$-DDP. In general, assuming that the initial leakage $|L|$ is a small constant, this type of DDP composition will hold for $O(n \cdot \frac{\lg \ell}{ \lg k })$ executions. 
+min-hash protocol outputs a single number between $0$ and $k$ (i.e., $\lg k$ bits long), when we apply Theorem~\rvadapt{\ref{thm:ddpLeakInformal}}, the leakage profile increases to a total of at most $L + 2 \cdot \lg k$ bits. However, according to Theorem~\rvadapt{\ref{thm:ddpLeakInformal}}, as long as $|L| + 2 \lg k \le c \cdot n \lg \ell$, each protocol execution will preserve DDP, and therefore the composition of the two protocol executions will preserve $(2 \ee, 2\dd)$-DDP. In general, assuming that the initial leakage $|L|$ is a small constant, this type of DDP composition will hold for $O(n \cdot \frac{\lg \ell}{ \lg k })$ executions. 
 
 %\paragraph{Adversary model.}
 %All of the protocols described above are secure in the random oracle model against a semi-honest adversary corrupting one of the parties.  Achieving malicious security, especially for the DDP protocol, is an interesting open question.

@@ -362,7 +362,7 @@ window.THESIS_LABELS = {
 "corollary"
 ],
 "cor:fixed_oracle_prob": [
-"5.13",
+"5.26",
 "lemma"
 ],
 "cor:params": [
@@ -370,11 +370,11 @@ window.THESIS_LABELS = {
 "corollary"
 ],
 "def:geo_col": [
-"5.12",
+"5.25",
 "definition"
 ],
 "def:theta-good": [
-"5.7",
+"5.20",
 "definition"
 ],
 "eq:min-ent-leak_2": [
@@ -506,7 +506,7 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "lem:bin-dp": [
-"5.4",
+"5.17",
 "lemma"
 ],
 "lem:close_dist": [
@@ -518,7 +518,7 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "lem:concrete_expected_probs": [
-"5.11",
+"5.24",
 "corollary"
 ],
 "lem:countingBloom": [
@@ -546,7 +546,7 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "lem:good_event": [
-"5.8",
+"5.21",
 "lemma"
 ],
 "lem:hockeyphi": [
@@ -586,7 +586,7 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "lem:pb-dp": [
-"5.10",
+"5.23",
 "lemma"
 ],
 "lem:sen": [
@@ -874,15 +874,15 @@ window.THESIS_LABELS = {
 "theorem"
 ],
 "thm:CDDP": [
-"5.5",
+"5.18",
 "theorem"
 ],
 "thm:CDDP2": [
-"5.6",
+"5.19",
 "theorem"
 ],
 "thm:PrivH": [
-"5.3",
+"5.16",
 "theorem"
 ],
 "thm:chain_leak_2": [
@@ -890,7 +890,11 @@ window.THESIS_LABELS = {
 "theorem"
 ],
 "thm:chain_leak_3": [
-"5.14",
+"5.27",
+"theorem"
+],
+"thm:ddpLeakInformal": [
+"5.4",
 "theorem"
 ],
 "thm:dpInformal": [
@@ -906,7 +910,7 @@ window.THESIS_LABELS = {
 "theorem"
 ],
 "thm:good_hash": [
-"5.9",
+"5.22",
 "lemma"
 ],
 "thm:os-fhe": [
@@ -950,7 +954,7 @@ window.THESIS_LABELS = {
 "subsubsection"
 ],
 "thmt@@lfixedoracle": [
-"5.13",
+"5.26",
 "lemma"
 ],
 "thmt@@lfixedoracle@data": [
