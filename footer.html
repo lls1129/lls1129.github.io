@@ -242,5 +242,31 @@ function topFunction() {
     var before = a.previousSibling;            // "( 2)" -> "(2)"
     if (before && before.nodeType === 3) before.textContent = before.textContent.replace(/\(\s+$/, '(');
   }
+
+  // 5. \paragraph headings: pandoc numbers them (h4), the PDF does not.
+  var paraNums = document.querySelectorAll('h4 > span.header-section-number');
+  for (var g = 0; g < paraNums.length; g++) {
+    var h4 = paraNums[g].parentNode, rest = paraNums[g].nextSibling;
+    h4.removeChild(paraNums[g]);
+    h4.removeAttribute('data-number');
+    if (rest && rest.nodeType === 3) rest.textContent = rest.textContent.replace(/^\s+/, '');
+  }
+
+  // 6. Restated results (\lemmalowerp* and the like in the PDF): main.tex's
+  //    pandoc block leaves an empty marker "restate-<label>". Put a copy of
+  //    that result's box there; this runs last, so the copy has the final
+  //    numbers and references.
+  var marks = document.querySelectorAll('span[id^="restate-"]');
+  for (var q = 0; q < marks.length; q++) {
+    var mark = marks[q], original = document.getElementById(mark.id.slice('restate-'.length));
+    var box = original && original.closest('div.' + THEOREMS.join(', div.'));
+    if (!box) continue;
+    var copy = box.cloneNode(true), named = copy.querySelectorAll('[id]');
+    copy.removeAttribute('id');                // ids stay unique
+    for (var z = 0; z < named.length; z++) named[z].removeAttribute('id');
+    var holder = mark.parentNode;
+    if (holder.tagName === 'P' && !holder.textContent.trim()) holder.parentNode.replaceChild(copy, holder);
+    else { holder.parentNode.insertBefore(copy, holder); holder.removeChild(mark); }
+  }
 })();
 </script>

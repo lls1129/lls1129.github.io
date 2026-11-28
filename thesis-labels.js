@@ -397,6 +397,10 @@ window.THESIS_LABELS = {
 "8",
 "equation"
 ],
+"eqa:twobinom-max": [
+"9",
+"equation"
+],
 "eqn:fn": [
 "6",
 "equation"

@@ -439,6 +439,15 @@
     % footer.html sets the name (Lemma, Theorem) and number from the PDF.
     \newtheorem{htmlrestatable}{Lemma}
     \newenvironment{restatable}[3][]{\begin{htmlrestatable}}{\end{htmlrestatable}}
+    % \lemmalowerp* and the like reprint a restatable result in the PDF. Here
+    % they leave an empty marker "restate-<label>", and footer.html puts a copy
+    % of that result's box there. The macro's argument takes the star.
+    \newcommand{\htmlrestate}[1]{\label{restate-#1}}
+    \newcommand{\lemmalowerp}[1]{\htmlrestate{lem:lowerp}}
+    \newcommand{\lemmaupperp}[1]{\htmlrestate{lem:upperp}}
+    \newcommand{\lemmauppertau}[1]{\htmlrestate{lem:uppertau}}
+    \newcommand{\theoremfp}[1]{\htmlrestate{thm:fp}}
+    \newcommand{\theoremfn}[1]{\htmlrestate{thm:fn}}
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -551,6 +560,20 @@
   \newcommand{\htmlsplittable}{\end{table}\begin{table}}
   \newcommand{\htmlsplitfigure}{\end{figure}\begin{figure}}
   \newenvironment{fullwidthtabular}[1]{\begin{tabular}{#1}}{\end{tabular}}
+  % environment shortcuts, the same set as in universalmacro.tex. Without
+  % them, lists written as \BEN ... \EEN or \BI ... \EI and definitions
+  % written as \BD ... \ED lose their structure in the HTML version.
+  \newcommand{\BD}{\begin{definition}}  \newcommand{\ED}{\end{definition}}
+  \newcommand{\BCR}{\begin{corollary}}  \newcommand{\ECR}{\end{corollary}}
+  \newcommand{\BEX}{\begin{example}}    \newcommand{\EEX}{\end{example}}
+  \newcommand{\BL}{\begin{lemma}}       \newcommand{\EL}{\end{lemma}}
+  \newcommand{\BP}{\begin{proposition}} \newcommand{\EP}{\end{proposition}}
+  \newcommand{\BCM}{\begin{claim}}      \newcommand{\ECM}{\end{claim}}
+  \newcommand{\BPF}{\begin{proof}}      \newcommand{\EPF}{\end{proof}}
+  \newcommand{\BEN}{\begin{enumerate}}  \newcommand{\EEN}{\end{enumerate}}
+  \newcommand{\BI}{\begin{itemize}}     \newcommand{\EI}{\end{itemize}}
+  \newcommand{\BO}{\begin{observation}} \newcommand{\EO}{\end{observation}}
+  \newcommand{\BDS}{\begin{description}}\newcommand{\EDS}{\end{description}}
   \newcommand{\Z}{\mathcal{Z}}
   \newcommand{\pk}{{\small\mathrm{PK}}}   % small-caps \textsc{pk} in the PDF
   \input{boss/macros}
