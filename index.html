@@ -20255,16 +20255,17 @@ function topFunction() {
   // pandoc writes \begin{align} as \begin{aligned}, where MathJax allows no
   // \tag. When that block is the whole display, use align* instead: the same
   // layout, and each tag stays on its own line, as in the PDF.
-  function allowTags(tex) {
-    var start = tex.match(/^\s*\\begin\{aligned\}/);
+  function allowTags(tex) {                   // tex is "\[ ... \]", as pandoc writes it
+    var start = tex.match(/^\s*(\\\[)?\s*\\begin\{aligned\}/);
     if (!start) return tex;
+    var open = start[1] || '', close = open ? '\\]' : '';
     var re = /\\(begin|end)\{aligned\}/g, depth = 0, hit;
     while ((hit = re.exec(tex))) {
       depth += hit[1] === 'begin' ? 1 : -1;
       if (depth === 0) break;
     }
-    if (!hit || tex.slice(re.lastIndex).trim()) return tex;   // more after the block
-    return '\\begin{align*}' + tex.slice(start[0].length, hit.index) + '\\end{align*}';
+    if (!hit || tex.slice(re.lastIndex).trim() !== close) return tex;   // more after the block
+    return open + '\\begin{align*}' + tex.slice(start[0].length, hit.index) + '\\end{align*}' + close;
   }
   var maths = document.querySelectorAll('span.math.display');
   for (var i = 0; i < maths.length; i++) {
