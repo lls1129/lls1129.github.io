@@ -708,8 +708,7 @@ class="toc-section-number">8.3.4</span> Proof of Lemma 58</a></li>
 class="toc-section-number">8.3.5</span> Proof of Theorem 54</a></li>
 <li><a href="#sec:fixed_oracle_prob"
 id="toc-sec:fixed_oracle_prob"><span
-class="toc-section-number">8.3.6</span> Proof of
-Lemma [cor:fixed_oracle_prob]</a></li>
+class="toc-section-number">8.3.6</span> Proof of Lemma 1</a></li>
 <li><a href="#sec:construct-gcp2" id="toc-sec:construct-gcp2"><span
 class="toc-section-number">8.3.7</span> Strong Chain Rule</a></li>
 <li><a href="#sec:tradeoff" id="toc-sec:tradeoff"><span
@@ -8908,11 +8907,10 @@ Collision Property</em> if for all <span class="math inline">\(z \in
 \left ( \frac{1}{\sqrt{n_R}} \right)^z.\]</span></p>
 </div>
 <p>Based on this property, we can show the following lemma.</p>
-<div class="restatable">
-<p><span>lemma</span><span>lfixedoracle</span> <span
-id="cor:fixed_oracle_prob" data-label="cor:fixed_oracle_prob"></span>
-Let <span class="math inline">\(k_b \in \Omega(\kappa)\)</span>, and
-consider any <span class="math inline">\(H_1\)</span> that makes <span
+<div id="cor:fixed_oracle_prob" class="htmlrestatable">
+<p><strong>Lemma 1</strong>. Let <span class="math inline">\(k_b \in
+\Omega(\kappa)\)</span>, and consider any <span
+class="math inline">\(H_1\)</span> that makes <span
 class="math inline">\(|\mathcal{Y}| &gt;
 k_b\)</span> in the min-hash graph construction. Let <span
 class="math inline">\({\cal D}\)</span> be a distribution over sets of
@@ -10274,25 +10272,22 @@ specified. These constants in themselves are not particularly
 meaningful; rather, they represent the tightest values which worked with
 our proof techniques and the parameter ranges we deemed reasonable for
 the application in mind.</p>
-<div class="restatable">
-<p><span>lemma</span><span>lemmalowerp</span><span id="lem:lowerp"
-data-label="lem:lowerp"></span> Let <span
-class="math inline">\(x\)</span> be an item such that at most <span
-class="math inline">\(\tau\)</span> of <span
-class="math inline">\(x\)</span>’s item slots are filled. If the CCBF
-parameters <span class="math inline">\(s,u,v\)</span> satisfy <span
-class="math inline">\(v \ge 7.042652{} \tau\)</span> and <span
+<div id="lem:lowerp" class="htmlrestatable">
+<p><strong>Lemma 2</strong>. Let <span class="math inline">\(x\)</span>
+be an item such that at most <span class="math inline">\(\tau\)</span>
+of <span class="math inline">\(x\)</span>’s item slots are filled. If
+the CCBF parameters <span class="math inline">\(s,u,v\)</span> satisfy
+<span class="math inline">\(v \ge 7.042652{} \tau\)</span> and <span
 class="math inline">\(u \ge 0.5184846{} \tfrac{s}{\tau}\)</span>, then
 the probability that a call to <span
 class="math inline">\(\mathsf{Increment}(x,C)\)</span> fills in one more
 of <span class="math inline">\(x\)</span>’s item slots is at least <span
 class="math inline">\(0.956414\)</span>.</p>
 </div>
-<div class="restatable">
-<p><span>lemma</span><span>lemmaupperp</span><span id="lem:upperp"
-data-label="lem:upperp"></span> Let <span
-class="math inline">\(x\)</span> be any item. If the CCBF parameters
-<span class="math inline">\(s,u,v\)</span> satisfy <span
+<div id="lem:upperp" class="htmlrestatable">
+<p><strong>Lemma 3</strong>. Let <span class="math inline">\(x\)</span>
+be any item. If the CCBF parameters <span
+class="math inline">\(s,u,v\)</span> satisfy <span
 class="math inline">\(371{} \le v \le 0.00386{} s\)</span> and <span
 class="math inline">\(u \le 3.65151{} \tfrac{s}{v}\)</span>, then the
 probability that a call to <span
@@ -10302,12 +10297,11 @@ class="math inline">\(0.974876\)</span>.</p>
 </div>
 <p>Now we use the probability upper bound to prove an upper bound on the
 tipping point <span class="math inline">\(\tau\)</span>.</p>
-<div class="restatable">
-<p><span>lemma</span><span>lemmauppertau</span><span id="lem:uppertau"
-data-label="lem:uppertau"></span> Let <span
+<div id="lem:uppertau" class="htmlrestatable">
+<p><strong>Lemma 4</strong>. Let <span
 class="math inline">\(s,u,v\)</span> be CCBF parameters that satisfy the
 conditions of <a href="#lem:upperp" data-reference-type="ref+label"
-data-reference="lem:upperp">[lem:upperp]</a>, and suppose <span
+data-reference="lem:upperp">3</a>, and suppose <span
 class="math inline">\(m,t\)</span> are integers such that <span
 class="math inline">\(s \ge 96{} m\)</span> and <span
 class="math inline">\(v \le 7.409{} t\)</span>. Then the tipping point
@@ -10342,28 +10336,25 @@ class="math inline">\(t\)</span>. Our main theorem captures and
 quantifies this intuition, saying that, ignoring low-order terms, <span
 class="math inline">\(\mathsf{TestCount}\)</span> is accurate to within
 a 10% margin of error with high probability.</p>
-<div class="restatable">
-<p><span>theorem</span><span>theoremfp</span><span id="thm:fp"
-data-label="thm:fp"></span> Let <span class="math inline">\(n\)</span>
+<div id="thm:fp" class="htmlrestatable">
+<p><strong>Lemma 5</strong>. Let <span class="math inline">\(n\)</span>
 be an upper bound on the total number of calls to <span
 class="math inline">\(\mathsf{Increment}\)</span>, and <span
 class="math inline">\(t\)</span> be a desired threshold for <span
 class="math inline">\(\mathsf{TestCount}\)</span>. Suppose the
 parameters <span class="math inline">\(s,u,v\)</span> for a CCBF data
 structure satisfy the conditions of <a href="#lem:lowerp"
-data-reference-type="ref+label"
-data-reference="lem:lowerp">[lem:lowerp]</a>, and furthermore that <span
-class="math inline">\(v \le 8{} t\)</span>. If the actual number of
-calls to <span class="math inline">\(\mathsf{Increment}(x,C)\)</span> is
-at most <span class="math inline">\(t - 2.1\sqrt{\lambda t}\)</span>,
-then the probability <span
-class="math inline">\(\mathsf{TestCount}(x,t)\)</span> gives a false
-positive is at most <span
+data-reference-type="ref+label" data-reference="lem:lowerp">2</a>, and
+furthermore that <span class="math inline">\(v \le 8{} t\)</span>. If
+the actual number of calls to <span
+class="math inline">\(\mathsf{Increment}(x,C)\)</span> is at most <span
+class="math inline">\(t - 2.1\sqrt{\lambda t}\)</span>, then the
+probability <span class="math inline">\(\mathsf{TestCount}(x,t)\)</span>
+gives a false positive is at most <span
 class="math inline">\(2^{-\lambda}\)</span>.</p>
 </div>
-<div class="restatable">
-<p><span>theorem</span><span>theoremfn</span><span id="thm:fn"
-data-label="thm:fn"></span> Let <span class="math inline">\(n\)</span>
+<div id="thm:fn" class="htmlrestatable">
+<p><strong>Lemma 6</strong>. Let <span class="math inline">\(n\)</span>
 be an upper bound on the total number of calls to <span
 class="math inline">\(\mathsf{Increment}\)</span>, and <span
 class="math inline">\(t\)</span> be a desired threshold for <span
@@ -11173,8 +11164,7 @@ class="math inline">\(\ell \ge 1.1t+.4\kappa+ .7\sqrt{\kappa
 t}\)</span>.</p>
 </div>
 <p><span> This follows immediately from Theorem <a href="#thm:fn"
-data-reference-type="ref" data-reference="thm:fn">[thm:fn]</a>
-0◻</span></p>
+data-reference-type="ref" data-reference="thm:fn">6</a> 0◻</span></p>
 <p>Next, we define the following game to capture the ability of a small
 number of malicious users to cause the audit of some message.
 Importantly, this definition also captures the case where malicious
@@ -11225,9 +11215,9 @@ class="math inline">\(\ell\)</span>-party audit speed-up resilient for
 t})/L\)</span>.</p>
 </div>
 <p><span> This follows immediately from Theorem <a href="#thm:fp"
-data-reference-type="ref" data-reference="thm:fp">[thm:fp]</a> because
-each user <span class="math inline">\(\in \mathcal{A}\)</span> makes at
-most <span class="math inline">\(L\)</span> complaints. 0◻</span></p>
+data-reference-type="ref" data-reference="thm:fp">5</a> because each
+user <span class="math inline">\(\in \mathcal{A}\)</span> makes at most
+<span class="math inline">\(L\)</span> complaints. 0◻</span></p>
 <h2 data-number="6.8" id="sec:altFACTS"><span
 class="header-section-number">6.8</span> Alternative FACTS</h2>
 <p>In this section we describe several optimizations or enhancements to
@@ -16007,11 +15997,10 @@ sense that given the fixed hash, the distribution <span
 class="math inline">\({\cal D}\)</span> (after the leakage) satisfies
 the DP-like property conditions specified in Lemma <a
 href="#cor:fixed_oracle_prob" data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a>.
-Roughly speaking, Lemma <a href="#cor:fixed_oracle_prob"
-data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a> shows
-that a bundle will be good with a high probability.</p>
+data-reference="cor:fixed_oracle_prob">1</a>. Roughly speaking, Lemma <a
+href="#cor:fixed_oracle_prob" data-reference-type="ref"
+data-reference="cor:fixed_oracle_prob">1</a> shows that a bundle will be
+good with a high probability.</p>
 <ol>
 <li><p>Process <strong>IsAGoodBundle</strong><span
 class="math inline">\((i, \boldsymbol{out}_{-i}, {\cal D}, A, I, {x^*},
@@ -16047,9 +16036,9 @@ class="math inline">\(\mathsf{FAIL}_{3,i}\)</span> and terminate. Let
 D}_{2,i})\)</span> and check if <span
 class="math inline">\(D_{T,r}\)</span> satisfies the conditions given in
 Lemma <a href="#cor:fixed_oracle_prob" data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a>.
-Output <span class="math inline">\(\mathsf{FAIL}_{4,i}\)</span> and
-terminate, if the above check fails.</p></li>
+data-reference="cor:fixed_oracle_prob">1</a>. Output <span
+class="math inline">\(\mathsf{FAIL}_{4,i}\)</span> and terminate, if the
+above check fails.</p></li>
 <li><p>Output SUCCESS.</p></li>
 </ol>
 <h4 data-number="8.3.5.8" id="failure-probability-mathsffail_1i."><span
@@ -16108,8 +16097,8 @@ we have <span class="math display">\[\begin{aligned}
 class="header-section-number">8.3.5.11</span> Failure probability <span
 class="math inline">\(\mathsf{FAIL}_{4,i}\)</span>.</h4>
 <p>By Lemma <a href="#cor:fixed_oracle_prob" data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a>, for
-all <span class="math inline">\(i \in [u]\)</span>, conditioned on <span
+data-reference="cor:fixed_oracle_prob">1</a>, for all <span
+class="math inline">\(i \in [u]\)</span>, conditioned on <span
 class="math inline">\(\mathsf{FAIL}_{1,i}\)</span>, <span
 class="math inline">\(\mathsf{FAIL}_{2,i}\)</span>, <span
 class="math inline">\(\mathsf{FAIL}_{3,i}\)</span> not occurring, let
@@ -16250,7 +16239,7 @@ conclude that the protocol satisfies the DDP security.</p>
 <h3 data-number="8.3.6" id="sec:fixed_oracle_prob"><span
 class="header-section-number">8.3.6</span> Proof of Lemma <a
 href="#cor:fixed_oracle_prob" data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a></h3>
+data-reference="cor:fixed_oracle_prob">1</a></h3>
 <p>When considering the probability of <span
 class="math inline">\(D_{T,r}({\cal D})\)</span> and <span
 class="math inline">\(I_{R&#39;, T, r}\)</span> over the choice of <span
@@ -16294,8 +16283,7 @@ E^{n&#39;_R}_{k_b,r} \right] \ge 1-(e^{\epsilon/3}-1)^{-2} \cdot
 </dl>
 </div>
 <p>Then, Lemma <a href="#cor:fixed_oracle_prob"
-data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a>
+data-reference-type="ref" data-reference="cor:fixed_oracle_prob">1</a>
 follows by taking a union bound over different cases of <span
 class="math inline">\(r \in [k_b]\)</span>.</p>
 <p>We also define <span class="math inline">\(\rho(R&#39;) :=
@@ -16400,13 +16388,13 @@ class="math inline">\(H_1\)</span>. We set the parameters for <span
 class="math inline">\(k_b, a\)</span> and <span
 class="math inline">\(b\)</span> as stated in Lemma <a
 href="#cor:fixed_oracle_prob" data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a>. Let
-<span class="math inline">\(R&#39;_i, R&#39;_j\)</span> be sets of nodes
-on the left of size <span class="math inline">\(n&#39;_R\)</span> such
-that with <span class="math inline">\(|R&#39;_i \cap R&#39;_j| =
-z\)</span>. Let <span class="math inline">\(\zeta = z
-\lg\lg\kappa\)</span>. Then for all <span class="math inline">\(a \leq r
-\leq b\)</span>, we have <span class="math display">\[\begin{aligned}
+data-reference="cor:fixed_oracle_prob">1</a>. Let <span
+class="math inline">\(R&#39;_i, R&#39;_j\)</span> be sets of nodes on
+the left of size <span class="math inline">\(n&#39;_R\)</span> such that
+with <span class="math inline">\(|R&#39;_i \cap R&#39;_j| = z\)</span>.
+Let <span class="math inline">\(\zeta = z \lg\lg\kappa\)</span>. Then
+for all <span class="math inline">\(a \leq r \leq b\)</span>, we have
+<span class="math display">\[\begin{aligned}
 \Pr_{H_2}[I_{R&#39;_i,r} \wedge I_{R&#39;_j, r}]
 = \mathop{\mathrm{\mathbb{E}}}_{H_2}[I_{R&#39;_i,r} \cdot I_{R&#39;_j,
 r}]
@@ -16477,9 +16465,9 @@ class="math display">\[\begin{aligned}
 <p>We set the parameters for <span class="math inline">\(H_1, k_b,
 a\)</span> and <span class="math inline">\(b\)</span> as stated in
 Lemma <a href="#cor:fixed_oracle_prob" data-reference-type="ref"
-data-reference="cor:fixed_oracle_prob">[cor:fixed_oracle_prob]</a>. Let
-<span class="math inline">\(\mathcal{D}\)</span> be a distribution with
-the geometric collision property. Then, we show that for every <span
+data-reference="cor:fixed_oracle_prob">1</a>. Let <span
+class="math inline">\(\mathcal{D}\)</span> be a distribution with the
+geometric collision property. Then, we show that for every <span
 class="math inline">\(a \leq r \leq b\)</span>, we have <span
 class="math display">\[\mathsf{Var}_{H_2} [D_r] \leq
 \frac{16 \lg^3(\kappa)}{\sqrt{n_R}} \left (E^{n&#39;_R}_{k_b, r} \right
@@ -17220,8 +17208,7 @@ class="math inline">\(m-t\)</span> calls for other items. The expected
 number of slots within <span class="math inline">\(x\)</span>’s item set
 filled by the first group is at most <span
 class="math inline">\(0.974876t\)</span>, from <a href="#lem:upperp"
-data-reference-type="ref+label"
-data-reference="lem:upperp">[lem:upperp]</a>.</p>
+data-reference-type="ref+label" data-reference="lem:upperp">3</a>.</p>
 <p>For the second group, these calls to on unrelated items are
 distributed uniformly at random among all table indices, and so their
 expected fraction within this item set is the same as their overall
@@ -17263,7 +17250,7 @@ earlier, we know that <span class="math inline">\(\mathbb{E}[\sum X_i] =
 class="math inline">\(\tau_t - \tau_k\)</span> is the expected number of
 extra slots filled by <span class="math inline">\(t-k\)</span> calls to
 , which from <a href="#lem:lowerp" data-reference-type="ref+label"
-data-reference="lem:lowerp">[lem:lowerp]</a> is at least <span
+data-reference="lem:lowerp">2</a> is at least <span
 class="math display">\[0.956414(t-k) =
 0.956414{}\cdot{}2.1{}\sqrt{\lambda t} \ge \sqrt{\tfrac{\lambda
 v}{2}},\]</span> where in the last step we used the upper bound on <span
@@ -17292,13 +17279,12 @@ class="math inline">\(1.0520553{}t\)</span> slots of <span
 class="math inline">\(x\)</span>’s item set filled in, where the latter
 constant comes from applying the upper bound on the tipping point from
 <a href="#lem:uppertau" data-reference-type="ref+label"
-data-reference="lem:uppertau">[lem:uppertau]</a>.</p>
+data-reference="lem:uppertau">4</a>.</p>
 <p>For this, we need a lower bound on the <em>expected</em> number of
 bits set after <span class="math inline">\(k\)</span> calls to on item
 <span class="math inline">\(x\)</span>; from <a href="#lem:lowerp"
-data-reference-type="ref+label"
-data-reference="lem:lowerp">[lem:lowerp]</a> this is at least <span
-class="math inline">\(0.956414{}k\)</span>.</p>
+data-reference-type="ref+label" data-reference="lem:lowerp">2</a> this
+is at least <span class="math inline">\(0.956414{}k\)</span>.</p>
 <p>Now we can apply the Hoeffding bound (<a href="#lem:hoeff"
 data-reference-type="ref+label" data-reference="lem:hoeff">90</a>), with
 <span class="math inline">\(\mu = 0.956414{}k\)</span> and <span
@@ -20237,30 +20223,101 @@ function topFunction() {
   }
 }
 </script>
+<script src="thesis-labels.js"></script>
 <script>
-// Readable cross-references in the HTML version.
-// pandoc writes LaTeX \cref/\Cref references as a bare number ("6") and
-// references to list items (protocol steps) as "[label]". Add the name that
-// cleveref prints in the PDF ("Section 6", "Protocol 3") and the step numbers.
+// Numbers in the HTML version, taken from the PDF build.
+// pandoc cannot number equations, numbers theorems, figures and tables
+// differently from the PDF, and writes \cref/\Cref references without their
+// name. thesis-labels.js (made by tools/make-label-map.py from the PDF build)
+// has each label's number and type; use it for references, equation tags,
+// theorem headers and captions. Labels missing from it keep pandoc's output.
 (function () {
-  var BOX_NAMES = {
+  var LABELS = window.THESIS_LABELS || {};
+  var TYPE_NAMES = {
+    equation: 'Equation', figure: 'Figure', table: 'Table',
+    section: 'Section', subsection: 'Section', subsubsection: 'Section', paragraph: 'Section',
+    theorem: 'Theorem', lemma: 'Lemma', corollary: 'Corollary', definition: 'Definition',
+    claim: 'Claim', remark: 'Remark', proposition: 'Proposition', observation: 'Observation',
+    fact: 'Fact', example: 'Example', algorithm: 'Algorithm',
+    protocolbox: 'Protocol', functionalitybox: 'Functionality', simulatorbox: 'Simulator'
+  };
+  var BOX_NAMES = {   // the HTML's numbered boxes (main.tex and boss/macros.tex)
     htmlAlgorithm: 'Algorithm', htmlProtocol: 'Protocol',
     htmlbossprotocol: 'Protocol', htmlbossfunctionality: 'Functionality',
-    htmlbosssimulator: 'Simulator', theorem: 'Theorem', lemma: 'Lemma',
-    definition: 'Definition', corollary: 'Corollary', claim: 'Claim'
+    htmlbosssimulator: 'Simulator'
   };
+  var THEOREMS = ['theorem', 'lemma', 'definition', 'corollary', 'claim', 'remark',
+                  'proposition', 'observation', 'fact', 'example', 'htmlrestatable'];
   var ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 
-  // "3" or "3b" for an item of a (possibly nested) numbered list
-  function stepNumber(li) {
+  // 1. Equations: the PDF number as a \tag, and a target for the links.
+  //    This script runs before MathJax typesets the page.
+  var maths = document.querySelectorAll('span.math.display');
+  for (var i = 0; i < maths.length; i++) {
+    var span = maths[i], tex = span.textContent, first = true;
+    var tagged = tex.replace(/\\label\{([^}]*)\}/g, function (all, label) {
+      var entry = LABELS[label];
+      if (!entry || entry[1] !== 'equation') return all;
+      if (!document.getElementById(label)) {
+        if (first) { span.id = label; }
+        else { var anchor = document.createElement('span'); anchor.id = label;
+               span.parentNode.insertBefore(anchor, span); }
+      }
+      first = false;
+      return '\\tag{' + entry[0] + '}';
+    });
+    if (tagged !== tex) span.textContent = tagged;
+  }
+
+  // 2. Theorem-like headers: the PDF number. Boxes without a label continue
+  //    from the last labelled box in the same chapter.
+  var chapter = null, count = 0;
+  var nodes = document.querySelectorAll('h1[data-number], div.' + THEOREMS.join(', div.'));
+  for (var k = 0; k < nodes.length; k++) {
+    var node = nodes[k];
+    if (node.tagName === 'H1') { chapter = node.getAttribute('data-number'); count = 0; continue; }
+    var strong = node.firstElementChild && node.firstElementChild.querySelector('strong');
+    var head = strong && strong.textContent.match(/^(.*?)\s+(\d+(?:\.\d+)*)$/);
+    if (!head || !chapter) continue;
+    var inner = node.firstElementChild.querySelector('span[data-label]');
+    var label = node.id || (inner && inner.id);
+    var entry = label && LABELS[label];
+    var num;
+    if (entry && /^\d+(\.\d+)+$/.test(entry[0])) {
+      num = entry[0];
+      var parts = num.split('.');
+      if (parts[0] === chapter) count = parseInt(parts[parts.length - 1], 10);
+    } else {
+      count += 1;
+      num = chapter + '.' + count;
+    }
+    var title = head[1];                       // restatable: the name from the PDF
+    if (node.classList.contains('htmlrestatable') && entry && TYPE_NAMES[entry[1]]) title = TYPE_NAMES[entry[1]];
+    strong.textContent = title + ' ' + num;
+  }
+
+  // 3. Figure and table captions: "Figure 11:", as in the PDF.
+  var figs = document.querySelectorAll('figure[id]');
+  for (var f = 0; f < figs.length; f++) {
+    var fe = LABELS[figs[f].id], cap = figs[f].querySelector('figcaption');
+    if (fe && fe[1] === 'figure' && cap) cap.insertAdjacentHTML('afterbegin', '<strong>Figure ' + fe[0] + ':</strong> ');
+  }
+  var tcaps = document.querySelectorAll('div[id] > table > caption');
+  for (var c = 0; c < tcaps.length; c++) {
+    var te = LABELS[tcaps[c].parentNode.parentNode.id];
+    if (te && te[1] === 'table') tcaps[c].insertAdjacentHTML('afterbegin', '<strong>Table ' + te[0] + ':</strong> ');
+  }
+
+  // 4. References: the PDF number, and the name cleveref prints.
+  function stepNumber(li) {                   // "3" or "3b" for a list item
     var parts = [];
     while (li) {
       var ol = li.parentElement;
       if (!ol || ol.tagName !== 'OL') break;
       var index = 0;
-      for (var c = ol.firstElementChild; c; c = c.nextElementSibling) {
-        if (c.tagName === 'LI') index++;
-        if (c === li) break;
+      for (var x = ol.firstElementChild; x; x = x.nextElementSibling) {
+        if (x.tagName === 'LI') index++;
+        if (x === li) break;
       }
       var n = index + parseInt(ol.getAttribute('start') || '1', 10) - 1;
       var type = ol.getAttribute('type');
@@ -20269,60 +20326,64 @@ function topFunction() {
     }
     return parts.join('');
   }
-
-  // [name, number] for a reference target, or null
+  function boxName(t) {
+    for (var b = 0; b < t.classList.length; b++) if (BOX_NAMES[t.classList[b]]) return BOX_NAMES[t.classList[b]];
+    return null;
+  }
+  // [name, number, type] for a label, or null
   function describe(id) {
-    var t = document.getElementById(id);
-    if (!t) return null;
-    if (/^H[1-6]$/.test(t.tagName)) return ['Section', t.getAttribute('data-number')];
-    if (t.tagName === 'SECTION') {
-      var h = t.querySelector('h1, h2, h3, h4, h5, h6');
-      return ['Section', h && h.getAttribute('data-number')];
+    var t = document.getElementById(id), entry = LABELS[id];
+    var name = t ? boxName(t) : null;
+    if (entry) {
+      if (entry[1] === 'enumi') return ['Step', entry[0], 'enumi'];
+      return [name || TYPE_NAMES[entry[1]] || null, entry[0], entry[1]];
     }
-    if (t.tagName === 'FIGURE') return ['Figure', null];
+    if (!t) return null;                       // no map entry: what the page shows
+    if (/^H[1-6]$/.test(t.tagName)) return ['Section', t.getAttribute('data-number'), 'section'];
+    if (t.tagName === 'FIGURE') return ['Figure', null, 'figure'];
     if (t.tagName === 'TABLE' || (t.firstElementChild && t.firstElementChild.tagName === 'TABLE'))
-      return ['Table', null];                    // pandoc wraps tables in a <div id=...>
-    if (t.closest('li')) return ['Step', stepNumber(t.closest('li'))];
-    for (var i = 0; i < t.classList.length; i++) {
-      var name = BOX_NAMES[t.classList[i]];
-      if (name) {
-        var s = t.querySelector('strong');
-        var m = s && s.textContent.match(/(\d+(?:\.\d+)*)\s*$/);
-        return [name, m ? m[1] : null];
-      }
+      return ['Table', null, 'table'];
+    if (t.closest('li')) return ['Step', stepNumber(t.closest('li')), 'enumi'];
+    if (name) {
+      var s = t.querySelector('strong'), m = s && s.textContent.match(/(\d+(?:\.\d+)*)\s*$/);
+      return [name, m ? m[1] : null, 'box'];
     }
     return null;
   }
-
-  function fix() {
-    var links = document.querySelectorAll('a[data-reference-type]');
-    for (var k = 0; k < links.length; k++) {
-      var a = links[k];
-      var type = a.getAttribute('data-reference-type');
-      var ids = (a.getAttribute('data-reference') || '').split(',');
-      var text = a.textContent;
-      if (ids.length > 1) {                      // \cref{a,b}: "Sections 7.1 and 7.3"
-        var d = ids.map(describe);
-        if (d.some(function (x) { return !x || !x[1]; })) continue;
-        if (!d.every(function (x) { return x[0] === d[0][0]; })) continue;
-        var nums = d.map(function (x) { return x[1]; });
-        a.textContent = d[0][0] + 's ' + (nums.length === 2 ? nums.join(' and ')
-          : nums.slice(0, -1).join(', ') + ', and ' + nums[nums.length - 1]);
-        a.setAttribute('href', '#' + ids[0]);
+  function show(d, linkType) {
+    var cleveref = linkType === 'ref+label' || linkType === 'ref+Label';
+    if (d[2] === 'equation') return linkType === 'eqref' ? '(' + d[1] + ')'
+                                   : cleveref ? 'Equation (' + d[1] + ')' : d[1];
+    return cleveref && d[0] && d[0] !== 'Step' ? d[0] + ' ' + d[1] : d[1];
+  }
+  var links = document.querySelectorAll('a[data-reference-type]');
+  for (var r = 0; r < links.length; r++) {
+    var a = links[r], linkType = a.getAttribute('data-reference-type');
+    var ids = (a.getAttribute('data-reference') || '').split(',');
+    var text;
+    if (ids.length > 1) {                      // \cref{a,b}: "Lemmas 6.2 and 6.4"
+      var ds = ids.map(describe);
+      if (ds.some(function (d) { return !d || !d[1]; })) continue;
+      if (!ds.every(function (d) { return d[0] === ds[0][0]; })) continue;
+      var nums = ds.map(function (d) { return d[2] === 'equation' ? '(' + d[1] + ')' : d[1]; });
+      var list = nums.length === 2 ? nums.join(' and ')
+               : nums.slice(0, -1).join(', ') + ', and ' + nums[nums.length - 1];
+      text = (ds[0][0] ? ds[0][0] + 's ' : '') + list;
+      a.setAttribute('href', '#' + ids[0]);
+    } else {
+      var d = describe(ids[0]);
+      if (!d || !d[1]) {                       // only add the name to pandoc's number
+        if (d && d[0] && (linkType === 'ref+label' || linkType === 'ref+Label')
+            && a.textContent.charAt(0) !== '[' && a.textContent.indexOf(d[0]) !== 0)
+          a.textContent = d[0] + ' ' + a.textContent;
         continue;
       }
-      var info = describe(ids[0]);
-      if (!info) continue;
-      if (text.charAt(0) === '[') {
-        if (info[0] === 'Step' && info[1]) a.textContent = info[1];   // "steps 3-10"
-      } else if ((type === 'ref+label' || type === 'ref+Label') && info[0] !== 'Step'
-                 && text.indexOf(info[0]) !== 0) {
-        a.textContent = info[0] + ' ' + text;                          // "Section 6"
-      }
+      text = show(d, linkType);
     }
+    a.textContent = text;
+    var before = a.previousSibling;            // "( 2)" -> "(2)"
+    if (before && before.nodeType === 3) before.textContent = before.textContent.replace(/\(\s+$/, '(');
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
-  else fix();
 })();
 </script>
 </body>
