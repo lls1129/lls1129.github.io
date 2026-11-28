@@ -20252,6 +20252,20 @@ function topFunction() {
 
   // 1. Equations: the PDF number as a \tag, and a target for the links.
   //    This script runs before MathJax typesets the page.
+  // pandoc writes \begin{align} as \begin{aligned}, where MathJax allows no
+  // \tag. When that block is the whole display, use align* instead: the same
+  // layout, and each tag stays on its own line, as in the PDF.
+  function allowTags(tex) {
+    var start = tex.match(/^\s*\\begin\{aligned\}/);
+    if (!start) return tex;
+    var re = /\\(begin|end)\{aligned\}/g, depth = 0, hit;
+    while ((hit = re.exec(tex))) {
+      depth += hit[1] === 'begin' ? 1 : -1;
+      if (depth === 0) break;
+    }
+    if (!hit || tex.slice(re.lastIndex).trim()) return tex;   // more after the block
+    return '\\begin{align*}' + tex.slice(start[0].length, hit.index) + '\\end{align*}';
+  }
   var maths = document.querySelectorAll('span.math.display');
   for (var i = 0; i < maths.length; i++) {
     var span = maths[i], tex = span.textContent, first = true;
@@ -20266,7 +20280,7 @@ function topFunction() {
       first = false;
       return '\\tag{' + entry[0] + '}';
     });
-    if (tagged !== tex) span.textContent = tagged;
+    if (tagged !== tex) span.textContent = allowTags(tagged);
   }
 
   // 2. Theorem-like headers: the PDF number. Boxes without a label continue
