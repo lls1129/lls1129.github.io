@@ -565,13 +565,14 @@ rline{Good}_{i-1}}}
 \providecommand{\htmlsplitfigure}{}   % HTML: start a new figure float here
 \newenvironment{fullwidthtabular}[1]{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1}}{\end{tabular*}}
 
-%%%%%%% Review colors, kept until a milestone.
+%%%%%%% Review colors: off since 2026-12-01 (the author's milestone).
 % \rvnew{...}   text written during the thesis integration (blue)
 % \rvadapt{...} original text recomposed or reworded for a move or merge (orange)
-% Change \showeditstrue to \showeditsfalse to print everything in black.
+% Change \showeditsfalse to \showeditstrue to see the colors again, or build a
+% colored copy with tools/build-local.sh --colors (src/ stays as it is).
 \ifdefined\pandoc\else
   \newif\ifshowedits
-  \showeditstrue
+  \showeditsfalse
   \ifshowedits
     \DeclareRobustCommand{\rvnew}[1]{{\color{blue}#1}}
     \DeclareRobustCommand{\rvadapt}[1]{{\color{orange!85!black}#1}}
