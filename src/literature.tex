@@ -60,7 +60,7 @@ Property-preserving hash (PPH) compresses large inputs into short digests enabli
 
 % --- DIRECTION 2 ---
 \rvadapt{\subsection[Accountability in End-to-End Encrypted Messaging\texorpdfstring{\newline}{ }(FACTS and BoSS)]{Accountability in End-to-End Encrypted Messaging (FACTS and BoSS)}}
-Our second direction shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems. \rvnew{FACTS (\Cref{sec:facts-chapter}) reveals the originator of a viral, widely complained-about message, and BoSS (\Cref{sec:boss}) reveals the users who repeatedly spread such messages.}
+Our second direction shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems. \rvnew{FACTS (\Cref{sec:facts-chapter}) aims to track the originator of a viral, widely complained-about message, and BoSS (\Cref{sec:boss}) aims to track superspreaders, users who repeatedly spread unwanted content.}
 
 \paragraph{Message Franking.}
 The prevailing approach for reporting malicious messages is \emph{message franking}~\cite{C:DGRW18, C:TGLMR19, C:GruLuRis17}. This technique allows a recipient to cryptographically prove the identity of the sender. However, message franking is limited to identifying the \emph{immediate} sender and cannot trace the original source in a forwarding chain. Furthermore, it does not provide threshold guarantees to prevent unmasking users based on a single complaint. \rvnew{Extensions support anonymous communication networks~\cite{C:TGLMR19,USENIX:Eskandarian24,NDSS:GrePieEsk25}, but still reveal the sender after a single report.
