@@ -66,7 +66,7 @@ More formally, we define three ideal functionalities to capture flavors of min-h
 % \dnote{I think this is key. Only our first (and not very exciting) result is about protocols, and even that result we cannot even describe what we achieve without defining a noisy-min hash functionality. Our other results have nothing to do with protocols and we don't want reviewers to think that they do. The other results are simply concerned with what privacy remains after the output of FminH or FprivH is released.}
 
 \paragraph{Differentially-private and secure computation of min-hash.}
-To build a protocol for differentially-private min-hash we observe that the min-hash count has low global sensitivity.  This allows us to define a functionality $\Pbasenoisy$, parameterized by $(\epsilon, \delta)$ which adds (properly-tuned) Laplace noise to the output of the min-hash (See Figure~\ref{prot:noisy} for details.)  We then prove the following theorem about this functionality.
+To build a protocol for differentially-private min-hash we observe that the min-hash count has low global sensitivity.  This allows us to define a functionality $\Pbasenoisy$, parameterized by $(\epsilon, \delta)$ which adds (properly-tuned) Laplace noise to the output of the min-hash (See Protocol~\ref{prot:noisy} for details.)  We then prove the following theorem about this functionality.
 
 \begin{theorem}[Informal]
     $\Pbasenoisy$ is $(\ee, \dd)$-DP against an adversary corrupting either party.
@@ -90,7 +90,7 @@ We ask whether any privacy for an individual can be salvaged in this case.
 Somewhat surprisingly, we show that  under certain 
 conditions on the inputs to $\Pbase$ or $\PC$, the error of the min-hash approximation itself is sufficient to achieve (variants of) differential privacy--meaning that the presence of an individual element in one of the two input sets cannot be inferred given the output of $\Pbase$ or $\PC$.  Essentially, the error of the sketch acts as noise to protect the privacy of the inputs.
 % The reason that the min-hash protocol may be able to provide any privacy is that it inherently is an approximation algorithm and as such produces an answer with some error rather than the exact Jaccard index. 
-Similar observations that sketching algorithms inherently preserve privacy under certain input restrictions have previously been shown for the Johnson-Lindenstrauss sketch~\cite{FOCS:BBDS12}, the LogLog sketch~\cite{choi2020differentially,smith2020flajolet}, and other sketches~\cite{wang2022differentially}.  
+Similar observations that sketching algorithms inherently preserve privacy under certain input restrictions have previously been shown for the Johnson-Lindenstrauss sketch~\cite{FOCS:BBDS12}, the LogLog sketch~\cite{PoPETS:CDKY20,smith2020flajolet}, and other sketches~\cite{wang2022differentially}.  
 
 %To get an initial understanding of the inherent privacy of the min-hash protocol, 
 We first consider the simpler case of the privacy of an individual once the output of $\PC$ has been released.

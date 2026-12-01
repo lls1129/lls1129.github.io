@@ -1,12 +1,12 @@
 \subsection{Related Works}
 %\subsubsection{Differential private and MPC}
-\paragraph{Differential privacy (DP).} Differential privacy protects the privacy of individuals by limiting an adversary's ability to learn information about an individual input from the output of a computation~\cite{dwork2006differential,dwork2006calibrating}. 
+\paragraph{Differential privacy (DP).} Differential privacy protects the privacy of individuals by limiting an adversary's ability to learn information about an individual input from the output of a computation~\cite{dwork2006differential,TCC:DMNS06}. 
 % %
 % \iffalse
 % In particular, a differentially private mechanism guarantees that the output of the mechanism on a dataset containing a private input is (almost) the same as the output of the mechanism if the private input was not included. 
 % % 
 % \fi
-For a good overview of differential privacy and many of the algorithms to achieve it, both in the standard curator setting and in distributed settings, we refer the reader to the book by Dwork and Roth~\cite{dwork2014algorithmic}.
+For a good overview of differential privacy and many of the algorithms to achieve it, both in the standard curator setting and in distributed settings, we refer the reader to the book by Dwork and Roth~\cite{DR14}.
 
 % A large body of works have developed differentially private algorithms ~\cite{dwork2014algorithmic} for a variety of computations. Most of these works focused on the standard setting with a trusted curator who has access to all users’ data and aims to respond in a differentially private manner.  
 
@@ -24,7 +24,7 @@ For a good overview of differential privacy and many of the algorithms to achiev
 Another direction of work has considered how to use DP to reduce the cost of secure computation, especially when we aim for DP-style guarantees from the final output.
 %In the setting of distributed computing, differential privacy has been studied to relax security for better asymptotic and concrete efficiency.
 % ~\cite{BNO08,CCS:HMFS17,CCS:MazGor18,SODA:CCMS19,PETS:GroRinRos19,Usenix:MLRG20}.  
-~\cite{BNO08} first proposed such optimization for the problem of secure summation. ~\cite{CCS:HMFS17} and ~\cite{PETS:GroRinRos19} applied the differential privacy relaxation to improve efficiency of set-intersection protocols. ~\cite{CCS:MazGor18}, and ~\cite{Usenix:MLRG20} consider graph-parallel computations and design more efficient solutions with differential private leakages. ~\cite{SODA:CCMS19} consider classic tasks like sorting, merging, and range-query data structures with differential privacy relaxation. %\anote{I don't think this next paper fits here, but if I remove it it changes the bibliography we submitted}
+~\cite{C:BeiNisOmr08} first proposed such optimization for the problem of secure summation. ~\cite{CCS:HMFS17} and ~\cite{PETS:GroRinRos19} applied the differential privacy relaxation to improve efficiency of set-intersection protocols. ~\cite{CCS:MazGor18}, and ~\cite{Usenix:MLRG20} consider graph-parallel computations and design more efficient solutions with differential private leakages. ~\cite{SODA:CCMS19} consider classic tasks like sorting, merging, and range-query data structures with differential privacy relaxation. %\anote{I don't think this next paper fits here, but if I remove it it changes the bibliography we submitted}
 ~\cite{ACNS:GKLX22} consider multiparty shuffle that allows a differentially private leakage and shows that it suffices to achieve end-to-end differential privacy in the shuffle model of DP.
 
 \paragraph{Private sketching.}
@@ -34,7 +34,7 @@ behind sketching algorithms is to generate a compact summary data structure that
 allows for efficient storage, merging, and processing.  
 
 Some recent
-works~\cite{FOCS:BBDS12,choi2020differentially,smith2020flajolet,wang2022differentially,ICML:HehTinCor23,dickens2022order,li2019privacy,pagh2022improved,mir2011pan,melis2015efficient,bassily2015local,bassily2017practical,huang2021frequency,zhao2022differentially}
+works~\cite{FOCS:BBDS12,PoPETS:CDKY20,smith2020flajolet,wang2022differentially,ICML:HehTinCor23,dickens2022order,li2019privacy,pagh2022improved,mir2011pan,NDSS:MelDanDec16,bassily2015local,bassily2017practical,huang2021frequency,zhao2022differentially}
 have additionally observed that sketches can often also aid in achieving privacy as the inherent loss of information in the sketch can essentially make the sketch itself be differentially private or to only require a little additional noise. 
 
 A line of research pertinent to our work involves constructing private
@@ -53,7 +53,7 @@ intersection and union of sets.
 % attacks~\cite{gadotti2019signal}. 
 
 \paragraph{Secure approximation.}
-Secure approximation studies what functions can be securely approximated without revealing anything beyond the true output~\cite{ICALP:FIMNSW01,STOC:HKKN01}.  
+Secure approximation studies what functions can be securely approximated without revealing anything beyond the true output~\cite{ATA:FIMNSW06,STOC:HKKN01}.  
 While this notion is quite different from that of differentially private approximation that we consider here, we note that our FHE-based protocol described in Section~\ref{sec:curator} additionally achieves this.
 
 \paragraph{Adversarially robust property-preserving

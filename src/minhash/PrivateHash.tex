@@ -10,7 +10,7 @@ shown symmetrically.
 
 We show how changing the input sets from $B$ to
 $\Bp$ affects the final count. Let $\xs$ be the $(n_B+1)$-th element of
-$\Bp$.  Consider iteration $j$ of Step 2 in Figure~\ref{prot:pb}. Since
+$\Bp$.  Consider iteration $j$ of Step 2 in Protocol~\ref{prot:pb}. Since
 we model each hash function $h_j$ as a random oracle, $(y^B_{1, j},
 \ldots, y^B_{n_B+1, j})$ will be uniformly distributed.
 %
@@ -44,7 +44,7 @@ with $k = \Omega(\secparam)$, we have $\sigma(\delta = \negl(\secparam), k, n =
 \Theta(k^2)) = O(\lg\lg k)$. 
  
 \subsubsection{Noisy Min-Hash}
-We consider a variant $\Pbasenoisy$ of $\Pbase$ described in Figure~\ref{prot:noisy}. 
+We consider a variant $\Pbasenoisy$ of $\Pbase$ described in Protocol~\ref{prot:noisy}. 
 
 \protocol{Noisy Min-Hash Functionality $\Pbasenoisy$}{Noisy Min-Hash Functionality}{prot:noisy}{!tbh}{
 % \mbox{}\\
@@ -78,14 +78,14 @@ Output $({\mathsf{pre}}, \coins_A, \round(c + \zeta^B))$ to $P_1$ and $({\sf pre
 \begin{proof}
 Based on the definition, $\sens(\cdot)$ works as the upperbound on the
 sensitivity with probability $1-\delta/2$. For the honest party's noise (i.e., $\zeta_A$ or $\zeta_B$), truncation takes place with probability at most $\delta/2$. Therefore, using the standard Laplace
-mechanism~\cite[Theorem 3.6]{dwork2014algorithmic}, and since DP is preserved even with post-processing, $\Pbasenoisy$ provides
+mechanism~\cite[Theorem 3.6]{DR14}, and since DP is preserved even with post-processing, $\Pbasenoisy$ provides
 $(\ee, \dd)$-DP. 
 \end{proof} 
 
 
 \paragraph{A two party protocol $\PPH$ securely realizing $\Pbasenoisy$}. 
 We construct a two party protocol that securely realizes functionality
-$\Pbasenoisy$. The protocol takes advantage of an ideal functionality $\F_{\psica}$ of private set intersection cardinality (PSI-CA)~\cite{DGT12} that computes the exact cardinality of the intersection of the two input sets, as described in Figure~\ref{func:psica}. 
+$\Pbasenoisy$. The protocol takes advantage of an ideal functionality $\F_{\psica}$ of private set intersection cardinality (PSI-CA)~\cite{DGT12} that computes the exact cardinality of the intersection of the two input sets, as described in Protocol~\ref{func:psica}. 
 
 \protocol{Functionality of Private Set Intersection Cardinality $\F_{\psica}$}{Functionality $\F_{\psica}$}{func:psica}{!tbh}{
 
@@ -101,7 +101,7 @@ of a set, the protocol uses unary encoding, which introduces some inefficiency.
 However, as the tail probability of Laplace noise decreases exponentially, the
 unary encoding length can be bounded with a small value, and the protocol's
 overall efficiency is still maintained. Detailed steps of the protocol are
-provided in Figure~\ref{pro:ph}.
+provided in Protocol~\ref{pro:ph}.
 
 It is worth noting that the above task could also be implemented using a generic
 two-party computation (2PC) protocol. However, ~\cite{DGT12}
@@ -110,7 +110,7 @@ input sizes (using the start-to-finish comparison including the 2PC preprocessin
 present protocol $\PPH$ using the PSI-CA functionality.
 
 We will prove below that protocol $\PPH$ securely realizes $\Pbasenoisy$. It implies that protocol $\PPH$ is also $(\ee,
-\dd)$-computational-DP~\cite{SCRS17}. The main benefit of the protocol is that the hash
+\dd)$-computational-DP~\cite{TALG:SCRS17}. The main benefit of the protocol is that the hash
 computations can be computed locally and the communication complexity of the
 protocol is {\em sub-linear in $n_A$ and $n_B$} even when the protocol implementing $\F_{\psica}$ has a linear communication complexity. 
 
@@ -155,7 +155,7 @@ x^A_{n_A})$ and $B = (x^B_1, \ldots, x^B_{n_B})$. \\
 }
 
 \begin{proposition}
-Protocol $\PPH^{\mathcal{O}}$ described in Figure~\ref{pro:ph} securely realizes $\Pbasenoisy$ in the semi-honest model. 
+Protocol $\PPH^{\mathcal{O}}$ described in Protocol~\ref{pro:ph} securely realizes $\Pbasenoisy$ in the semi-honest model. 
 \end{proposition}
 \begin{proof} 
 First note that the protocol will correctly compute $c_A = \round(c + \zeta^B)$ and $c_B = \round(c + \zeta^A$) as in $\Pbasenoisy$. 
@@ -168,7 +168,7 @@ For privacy, when $P_1$ is corrupted, the only message to simulate is $c_A$, the
 %===============================================================================================
 
 \subsection{Noiseless Protocol in the Private Hash Setting} \label{sec:curator}
-In Figure~\ref{prot:cu}, we describe the min-hash protocol $\PC$ in the private
+In Protocol~\ref{prot:cu}, we describe the min-hash protocol $\PC$ in the private
 hash setting. We show that if $J(A, B)$ is a constant, there exist parameter
 regimes where $\PC$ without noise satisfies differential privacy. Our
 observation is that the final count $c$ follows a binomial distribution in the

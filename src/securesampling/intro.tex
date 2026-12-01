@@ -123,7 +123,7 @@ non-trivial.  In fact, even relying on FHE, it is not immediately clear how to c
 \w_2\|^2_2$ with sublinear communication. 
 
 Surprisingly, our $L_2$ sampling protocol runs in constant
-rounds and with $\tilde O(1)$  communication\footnote{Throughout the paper, we will describe the round and communication complexities using the asymptotic notation only based on $n$. That is, all other parameters (e.g., security parameter) independent on $n$ will be suppressed in the asymptotic expressions.}. Interestingly, it does not require us to compute  $\|\w_1 +
+rounds and with $\tilde O(1)$  communication\footnote{Throughout this chapter, we will describe the round and communication complexities using the asymptotic notation only based on $n$. That is, all other parameters (e.g., security parameter) independent on $n$ will be suppressed in the asymptotic expressions.}. Interestingly, it does not require us to compute  $\|\w_1 +
 \w_2\|^2_2$. To achieve this, we developed a
 novel technique called ``corrective sampling'', which we overview in the
 next subsection. 
@@ -520,7 +520,7 @@ sublinear communication.
 However, when replacing an exact computation of a function $f(\vec{w}_1, \vec{w}_2)$ with an approximation $\tilde{f}(\vec{w}_1, \vec{w}_2; r)$,
 one needs to be careful that \emph{more} information
 is not leaked by the output. Specifically,
-Feigenbaum et al.~\cite{ICALP:FIMNSW01,ATA:FIMNSW06} introduced the notion of secure multiparty computation of approximations
+Feigenbaum et al.~\cite{ATA:FIMNSW06} introduced the notion of secure multiparty computation of approximations
 and, loosely speaking, their security definition says that the approximate computation is secure if its output can be simulated from the exactly correct output. 
 While our result falls slightly short of that definition,
 we are still able to give a rigorous guarantee on the amount of additional information
@@ -636,7 +636,7 @@ case that $\langle \vec{w}_1, \vec{w}_2 \rangle \in \omega(\log n/n)$.
 
 \subsubsection{Related Work}
 \paragraph{Sampling from streaming data.}
-Many prior papers (e.g.~\cite{cormode2019p,ganguly2007counting,jowhari2011tight,MW10,woodruff2016distributed}) have studied the problem of sampling data from a data stream.  In this setting the goal is to achieve $L_p$ sampling for arbitrary $p$ without having to process or store all the streaming data, thus requiring sublinear computation.  These works generally operate in the one-party setting and do not consider privacy.  
+Many prior papers (e.g.~\cite{cormode2019p,ganguly2007counting,JST11,MW10,woodruff2016distributed}) have studied the problem of sampling data from a data stream.  In this setting the goal is to achieve $L_p$ sampling for arbitrary $p$ without having to process or store all the streaming data, thus requiring sublinear computation.  These works generally operate in the one-party setting and do not consider privacy.  
 
 % \paragraph{$l_p$ Sampling} In a $l_p$ sampling, given $n$ entries with non-zero frequency vector $\vec{w}$, it returns a sampled index $i$, where $\Pr[\mbox{sample } i] $ is proportional to $p_{th}$ power of its frequency, which is $w_i^p$. ~\cite{cormode2019p,ganguly2007counting,jowhari2011tight,MW10,woodruff2016distributed} Their works focus on an approximate $l_p$ sampler on data streams or massive datasets with sublinear or constant pass of data streams, while optimizing the space and time usage. 
 

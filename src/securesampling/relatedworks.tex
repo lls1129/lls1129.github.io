@@ -1,7 +1,7 @@
 
 \subsection{Related Work}
 \paragraph{Sampling from streaming data.}
-Many prior papers (e.g.~\cite{cormode2019p,ganguly2007counting,jowhari2011tight,MW10,woodruff2016distributed}) have studied the problem of sampling data from a data stream.  In this setting the goal is to achieve $L_p$ sampling for arbitrary $p$ without having to process or store all the streaming data, thus requiring sublinear computation.  These works generally operate in the one-party setting and do not consider privacy.  
+Many prior papers (e.g.~\cite{cormode2019p,ganguly2007counting,JST11,MW10,woodruff2016distributed}) have studied the problem of sampling data from a data stream.  In this setting the goal is to achieve $L_p$ sampling for arbitrary $p$ without having to process or store all the streaming data, thus requiring sublinear computation.  These works generally operate in the one-party setting and do not consider privacy.  
 
 % \paragraph{$l_p$ Sampling} In a $l_p$ sampling, given $n$ entries with non-zero frequency vector $\vec{w}$, it returns a sampled index $i$, where $\Pr[\mbox{sample } i] $ is proportional to $p_{th}$ power of its frequency, which is $w_i^p$. ~\cite{cormode2019p,ganguly2007counting,jowhari2011tight,MW10,woodruff2016distributed} Their works focus on an approximate $l_p$ sampler on data streams or massive datasets with sublinear or constant pass of data streams, while optimizing the space and time usage. 
 

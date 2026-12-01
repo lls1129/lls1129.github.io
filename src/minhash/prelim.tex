@@ -10,7 +10,7 @@ that the probability of any two different items having a hash collision is
 negligible. 
 
 \paragraph{Notation.} 
-Let $\U$ denote the universe of input elements. In this paper, we will consider two input sets $A,B \subseteq \U$.  
+Let $\U$ denote the universe of input elements. In this chapter, we will consider two input sets $A,B \subseteq \U$.  
 Let $n_A = |A|, n_B = |B|$.  Let $I = A \cap B$, $n_{I} = |I|$. 
 We will also let $B_{+x^*} = B \cup \{x^*\}$.
 
@@ -20,7 +20,7 @@ For a hash function $h$ and a set $A$, we let $h(A) := \{h(a): a \in A\}.$
 Let $\Bino(m,p)$ be the binomial distribution with $m$ trials and each
 trial having success probability $p$. 
 
-\paragraph{Basic min-hash functionality.} We describe the basic min-hash functionality in Figure~\ref{prot:pb}. In this work, we will consider several variants and consider privacy implications. 
+\paragraph{Basic min-hash functionality.} We describe the basic min-hash functionality in Protocol~\ref{prot:pb}. In this work, we will consider several variants and consider privacy implications. 
 
 \protocol{The Basic Min-Hash Functionality $\Pbase$}{The Basic Min-Hash Functionality}{prot:pb}{!tbh}{
 The functionality is parameterized with a random oracle $\OOO$. \medskip
@@ -97,7 +97,7 @@ Given any function $f:\mathbb{N}^{|\XXX|} \to \mathbb{R}^k$, the Laplace mechani
 noise drawn from Laplace distribution; that is, given an input database $X$,
 the mechanism outputs $f(X) + (Y_1, \ldots , Y_k),$ where $Y_i$ are i.i.d.
 random variables drawn from $Lap(\Delta f/\ee)$. It is known that the Laplace
-mechanism achieves $(\ee, 0)$-differential privacy~\cite[Theorem 3.6]{dwork2014algorithmic}. 
+mechanism achieves $(\ee, 0)$-differential privacy~\cite[Theorem 3.6]{DR14}. 
 
 
 \paragraph{Distributional differential privacy (DDP).} 
