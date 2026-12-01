@@ -92,7 +92,7 @@ of length $L$ such that
 For a fixed set $Z \subseteq R$, in a min-hash graph, 
 we say that a set of iterations in the $i$th bundle $K_{\theta, i}$ is available
 with respect to $Z$ if there are no edges from $Z$ to that set. In other words, no elements in $Z$ contribute to the final count reduction for any of those iterations. In this
-sense, those iterations are is still available for the count reduction by the other elements than those in
+sense, those iterations are still available for the count reduction by the other elements than those in
 $Z$. 
 More formally, consider a graph $G \from {\bf MinhashG}_{H_1}(A, I, \xs, H_2)$ and letting $G = (\XXX, \YYY, \EEE)$, we define 
 \[ \Avail_G(K_{\theta,i}, Z) := \{ j \in K_{\theta, i}:  \forall z \in Z: (z, j) \not \in  \EEE)\}.  \]
@@ -113,7 +113,7 @@ shows that a bundle will be good with a high probability. %
     If $\DDD_{1,i}$ has min-entropy
     less than $n_R \lg(\ell) - L - 2\kappa$ then output $\mathsf{FAIL}_{1,i}$ and terminate. 
     \item 
-    Check if if there is a leakage function $f_G(R)$ which leaks $V = \{j_1,
+    Check if there is a leakage function $f_G(R)$ which leaks $V = \{j_1,
     \ldots, j_{n'_R} \}$ and $T = \Avail_G(K_{\theta,i}, R \setminus R')$ such
     that there exists a distribution with the Geometric Collision Property over
     sets $R' = \{x_j \in R : j \in V\}$. If there is no such distribution,
@@ -155,7 +155,7 @@ the min-entropy of $\DDD | \vec{out}_{-i}$ is at least $n_R\lg \ell - L -
     
 \paragraph{Failure probability $\mathsf{FAIL}_{2,i}$.} 
 \begin{lemma} \label{lem:fail2}
-The experiment outptus $\mathsf{FAIL}_{2,i}$ with a negligible probability. 
+The experiment outputs $\mathsf{FAIL}_{2,i}$ with a negligible probability. 
 \end{lemma}
 We give the proof later in Section~\ref{sec:tradeoff}.
 
@@ -507,7 +507,7 @@ z k/n'_R} } \right) \cdot \left(E^{n'_R}_r\right)^2  \\
 &\quad \quad \le \sum_{z=1}^{n'_R} \left(\frac{1}{\sqrt{n_R}}\right)^z \cdot 
 \left(  8^{\zeta+1} \right) \cdot \left(E^{n'_R}_r\right)^2  \\
 \end{align*}
-The first inequality holds because if $R'_i$ are $R'_j$ are disjoint, then $I_{R'_i,r}$ and $I_{R'_j, r}$ are independent over the choice of $H_2$, and the relevant terms are canceled out. The second inequality is due to the geometric collision property of $\DDD$ and Lemma~\ref{lem:dependency}. The third inequality holds with $\epsilon\leq 3$ since $\theta < 1/10$ and $k_b$ is much smaller than $n'_R$. 
+The first inequality holds because if $R'_i$ and $R'_j$ are disjoint, then $I_{R'_i,r}$ and $I_{R'_j, r}$ are independent over the choice of $H_2$, and the relevant terms are canceled out. The second inequality is due to the geometric collision property of $\DDD$ and Lemma~\ref{lem:dependency}. The third inequality holds with $\epsilon\leq 3$ since $\theta < 1/10$ and $k_b$ is much smaller than $n'_R$. 
 %
 Therefore, we have $\mathsf{Var}_{H_2}[D_r] \le 
 8 \cdot \left(E^{n'_R}_r\right)^2 \cdot \sum_{z=1}^{n'_R} \left(
@@ -658,7 +658,7 @@ $\forall y \in Im(f(\cdot)) \setminus \{\bot\}, \forall r \mbox{ s.t. } f(r) = y
 
 
 The first equality is due to $y_{< i}$ being a deterministic function of $r_{< i}$, $y_{\geq i}$.
-Similarly, the nominator of the final fraction is due to $y_{i}$ being a deterministic function of $r_{\leq i}$, $y_{>i}$. Moreover, 
+Similarly, the numerator of the final fraction is due to $y_{i}$ being a deterministic function of $r_{\leq i}$, $y_{>i}$. Moreover, 
  $y_{i,2}$ (i.e., $\true$) can be deterministically computed from $y_{i,1}$(i.e., $\round(\sur^1_i(r))$), $r_{<i}, y_{>i}$. Therefore, the above is equal to
 \begin{equation}\label{eq:sp1_sp2}
     \frac{\Pr[r_i \land r_{<i} \land y_{> i} ]}{\Pr[y_{i,1}  \mid r_{<i} \land y_{>i}]  \Pr[r_{<i} \land y_{>i} ]} = \frac{\Pr[r_i \mid r_{<i} \land y_{>i} ]}{\Pr[y_{1,i} \mid r_{<i} \land y_{>i} ]} =\frac{2^{-\sur^1_i(r)}}{2^{-\sur^2_i(r)}} \leq \frac{2^\delta}{n^{1.5}}.

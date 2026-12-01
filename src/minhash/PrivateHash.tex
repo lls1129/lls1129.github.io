@@ -39,7 +39,7 @@ $$\sens(\delta, k, n_B) := \arg\min_s ~~\{s: \Pr_{h_1, \ldots, h_k}[|S_x| \ge s]
 
 \begin{proof} The result immediately follows from Lemma~\ref{lem:bin}.  \qedhere \end{proof}
 %
-According to the above lemma, Asymptotically,
+According to the above lemma, asymptotically,
 with $k = \Omega(\secparam)$, we have $\sigma(\delta = \negl(\secparam), k, n =
 \Theta(k^2)) = O(\lg\lg k)$. 
  
@@ -55,7 +55,7 @@ Run $\Pbase$ and let $(\mathsf{pre},c)$ be the output from $\Pbase$.
 
 \item Sample $\zeta^A$ and $\zeta^B$ from Laplace distributions $Lap(\frac{\sens(\delta/2,k, n_A)}{\epsilon})$ 
 and $Lap(\frac{\sens(\delta/2,k, n_B)}{\epsilon})$ respectively. 
-Let $\coins_A$ and $\coins_B$ the random coins that the functionality used to
+Let $\coins_A$ and $\coins_B$ be the random coins that the functionality used to
 sample them. 
 
 \item 
@@ -138,7 +138,7 @@ x^A_{n_A})$ and $B = (x^B_1, \ldots, x^B_{n_B})$. \\
     
     Let $Z^B$ be a $2\ell_B$-bit vector representing the unary encoding of $\round(\zeta^B+\ell_B)$. That is, the first $\round(\zeta^B+\ell_B)$ bits are 1's and the remaining bits are 0's.  We let $Z^B_j$ denote the $j$th bit of $Z^B$. 
 
-    \item $P_1$ and $P_2$ invokes $\F_{\psica}$ with the following inputs: 
+    \item $P_1$ and $P_2$ invoke $\F_{\psica}$ with the following inputs: 
 
         \begin{itemize}
             \item $P_1$'s input: $\{ (i, u_i^A) : i \in [k]\} \cup \{(j+k, 1) : j \in[2\ell_B]\}$

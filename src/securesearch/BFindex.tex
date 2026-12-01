@@ -61,7 +61,7 @@ computed using the following equation of BF false positive ratio:
 $$ \Big(1 - e^{-\frac{\eta s}{c}} \Big)^\eta \le \frac 1 n,$$ 
 
 Setting $c = \eta s \cdot n^{\frac 1 \eta}$ will satisfy the
-equation. This can be verified by using an equality $1 - e^{-x} \le x$
+equation. This can be verified by using an inequality $1 - e^{-x} \le x$
 for $x \in [0,1]$; that is, $1 - e^{-\frac{\eta s}{c}} \le \frac{\eta
 s}{c} = 1/n^{1/\eta}.$
 
@@ -101,7 +101,7 @@ Before presenting the formal protocol for this construction we convey our idea t
 Denote $$I^k = \left \{ \Big \lceil \frac i {2^k} \Big \rceil : i \in
 I \right \}.$$
 
-Intuitively, an element $i$ in $I^k$ can be thought of a range of length
+Intuitively, an element $i$ in $I^k$ can be thought of as a range of length
 $2^k$ covering $[(i-1)\cdot 2^{k}+1, i\cdot2^k]$. We have:
 \BI
 \item $I^4 = \{1\}.$

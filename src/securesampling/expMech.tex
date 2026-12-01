@@ -316,7 +316,7 @@ protocol $\Pi_{\mathsf{EM}}$ is
 $(2\epsilon,\negl(\secparam))$-DP.
 \end{theorem}
 
-It is easy to see that this protocol runs an enough number of product
+It is easy to see that this protocol runs a sufficient number of product
 samplings in parallel so that it does not output $\mathsf{abort}$,
 except with negligible probability  (see Section~\ref{sec:const}).
 Therefore, for the proof, we assume that the protocol does not output
@@ -347,7 +347,7 @@ We first consider where $P_1$ is corrupted by the adversary $A$.
 Let $\view_A(D)$ be the view of the protocol to $A$ (consisting of input, output and transcript)
 in the $\{\F_{2PC}, \F_\oslone \}$-hybrid model.
 In the $j$-th invocation of $\F_\oslone$,
-the outputs $\{i_{1,1}^j,
+the outputs $(\{i_{1,1}^j,
 i_{2,1}^j\}_j, i)$ sent to $A$ by the ideal functionality are uniformly
 distributed and independent of $D$.
 Thus, WLOG, we assume that 
@@ -366,7 +366,7 @@ For all neighboring database $D$ and $D'$, and for all $\eta$ and $i$, we have:
 && = e^{2\e} \Pr[\view^{\mathsf{trans}}_A(D') = \eta, \view^{\mathsf{out}}_A(D') = i],
 \end{eqnarray*}
 
-The first inequality holds form the DP of protocol $\dIP$, and the
+The first inequality holds from the DP of protocol $\dIP$, and the
 second inequality holds from the DP of the exponential mechanism.
 
 The case when $P_2$ is corrupted can be proved similarly. 

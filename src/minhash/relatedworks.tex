@@ -62,8 +62,8 @@ Property-preserving hash (PPH) functions allow compressing large input $x$ into 
 
 Both of these approaches are similar to our work in that they also study the consequences of making the choice of hash (or sketch) known to the adversary.  However, these works focus on robustness to adversarial inputs, while we instead focus on the privacy of the output when the adversary additionally sees the hash functions.  
 
-\paragraph{Differentially private min-hash} DP min-hash aims to make min-hash approximation differentially private by adopting standard DP mechanisms such as adding DP noises to the output to hide individual items in the input sets. 
-In particular, ~\cite{ sisap:AumBouSch20} achieves local DP (LDP) min-hash by either adding Laplacian noise, or using generalized randomized response to perturb the minhash vectors. 
+\paragraph{Differentially private min-hash.} DP min-hash aims to make min-hash approximation differentially private by adopting standard DP mechanisms such as adding DP noises to the output to hide individual items in the input sets. 
+In particular, ~\cite{ sisap:AumBouSch20} achieves local DP (LDP) min-hash by either adding Laplacian noise, or using generalized randomized response to perturb the min-hash vectors. 
 Other than this, there are also other earlier efforts. For example, ~\cite{conc:YWRLLQ19} attempts to use a flawed exponential mechanism to achieve DP. This leads to a faulty claim of $\eps$-DP, as pointed out in~\cite{ sisap:AumBouSch20}. ~\cite{arxiv:YLLHQ17} correctly applies exponential mechanism. However, this results in a large amount of noise being added to the results.\anote{I don't want to claim there is a bug.}
 
 % However, they falsely claim that only applying this mechanism to a random subset of iterations can improve the privacy and utility tradeoff. 

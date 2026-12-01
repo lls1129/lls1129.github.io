@@ -22,7 +22,7 @@ they may collude with others and attempt to go over the total per-epoch limit of
 $n$ complaints; or they may simply attempt a denial-of-service attack to prevent
 other complaints from being issued.
 
-An simple solution to these problems is to apply a limit $\ll u$ on the maximum
+A simple solution to these problems is to apply a limit $\ll u$ on the maximum
 number of complaints per user per epoch.  This is easy for the server to apply,
 since users are authenticated during the \complain{} protocol. More nuanced limits
 based on a user's reputation or longevity on the platform could also be applied.
@@ -30,7 +30,7 @@ based on a user's reputation or longevity on the platform could also be applied.
 Users with a small ``quota'' of allowed complaints per epoch could even be encouraged
 to participate initially in the complaint process by forwarding questionable content
 to a trusted reputable user on the system, who would then presumably apply their
-own judgment and possible issue a complaint in turn. This idea is aligned with
+own judgment and possibly issue a complaint in turn. This idea is aligned with
 many existing content moderation settings on (unencrypted) social media platforms.
 
 \paragraph{Handling epoch rollover.}  As described, the FACTS system resets all counters at the end of a single epoch.  However, this may mean that if a ``fake news'' message is first detected towards the end of an epoch, the complaints for this message may get split between the current and next epochs and thus fail to trigger an audit in either epoch.
@@ -51,7 +51,7 @@ chosen epoch length.
 
 One possible solution for a large-scale platform facing this issue would be to
 allow multiple local complaint servers, each with their
-own CCBF table $T$, to independently operate and accumulate complaints per messages.
+own CCBF table $T$, to independently operate and accumulate complaints per message.
 This makes sense, as most targeted misinformation content is local to a given country
 or region, and it would still be possible for each regional server to share audited
 message information with others in order to prevent spread of viral false content
@@ -66,9 +66,9 @@ From a protocol standpoint, we can imagine a separate Server and Auditor: the fo
 is semi-honest, handles the encrypted messaging system and maintains the public
 CCBF table $T$. The Auditor is fully honest and non-colluding,
 but computationally limited; intuitively, the third-party Auditor should only
-be involved once a messaged has passed the desired threshold of complaints.
+be involved once a message has passed the desired threshold of complaints.
 
-The FACTS system supports this option easily with the need for any additional
+The FACTS system supports this option easily without the need for any additional
 cryptographic setup during origination. Because the CCBF table $T$ is globally shared
 among all users as well as the Auditor, any complaining user who computes
 $\TestCount{}$ on their own to see that the probabilistic threshold has been surpassed,
@@ -77,7 +77,7 @@ Being fully honest, the Auditor may hold a copy of the decryption key from origi
 and use this to determine what kind of action may be necessary (such as suspending
 the originating user's account, flagging the message, etc.).
 
-While it doesn't appear idea imposes any additional interesting challenges from a cryptographic
+While it doesn't appear this idea imposes any additional interesting challenges from a cryptographic
 standpoint, it could be useful for some kinds of messaging platforms.
 
 \paragraph{Hiding message metadata.}

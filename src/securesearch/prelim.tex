@@ -34,7 +34,7 @@ multiplication). For example, $\lbra c \lket := \lbra a \lket + \lbra b
 $i$ and retrieve the $i$th record from one (or more) untrusted server(s)
 while hiding the index value $i$~\cite{JACM:CKGS98}.  
 
-Assume that each of the $k$ server has $n$ records $D = (d_1, \ldots, d_n)$
+Assume that each of the $k$ servers has $n$ records $D = (d_1, \ldots, d_n)$
 where all items $d_i$ have equal length. A single-round $k$-server PIR
 protocol consists of the following algorithms:
 \BI
@@ -45,7 +45,7 @@ are executed by the client with input index $i$ and randomness $r$.
 \item The reconstruction algorithm $R(i, r, (a_1, \ldots, a_k)) \to d_i$. 
 \EI
 The communication complexity of a PIR protocol is defined by the sum of
-the all query lengths and answer lengths, i.e.,  
+all the query lengths and answer lengths, i.e.,  
 $$\sum_{j \in [k]} |q_j| + |a_j|.$$
 
 A PIR protocol is correct if for any $D = (d_1, \ldots, d_n)$ with $|d_1| =
@@ -62,7 +62,7 @@ A PIR protocol is private if for any $j \in [k]$, for any $i_0, i_1 \in
 \subsubsection{Bloom Filter}
 A Bloom filter~\cite{bloom70spacetime} is a well-known space-efficient
 data structure that allows a user to insert arbitrary keywords and later
-to check whether a certain keyword in the filter. 
+to check whether a certain keyword is in the filter. 
 
 \paragraph{$\sf BF.Init()$.}
 The filter $B$ is essentially an $\ell$-bit vector, where $\ell$ is a
@@ -122,7 +122,7 @@ As before, the filter is also associated with a set of $\eta$ different
 hash functions  $\HHH = \{ h_q: \zo^* \to [\ell] \}_{q=1}^\eta$.
 However, now the filter $B$ is not an $\ell$-bit vector but a vector
 where each element is in $[s \eta]$ (i.e., $B \in
-[s\eta]^\ell$)~\footnote{We can reduce $s \eta$ further to $\Theta( \eta \cdot
+[s\eta]^\ell$)\footnote{We can reduce $s \eta$ further to $\Theta( \eta \cdot
 (s/\ell) \cdot \log (s/\ell))$ using a Chernoff bound to bound the number of collisions contributing to the sum, but we will use $s\eta$ for
 the sake of simplicity of presentation.}.
 Therefore, the number of bits to encode $B$ is now blown up by

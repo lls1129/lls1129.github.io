@@ -112,12 +112,12 @@ Now we can proceed to the proofs of the main theorems on the accuracy of the CCB
     of the theorem.
     
     The variables $X_i$ are not independent, but
-    they are \emph{negatively correlated}, meaning that the whenever one slot is filled,
+    they are \emph{negatively correlated}, meaning that whenever one slot is filled,
     it only decreases the likelihood that another is filled; intuitively, this is
     because there are now fewer chances to fill the other slot.
     Therefore we can apply the Hoeffding bound in this direction
     (\cref{lem:hoeff}) to say that
-    \[Pr\left(\sum X_i \ge \tau_k + \sqrt{\tfrac{\lambda v}{2}}\right)
+    \[\Pr\left(\sum X_i \ge \tau_k + \sqrt{\tfrac{\lambda v}{2}}\right)
     \le \exp(-\lambda),\]
     as required.
 \end{proof}

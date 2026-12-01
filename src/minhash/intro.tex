@@ -66,7 +66,7 @@ More formally, we define three ideal functionalities to capture flavors of min-h
 % \dnote{I think this is key. Only our first (and not very exciting) result is about protocols, and even that result we cannot even describe what we achieve without defining a noisy-min hash functionality. Our other results have nothing to do with protocols and we don't want reviewers to think that they do. The other results are simply concerned with what privacy remains after the output of FminH or FprivH is released.}
 
 \paragraph{Differentially-private and secure computation of min-hash.}
-To build a protocol for differentially-private min-hash we observe that the min-hash count has low global sensitivity.  This allows us to define a functionality $\Pbasenoisy$, parameterized by $(\epsilon, \delta)$ which adds (properly-tuned) Laplace noise to the output of the min hash (See Figure~\ref{prot:noisy} for details.)  We then prove the following theorem about this functionality.
+To build a protocol for differentially-private min-hash we observe that the min-hash count has low global sensitivity.  This allows us to define a functionality $\Pbasenoisy$, parameterized by $(\epsilon, \delta)$ which adds (properly-tuned) Laplace noise to the output of the min-hash (See Figure~\ref{prot:noisy} for details.)  We then prove the following theorem about this functionality.
 
 \begin{theorem}[Informal]
     $\Pbasenoisy$ is $(\ee, \dd)$-DP against an adversary corrupting either party.

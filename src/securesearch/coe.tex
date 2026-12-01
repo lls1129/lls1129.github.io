@@ -2,7 +2,7 @@
 As our main building block, we introduce a new tool we call Compressed Oblivious Encoding.  A compressed oblivious encoding takes as input a large, but sparse, vector and compresses it to a much smaller encoding from which the non-zero entries of the original vector can be recovered.  What makes this encoding \emph{oblivious} is that the encoding procedure is oblivious to the original data; in fact, in our constructions the original data will all be encrypted.  An efficient encoding must satisfy the following two performance requirements: 1) The size of the encoding must be sublinear in the size of the original array, and 2) constructing the encoding should be computationally cheap. Our constructions only use (homomorphic) addition and multiplication by constant (i.e. plaintext values).
 
 
-A related notion is that of compaction over encrypted data~\cite{eprint:BlaAgu11,EC:AKLNPS20} which aims to put all non-zero entries of a vector to the front of the encoding.  Our encoding can be viewed as a form of noisy compaction where, in addition to keeping all the non-zero entries, it allows a small number zero entries to be mixed in with the result.  Thus, a compressed encoding trades some inaccuracy in the output for much cheaper construction costs.
+A related notion is that of compaction over encrypted data~\cite{eprint:BlaAgu11,EC:AKLNPS20} which aims to put all non-zero entries of a vector to the front of the encoding.  Our encoding can be viewed as a form of noisy compaction where, in addition to keeping all the non-zero entries, it allows a small number of zero entries to be mixed in with the result.  Thus, a compressed encoding trades some inaccuracy in the output for much cheaper construction costs.
 %\anote{Should we keep the above paragraph comparing encoding to compaction?}\dov{I like it.}
 
 We define two variants of compressed oblivious encodings, one that encodes the indices of non-zero entries and one that encodes the actual entries themselves.
@@ -14,7 +14,7 @@ A compressed oblivious index encoding (COIE) encodes the indices or locations of
 
   \BI 
   \item $n$: Input size -- The dimension of the input vector $v$.
-  \item $s$: Sparsity -- Bound on the number on non-zero entries in $v$.
+  \item $s$: Sparsity -- Bound on the number of non-zero entries in $v$.
   %\item $D$: The domain of each element of an input vector $v$. 
   \item $c$: Compactness -- The dimension of the output encoding.
   \item $f_p$: False positives -- The upperbound on the number of false

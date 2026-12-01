@@ -59,13 +59,13 @@ x^A_{n_A})$ and $B = (x^B_1, \ldots, x^B_{n_B})$.
 
 \paragraph{Differential privacy.} The definitions of $(\ee,\dd)$-differential privacy are given below. 
 
-\begin{definition} [$(\ee,\dd)$-indistinguishablity] 
+\begin{definition} [$(\ee,\dd)$-indistinguishability] 
     Two random variables $X$ and $Y$ are $(\ee,\dd)$-indistinguishable (denoted as $X \aed Y$) if, for all events $S$, we have
         $$\Pr[X \in S] \leq e^\ee \cdot \Pr[Y \in S] + \dd, ~~
         \Pr[Y \in S] \leq e^\ee \cdot \Pr[X \in S] + \dd.$$
 \end{definition}
 
-\begin{definition} [Computational $(\ee,\dd)$-indistinguishablity] 
+\begin{definition} [Computational $(\ee,\dd)$-indistinguishability] 
     Two random variables $X$ and $Y$ are computationally $(\ee,\dd)$-indistinguishable (denoted as $X \caed Y$) if, for any polynomial time adversary $\A$, it holds 
         \[\Pr[\A(X) = 1] \leq e^\ee \cdot \Pr[\A(Y) = 1] + \dd, ~~
         \Pr[\A(Y) = 1] \leq e^\ee \cdot \Pr[\A(X) = 1] + \dd.\]
@@ -120,7 +120,7 @@ Given a two-party functionality $\F$ with parties $P_1$ and $P_2$, let $\view_{P
 \begin{definition}[DP and DDP of a two-party functionality]
 A two party functionality $\F$ is (computationally) \textbf{$(\ee,\dd)$-DP}
 against an adversary corrupting $P_1$, if for every $(A, B)$ and every $x^* \in
-\U$, it holds that $\view^\F_{P_1}(A, B)$ is (compuatationally)
+\U$, it holds that $\view^\F_{P_1}(A, B)$ is (computationally)
 $(\ee,\dd)$-indistinguishable from $\view^\F_{P_1}(A, \Bp)$.
 
 

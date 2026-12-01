@@ -39,7 +39,7 @@ aborts (without executing the PIR) if the actual number of false
 positives exceeds this, but this only happens with probability
 negligible in the security parameter, which we set $\secparam = 40$.
 
-\item We set the number of hash function $\eta=2$ for each Bloom filter, so
+\item We set the number of hash functions $\eta=2$ for each Bloom filter, so
   each BF has size $\ell = 2s \cdot \sqrt{2s}$. (If $2s < s + 2f_p$, we set
   $\ell = 2s \cdot \sqrt{s + 2f_p}$). 
 \EI
@@ -150,7 +150,7 @@ Figure~\ref{fig:ct_s} shows the performance of our protocols as a
 function of the result set size $s$ while $n$ is fixed to $10,000$.
 Here, again the performance is dominated by the encoding step, but the
 relative costs have changed.  Due to the need to compute more power
-sums, the PS-COIE protocol performs worse than BS-COIE and BFS-CODE when
+sums, the PS-COIE protocol performs worse than BF-COIE and BFS-CODE when
 $s$ becomes moderately large.  %Additionally, we can see that the
 %client's cost of decoding in BFS-CODE grows linearly with the number of
 %records to retrieve.  
@@ -188,7 +188,7 @@ BF\mbox{-}COIE}) = {\sf MT}({\sf BF\mbox{-}COIE})
   + {\sf FT}({\sf BF\mbox{-}COIE})$$
 \EI
 
-Although the implementation (nor the algorithm) of the matching step of
+Although the implementation (or the algorithm) of the matching step of
 LEAF protocol is not available in~\cite{CCS:WYXZ20}, we expect that it
 holds 
 ${\sf MT}({\sf LEAF}) \approx {\sf MT}({\sf BF\mbox{-}COIE})$. 
@@ -235,7 +235,7 @@ To explain this table, we first need to explain how we determined the costs of L
 \BI
 \item {\it LEAF+.}
 Since LEAF+ fetches each data item and the corresponding index one by
-one, LEAF+ needs to 16 rounds of communication to retrieve 16 data
+one, LEAF+ needs 16 rounds of communication to retrieve 16 data
 items. Worse yet, LEAF+ requires the client to send the index of the
 previous match (requiring $\lg{n}$ bits) in his next query to ensure
 correctness.  Finally, LEAF+ uses bitwise encryption requiring a
@@ -273,7 +273,7 @@ We now describe an optimization to significantly reduce the
 communication of our protocols at the cost of slightly increased server
 computation.  SEAL allows thousands of encrypted values to be packed
 together into a single ciphertext.  This allows us to pack the
-ciphertexts in all of our protocols into just one a single ciphertext to
+ciphertexts in all of our protocols into just a single ciphertext to
 be sent from the server to the client.  However, this does require the
 server to do some additional computation to pack the ciphertexts prior
 to sending them.  We experimentally measured this packing, and it requires

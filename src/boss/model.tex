@@ -237,14 +237,14 @@ The main role of this functionality is to produce and verify \emph{message label
 message label recipients.
 
 Our design of $\Ftrack$ outputs message labels to the environment $\Z$
-rather sending them directly to the recipient.
+rather than sending them directly to the recipient.
 So the $\createedge$ protocol corresponds to sending or forwarding a message,
 and $\checkedge$ corresponds to receiving a message.
 
 This design choice actually makes realizing
 $\Ftrack$ \emph{more} challenging, as the full message labels --- even for honest parties --- are
 exposed and subject to inspection and tampering by the adversary. The advantage is that
-it allows us combine multiple labels (for multiple $\Ftrack$ instances) and send them alongside
+it allows us to combine multiple labels (for multiple $\Ftrack$ instances) and send them alongside
 the message, regardless of any leakage in the underlying messaging system.
 
 That is, by outputting message labels to the environment,

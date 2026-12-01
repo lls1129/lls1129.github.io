@@ -3,7 +3,7 @@
 We implement secure search protocols by using compressed oblivious
 encoding schemes. We begin by defining a relaxed notion of correctness
 that allows for false positives, as is needed in some of our
-constructions.  we then define security of secure search.
+constructions.  We then define security of secure search.
 
 \subsubsection{$(\ell, f_p)$-Relaxed Secure Search} 
 
@@ -139,7 +139,7 @@ $b=1$ are (1) the encrypted query $\lbra q^b \lket$ (2) the set of
 indexes $\mathcal{S}'_b$ (but not the number) requested during the PIR
 step.  
 
-We also note that the experiment only aborts when the number of received false positives $e$ is greater than the bound $f_p$, which only happened with probability $\negl(\secparam)$ for a statistical security parameter $\secparam$.  Thus, we ignore this possibility in the following.  
+We also note that the experiment only aborts when the number of received false positives $e$ is greater than the bound $f_p$, which only happens with probability $\negl(\secparam)$ for a statistical security parameter $\secparam$.  Thus, we ignore this possibility in the following.  
 
 We can now proceed via a standard hybrid argument: 
 \BI
@@ -227,7 +227,7 @@ requires no further homomorphic multiplications.
 
 \paragraph{On volume attacks.}
 In our secure search schemes, the client sends the number $s$ of matching
-records to the server so that the server can create an oblivious compress
+records to the server so that the server can create an oblivious compressed
 encoding. 
 %
 One recent line of works has developed attacks using volume leakage (e.g.,

@@ -78,7 +78,7 @@ At the beginning of every epoch, the moderators $\mods_0$, $\mods_1$ use secure 
 
 In order to be able to issue complaints about messages sent in an epoch, each client $c$ must register with the moderators.  
 To do so, $c$ generates a signature key pair $(\spk_c,\ssk_c)$ and asks the moderators to produce a signature $\sspk{c}$ on $\spk_c$ 
-used to authenticate his signature verification key and a second signature $\sauth{c}$ on the tuple $(c,\spk_c)$ used to tie his identity to the verification key.  Client $c$ additionally generates a key pair $(\epk_c,\esk_c)$ for a public key encryption schemes, and then registers the public keys together with the moderators' signature with $\Fkr$.  Details are provided in Protocol~\ref{boss:prot:register} in \Cref{boss:app:modinit-clientregister}.
+used to authenticate his signature verification key and a second signature $\sauth{c}$ on the tuple $(c,\spk_c)$ used to tie his identity to the verification key.  Client $c$ additionally generates a key pair $(\epk_c,\esk_c)$ for a public key encryption scheme, and then registers the public keys together with the moderators' signature with $\Fkr$.  Details are provided in Protocol~\ref{boss:prot:register} in \Cref{boss:app:modinit-clientregister}.
 
 
 
@@ -202,7 +202,7 @@ The key cryptographic element of message labels (and reports, as we will
 see later) is a \emph{tag}. A single tag contains the information used
 to recover a single forwarder's identity within a chain of forwards, as
 well as cryptographic protections to protect against leakage or
-tampering, and to ensure this tag can only be reused or spliced into a
+tampering, and to ensure this tag cannot be reused or spliced into a
 different chain.
 
 The full tag structure is shown in \cref{boss:fig:recursive-single-tag}.

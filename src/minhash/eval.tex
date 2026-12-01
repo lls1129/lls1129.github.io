@@ -121,7 +121,7 @@ is consistently smaller than both SFM and GRR for a reasonable range of
 communication costs, which corresponds to the usage of $k \in [100, 500]$ hashes for our noisy min-hash protocol. 
 Specifically, as we increase the number of hash functions, both our protocol and SFM achieve increased accuracy, due to larger sketch sizes that better represent the input sets. On the other hand, while GRR performs well with smaller communication, adding more communication becomes counter productive. This is because each additional bit in their protocol corresponds to an extra hash function output, which increases the noise needed to achieve the same privacy guarantee. Finally, both GRR and our protocol exhibit spikes in the accuracy trends, corresponding to crossover points where a significant amount of additional noise is required to keep $\delta$ from getting above $2^{-40}$. 
 
-In concluding remarks, it is noteworthy that both SFM and GRR protocol discloses
+In concluding remarks, it is noteworthy that both SFM and GRR protocols disclose
 the entire noisy sketch, revealing collective information about the party's
 input set. We note that differential privacy does not prohibit revealing
 collective information about the inputs; rather, it mandates that individual

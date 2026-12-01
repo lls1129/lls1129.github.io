@@ -1,7 +1,7 @@
 \subsection{Product Sampling in Constant Rounds}\label{sec:rounds}
 
 \paragraph{Achieving constant rounds through parallel repetition.}
-In Sections~\ref{sec:prod}, we showed a sublinear communication protocol
+In Section~\ref{sec:prod}, we showed a sublinear communication protocol
 for product sampling when $\langle \vec{{w}_1},
 {\vec{w}_2} \rangle$ is sufficiently large.  Moreover, this
 protocol provably leaked no more information than the inner product.
@@ -68,7 +68,7 @@ of the two vectors is approximated as follows:
 
 \BEN
 \item[] \hspace{-2em} ${\sf approxIP}(\vec{w}_1, \vec{w}_2)$: 
-	~~~ $\rhd$ $\vec{w}_1$ and $\vec{w}_1$ are $n$ dimensional vectors. 
+	~~~ $\rhd$ $\vec{w}_1$ and $\vec{w}_2$ are $n$ dimensional vectors. 
 \item Choose $k \times n$ matrix $\vec{M}$ such that each entry $M_{i,j}$ is chosen from an
 independent Gaussian distribution of mean $0$ and variance $1$.
 
@@ -121,7 +121,7 @@ threshold FHE (e.g., ~\cite{popets:MTBH21}).
 
 
 
-\paragraph{Inputs:} Parties $P_1$ and $P_2$ has inputs $\vec{w}_1$ and $\vec{w}_2$
+\paragraph{Inputs:} Parties $P_1$ and $P_2$ have inputs $\vec{w}_1$ and $\vec{w}_2$
 respectively. 
 
 \medskip
@@ -129,7 +129,7 @@ respectively.
 The protocol proceeds as follows:
 \BEN
     \item Parties set up a threshold FHE scheme.  \item They securely
-    sample $k \times n$ matrix $\vec M$ described in the above with in
+    sample $k \times n$ matrix $\vec M$ described in the above within
     the threshold FHE. In particular, they jointly generate an encrypted
     random seed $\llbracket s \rrbracket$. Using this randomness, parties
     homomorphically evaluates $\llbracket PRG(s) \rrbracket$, where $PRG$ is a
@@ -192,7 +192,7 @@ In summary, by running $\frac {(1+\eps) \cdot \omega(\log \secparam)
 }{\tilde p}$ instances in parallel, we achieve constant round protocols
 for product sampling  with negligible failure probability. The final
 protocol should perform extra steps to hide from which trial the output
-comes from, and these changes can made in a straightforward way.
+comes from, and these changes can be made in a straightforward way.
 
 
 
