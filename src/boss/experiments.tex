@@ -139,7 +139,7 @@ Over 5G, sending a message with its label takes $50.2$\,ms on the MacBook M1 aga
 To check whether the model captures the overhead of our implementation, we also measure delivery times over an emulated network: a sender thread and a receiver thread joined by a kernel TCP socket, with a relay between them that holds every message for the path latency plus its transfer time. A delivery runs from the start of the sender's computation to the end of the recipient's checks; we take the
 median of 40 per path. The model, which is the computation plus the modeled sending time, plus the recipient's $0.59$\,ms for a send, agrees with the measured deliveries to within $0.2$--$0.5$\,ms over 5G and $0.4$--$2.9$\,ms over 4G LTE. The 4G LTE profile is measured in a separate session. The measured overhead of a forwarded message over the baseline is $1.12\times$ ($+5.5$\,ms) on 5G and $1.10\times$ ($+6.1$\,ms) on 4G LTE.
 
-\subsection{Additional Experimental Results}
+\subsection{Additional experimental results}
 \label{boss:app:experiments}
 
 This \rvadapt{section} collects additional results that are described in \Cref{boss:sec:experiments}. For the servers, \Cref{boss:tab:e2e} gives the online time, the data sent

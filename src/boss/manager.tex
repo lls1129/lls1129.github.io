@@ -13,10 +13,10 @@ is fairly straightforward:
     relevant $\Ftrack$ instance.
 \item For $\originate$ and $\forward$, the $\Pisys$ protocol calls
     $\createedge$ for each $\Ftrack$ instance specified in the $\tsids$ list,
-    then constructs a payload containing the original contents, each $\tsid$a
-    and corresponding $\labeltext$, and transmists that as a single message to
+    then constructs a payload containing the original contents, each $\tsid$
+    and corresponding $\labeltext$, and transmits that as a single message to
     the recipient via $\Fmsg$.
-\item For $\recv$, the $\Pisys$ protocol first uses $\Fmsg$ to retreive a payload
+\item For $\recv$, the $\Pisys$ protocol first uses $\Fmsg$ to retrieve a payload
     for the recipient, and if this fetches a contents along with $\tsids$ and
     $\labeltext$s, $\Pisys$ uses the respective $\Ftrack$ instances to check each $\labeltext$,
     simply discarding the invalid ones.
@@ -35,7 +35,7 @@ instructions as the ideal functionality above.
 
 \subsubsection{$\Pisys$ protocol}\label{boss:sec:pisys}
 
-The full procol $\Pisys$ for the top-level $\Fsys$ functionality
+The full protocol $\Pisys$ for the top-level $\Fsys$ functionality
 is in \cref{boss:fig:fmanager1}.
 
 \begin{protocolbox}{Messaging and Moderation Manager $\Pisys$}{boss:fig:fmanager1}
