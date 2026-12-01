@@ -1,21 +1,35 @@
-
-\section{\rvnew{BoSS: Identifying Superspreaders of Unwanted Content}}
+\section{\rvnew{BoSS: Threshold-Based Superspreader Identification}}
 \label{sec:boss}
 
 \rvnew{This chapter is based on joint work with Arkady Yerukhimovich, Daniel S.\ Roche, and Mayank Varia, ``The Bane of Super Spreaders (BoSS): Identifying Patterns of Unwanted Content in End-to-End Encrypted Messaging.''
 
 \paragraph{Relation to FACTS.}
-FACTS (\Cref{sec:facts-chapter}) reveals the \emph{originator} of a message once that message receives roughly a threshold number of complaints.
-This chapter turns from the originator to the \emph{superspreaders}, that is, the accounts that repeatedly send or forward content that their (immediate or downstream) recipients complain about, and reveals them while revealing nothing about any account below the threshold.
-Unlike FACTS, which uses a single server and an approximate counting structure (the CCBF), BoSS uses two non-colluding servers, called \emph{moderators} in this chapter, and computes exact complaint tallies inside a maliciously secure two-party computation.
-Exact tallies also make small thresholds practical ($t = 10$ in our experiments), which FACTS leaves to future work (\Cref{sec:facts-limitations}).
+FACTS (\Cref{sec:facts-chapter}) enables the identification of the originator of a message once the message has received approximately a threshold number of complaints. In this chapter, we explore a complementary accountability functionality that identifies \emph{superspreaders}, namely, users who repeatedly send or forward content that their immediate or downstream recipients complain about.
+
+While FACTS maintains a complaint tally for each message, BoSS maintains a tally for each user across different reported messages, taking into account the forwarding relationships and avoiding duplicate counting of the same forwarding edge. Moreover, unlike FACTS, which reveals both the contents and the originator of an audited message, BoSS identifies users whose tallies reach the specified threshold without revealing the contents of the reported messages or the actual tallies.
+
+The differences in the desired functionalities also motivate different approaches to the design of the two systems. While FACTS relies on a single semi-honest server and uses a collaborative counting Bloom filter (CCBF) to enforce approximate thresholds, BoSS relies on two non-colluding servers, referred to as \emph{moderators} in this chapter, and uses maliciously secure two-party computation to enforce exact thresholds. The latter approach also allows us to efficiently support relatively small thresholds ($t = 10$ in our experiments), which was left as a direction for future work in FACTS (\Cref{sec:facts-limitations}).
+
 
 \paragraph{Terminology.}
-We keep the terminology of FACTS where the two chapters overlap.
-A user \emph{complains} about a message, and a user is revealed once the complaints attributed to them reach the threshold $t$.
-In BoSS a complaint is carried by a cryptographic object that we call a \emph{report} (created by the $\createreport$ command); as a noun, ``report'' always refers to this object.
-A \emph{tag} in this chapter is one encrypted entry in the forwarding history attached to a message (\Cref{boss:sub:message-structure}); it is unrelated to the message tag of FACTS.
-Both systems run in epochs. In FACTS, each complaint updates the counting structure as it arrives, and a message can be audited as soon as its count passes the threshold; in BoSS, the complaints of an epoch are tallied together at its end.}
+Throughout this chapter, we use terminology consistent with FACTS where applicable. In both systems, a user may issue a complaint about a message they have received. In BoSS, a complaint is submitted to the moderators in the form of a cryptographic object referred to as a \emph{report}, which is generated using the $\createreport$ command.
+
+The notion of a \emph{tag} differs between the two systems. While a tag in FACTS is associated with a message and its originator, a tag in BoSS encodes information associated with an individual step in the forwarding history of a message (\Cref{boss:sub:message-structure}).
+
+Both systems operate in epochs but process complaints differently. In FACTS, the counting structure is updated as complaints are submitted, allowing an audit to be triggered once the approximate complaint threshold is reached. In BoSS, reports are collected throughout an epoch and processed together by the moderators at the end of the epoch.}
+
+% \paragraph{Relation to FACTS.}
+% FACTS (\Cref{sec:facts-chapter}) reveals the \emph{originator} of a message once that message receives roughly a threshold number of complaints.
+% This chapter turns from the originator to the \emph{supersharers}, that is, the accounts that repeatedly send or forward content that their (immediate or downstream) recipients complain about, and reveals them while revealing nothing about any account below the threshold.
+% Unlike FACTS, which uses a single server and an approximate counting structure (the CCBF), BoSS uses two non-colluding servers, called \emph{moderators} in this chapter, and computes exact complaint tallies inside a maliciously secure two-party computation.
+% Exact tallies also make small thresholds practical ($t = 10$ in our experiments), which FACTS leaves to future work (\Cref{sec:facts-limitations}).
+
+% \paragraph{Terminology.}
+% We keep the terminology of FACTS where the two chapters overlap.
+% A user \emph{complains} about a message, and a user is revealed once the complaints attributed to them reach the threshold $t$.
+% In BoSS a complaint is carried by a cryptographic object that we call a \emph{report} (created by the $\createreport$ command); as a noun, ``report'' always refers to this object.
+% A \emph{tag} in this chapter is one encrypted entry in the forwarding history attached to a message (\Cref{boss:sub:message-structure}); it is unrelated to the message tag of FACTS.
+% Both systems run in epochs. In FACTS, each complaint updates the counting structure as it arrives, and a message can be audited as soon as its count passes the threshold; in BoSS, the complaints of an epoch are tallied together at its end.}
 
 \input{boss/intro}
 \input{boss/related}
