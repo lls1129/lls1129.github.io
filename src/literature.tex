@@ -1,11 +1,11 @@
 \section{Literature Review}
 \label{sec:literature}
 
-This section surveys existing literature relevant to the two primary lines of work. First, we discuss the foundational cryptographic primitives and protocols for \textbf{Secure Search, Secure Sampling, and Privacy-Preserving Set Similarity}. \rvadapt{Second, we review the literature relevant to our application to accountability in end-to-end encrypted messaging, \textbf{FACTS} and \textbf{BoSS}.}
+This chapter surveys existing literature relevant to the two primary directions. First, we discuss the foundational cryptographic primitives and protocols for \textbf{Secure Search, Secure Sampling, and Privacy-Preserving Set Similarity}. \rvadapt{Second, we review the literature relevant to our application to accountability in end-to-end encrypted messaging, \textbf{FACTS} and \textbf{BoSS}.}
 
-% --- LINE OF WORK 1 ---
+% --- DIRECTION 1 ---
 \subsection{Secure Search, Sampling, and Similarity}
-This line of work focuses on optimizing privacy-preserving protocols for retrieving and analyzing data. We divide the literature into three interconnected domains: secure search, secure sampling, and set similarity.
+This direction focuses on optimizing privacy-preserving protocols for retrieving and analyzing data. We divide the literature into three interconnected domains: secure search, secure sampling, and set similarity.
 
 \paragraph{Differential privacy (DP).}
 Differential privacy limits what an adversary can learn about any individual input from the output of a computation~\cite{dwork2006differential,TCC:DMNS06}. For an overview of DP and standard mechanisms in both the curator setting and distributed settings, we refer the reader to the book by Dwork and Roth~\cite{DR14}. DP will appear repeatedly in our discussion, both as an explicit privacy goal and as a tool for trading accuracy for improved efficiency.
@@ -58,9 +58,9 @@ Secure approximation studies what functions can be securely approximated without
 \paragraph{Robust sketching and property-preserving hashing.}
 Property-preserving hash (PPH) compresses large inputs into short digests enabling computation of a property from the digests alone, and adversarially robust PPH further requires correctness even when inputs are adaptively chosen after the hash is fixed~\cite{itcs:BoyLavVai19,EC:FleSim21,EC:FleLarSim22,C:HLTW22}. Related work on robust sketching similarly studies sketches that remain accurate under adaptive inputs~\cite{ITCS:ACSS23,JACM:BJWY22}. These works focus on robustness to adversarial inputs, whereas our focus is on privacy when the adversary additionally sees the hash functions or sketch randomness.
 
-% --- LINE OF WORK 2 ---
+% --- DIRECTION 2 ---
 \rvadapt{\subsection[Accountability in End-to-End Encrypted Messaging\texorpdfstring{\newline}{ }(FACTS and BoSS)]{Accountability in End-to-End Encrypted Messaging (FACTS and BoSS)}}
-Our second line of work shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems. \rvnew{FACTS (\Cref{sec:facts-chapter}) reveals the originator of a viral, widely complained-about message, and BoSS (\Cref{sec:boss}) reveals the users who repeatedly spread such messages.}
+Our second direction shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems. \rvnew{FACTS (\Cref{sec:facts-chapter}) reveals the originator of a viral, widely complained-about message, and BoSS (\Cref{sec:boss}) reveals the users who repeatedly spread such messages.}
 
 \paragraph{Message Franking.}
 The prevailing approach for reporting malicious messages is \emph{message franking}~\cite{C:DGRW18, C:TGLMR19, C:GruLuRis17}. This technique allows a recipient to cryptographically prove the identity of the sender. However, message franking is limited to identifying the \emph{immediate} sender and cannot trace the original source in a forwarding chain. Furthermore, it does not provide threshold guarantees to prevent unmasking users based on a single complaint. \rvnew{Extensions support anonymous communication networks~\cite{C:TGLMR19,USENIX:Eskandarian24,NDSS:GrePieEsk25}, but still reveal the sender after a single report.
