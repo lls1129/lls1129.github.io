@@ -20,14 +20,10 @@ For our experiments, we set the maximum number of complaints per epoch $n=1,000,
 % \paragraph{Setup for experiments. } For accuracy evaluation, simulations on all configurations with combination of our chosen $m$, $u$, $v$ and $t$, are running locally. Statistics are collected based on 1000 runs of each configuration. 
 
 \begin{figure*}
+\hspace*{-0.7in}
+\includegraphics[width=1.2\textwidth]{src/facts/imgs/ExplicitThresholdPlotsTitleless.png}
 \centering
-% the two plots of ExplicitThresholdPlotsTitleless.png, stacked so that their
-% labels are readable (side by side at \textwidth they printed at about 4pt)
-\includegraphics[width=0.78\textwidth]{src/facts/imgs/ExplicitThresholdMean.png}
-
-\medskip
-\includegraphics[width=0.78\textwidth]{src/facts/imgs/ExplicitThresholdRSD.png}
-\caption{The (\rvadapt{top}) Mean and (\rvadapt{bottom}) Relative Standard Deviation of Experimental Explicit Threshold vs. The Number of Background Complaints.}
+\caption{The (left) Mean and (right) Relative Standard Deviation of Experimental Explicit Threshold vs. The Number of Background Complaints.}
 \label{fig:Accuracy}
 \end{figure*}
 
@@ -40,7 +36,7 @@ For our experiments, we set the maximum number of complaints per epoch $n=1,000,
 \subsubsection{Accuracy and stability} 
 To measure the accuracy of FACTS, we observe the actual number of complaints necessary to cause an audit on a single message as a function of the background noise (i.e., total complaints on other messages).  We calculate both the mean and the standard deviation of this value to capture the accuracy and stability of the complaint mechanism.  To get a statistically meaningful estimate of these, our experiments run 1000 iterations of each parameter configuration.
 
-The results of our experiments are presented in Figure~\ref{fig:Accuracy}.  The \rvadapt{top plot} of this figure shows the mean number of complaints to trigger an audit for a given threshold $t$.  As can be seen from the error bars, the absolute errors in number of complaints is quite small, with a maximum deviation of about 10 complaints at a threshold of 1000.  Not surprisingly, we see that this error increases as the background noise increases, but the mean number of complaints remains remarkably steady at the desired value.  The \rvadapt{bottom plot} of Figure~\ref{fig:Accuracy} shows the relative standard deviation of the number of complaints as a function of background noise.  From this graph we can see that the relative error is only a few percent, with a maximum relative error of about 3.5\%.  Not surprisingly, the threshold 100 measurement incurs the highest relative error because the noise is a much higher ratio when compared to the threshold.  These experiments suggest that FACTS achieves good accuracy for a wide variety of threshold and background noise.
+The results of our experiments are presented in Figure~\ref{fig:Accuracy}.  The left side of this figure shows the mean number of complaints to trigger an audit for a given threshold $t$.  As can be seen from the error bars, the absolute errors in number of complaints is quite small, with a maximum deviation of about 10 complaints at a threshold of 1000.  Not surprisingly, we see that this error increases as the background noise increases, but the mean number of complaints remains remarkably steady at the desired value.  The right side of Figure~\ref{fig:Accuracy} shows the relative standard deviation of the number of complaints as a function of background noise.  From this graph we can see that the relative error is only a few percent, with a maximum relative error of about 3.5\%.  Not surprisingly, the threshold 100 measurement incurs the highest relative error because the noise is a much higher ratio when compared to the threshold.  These experiments suggest that FACTS achieves good accuracy for a wide variety of threshold and background noise.
 
 % For accuracy experiments, in order to avoid the impact caused by randomness of the system, we perform a series of independent experiment on each configuration, simulating the behaviours among server and users. Each simulation is based on one configuration of parameters below in terms of an desired explicit threshold. The experimental explicit thresholds, which is the actual number of complaints take place to trigger an audit are collected. The ideal result for the experimental explicit thresholds should be exactly the desired explicit threshold with no fluctuation. By varying number of background complaints $m$ and adjusting other parameters, we are expecting a horizontal line of the experimental explicit thresholds for each desired explicit threshold. 
 % What we measure and expect

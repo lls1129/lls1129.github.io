@@ -54,19 +54,15 @@ window.THESIS_LABELS = {
 "subsubsection"
 ],
 "apx:pfLemma10": [
-"8.2.7",
-"subsubsection"
-],
-"apx:pfLemma5": [
-"8.2.5",
-"subsubsection"
-],
-"apx:pfLemma6": [
 "8.2.6",
 "subsubsection"
 ],
-"apx:pfOsampleOT": [
-"8.2.3",
+"apx:pfLemma5": [
+"8.2.4",
+"subsubsection"
+],
+"apx:pfLemma6": [
+"8.2.5",
 "subsubsection"
 ],
 "apx:pfTheorem1": [
@@ -78,7 +74,7 @@ window.THESIS_LABELS = {
 "subsubsection"
 ],
 "apx:pfTheorem3": [
-"8.2.4",
+"8.2.3",
 "subsubsection"
 ],
 "apx:proof:good_event": [
@@ -101,8 +97,16 @@ window.THESIS_LABELS = {
 "5.7.1",
 "subsubsection"
 ],
+"boss:app:experiments": [
+"7.9",
+"subsection"
+],
+"boss:app:modinit-clientregister": [
+"7.5.4",
+"subsubsection"
+],
 "boss:app:suc-description": [
-"7.4.1",
+"7.4.2",
 "subsubsection"
 ],
 "boss:fig:client-data": [
@@ -139,6 +143,10 @@ window.THESIS_LABELS = {
 ],
 "boss:fig:scaling": [
 "13",
+"figure"
+],
+"boss:fig:scaling-full": [
+"17",
 "figure"
 ],
 "boss:func:2pc": [
@@ -190,7 +198,7 @@ window.THESIS_LABELS = {
 "subsection"
 ],
 "boss:sec:hybrid": [
-"7.4.5",
+"7.4.6",
 "subsubsection"
 ],
 "boss:sec:ideal": [
@@ -211,6 +219,10 @@ window.THESIS_LABELS = {
 ],
 "boss:sec:params": [
 "7.8.1",
+"subsubsection"
+],
+"boss:sec:pisys": [
+"7.6.1",
 "subsubsection"
 ],
 "boss:sec:proof-overview": [
@@ -286,31 +298,31 @@ window.THESIS_LABELS = {
 "enumi"
 ],
 "boss:sub:audit": [
-"7.5.7",
+"7.5.9",
 "subsubsection"
 ],
 "boss:sub:check": [
-"7.5.5",
+"7.5.7",
 "subsubsection"
 ],
 "boss:sub:client-registration": [
-"7.5.2",
-"subsubsection"
-],
-"boss:sub:message-structure": [
 "7.5.3",
 "subsubsection"
 ],
+"boss:sub:message-structure": [
+"7.5.5",
+"subsubsection"
+],
 "boss:sub:moderator": [
-"7.5.1",
+"7.5.2",
 "subsubsection"
 ],
 "boss:sub:report": [
-"7.5.6",
+"7.5.8",
 "subsubsection"
 ],
 "boss:sub:sending": [
-"7.5.4",
+"7.5.6",
 "subsubsection"
 ],
 "boss:tab:client-results": [
@@ -358,7 +370,7 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "col:APBM": [
-"8.4",
+"8.6",
 "corollary"
 ],
 "cor:fixed_oracle_prob": [
@@ -530,23 +542,23 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "lem:dependency": [
-"8.10",
+"8.12",
 "lemma"
 ],
 "lem:edges": [
-"8.9",
+"8.11",
 "lemma"
 ],
 "lem:expapprox": [
-"8.14",
+"8.16",
 "lemma"
 ],
 "lem:fail2": [
-"8.5",
+"8.7",
 "lemma"
 ],
 "lem:fixed_oracle_prob": [
-"8.8",
+"8.10",
 "lemma"
 ],
 "lem:good_event": [
@@ -554,11 +566,11 @@ window.THESIS_LABELS = {
 "lemma"
 ],
 "lem:hockeyphi": [
-"8.7",
+"8.9",
 "lemma"
 ],
 "lem:hoeff": [
-"8.15",
+"8.17",
 "lemma"
 ],
 "lem:ignore": [
@@ -638,7 +650,7 @@ window.THESIS_LABELS = {
 "algorithm"
 ],
 "rem:del_tiny_2": [
-"8.13",
+"8.15",
 "remark"
 ],
 "sec:ABF": [
@@ -838,11 +850,11 @@ window.THESIS_LABELS = {
 "subsubsection"
 ],
 "sec:ss-bcoin": [
-"4.3.2",
+"4.3.3",
 "subsubsection"
 ],
 "sec:ss-otl1": [
-"4.3.3",
+"4.3.4",
 "subsubsection"
 ],
 "sec:ss-prelim": [
@@ -850,7 +862,7 @@ window.THESIS_LABELS = {
 "subsection"
 ],
 "sec:ss-ssl1": [
-"4.3.4",
+"4.3.5",
 "subsubsection"
 ],
 "sec:ssp": [
@@ -914,7 +926,7 @@ window.THESIS_LABELS = {
 "theorem"
 ],
 "thm:chain_leak_2": [
-"8.11",
+"8.13",
 "theorem"
 ],
 "thm:chain_leak_3": [

@@ -9,12 +9,16 @@ In this section, we describe the procedures for a single epoch.
 
 At a high level: each epoch begins with the moderators creating a threshold signature scheme and a shared KEM (\Cref{boss:sub:moderator}) and each client registering with the moderators (\Cref{boss:sub:client-registration}).
 Each received message contains metadata that encodes the identity of prior senders (\Cref{boss:sub:message-structure}).
-Senders of original and forwarded messages append new metadata, albeit in different ways (\Cref{boss:sub:sending}) after first checking that the metadata for messages they receive is valid (\Cref{boss:sub:check}).  Clients can then complain about received messages as unwanted content (\Cref{boss:sub:report}) and, at the end of the epoch, the moderators can use these reports to securely identify clients who have received more than a threshold of reports (\Cref{boss:sub:audit}).
+Senders of original and forwarded messages append new metadata, albeit in different ways (\Cref{boss:sub:sending}) after first checking that metadata for the metadata for messages they receive is valid (\Cref{boss:sub:check}).  Clients can then complain about received messages as unwanted content (\Cref{boss:sub:report}) and, at the end of the epoch, the moderators can use these reports to securely identify clients who have received more than a threshold of reports (\Cref{boss:sub:audit}).
+
+\subsubsection{Notation}
 
 \Cref{boss:tab:notation} lists the notation used in all functionalities and protocols in this work.
 
 \begin{table}[H]
 \centering
+\caption{Notation used in the protocols.}
+\label{boss:tab:notation}
 \footnotesize
 \renewcommand{\arraystretch}{1.0}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.70\linewidth-2\tabcolsep\relax}@{}}
@@ -59,14 +63,31 @@ $\Fkr$ & Key-registration functionality. \\
 $\Fsmpc{f}$ & Two-party computation functionality for $f \in \{\Sign.\KeyGen,\kem.\KeyGen,\Sign,\processreports\}$. \\
 \bottomrule
 \end{tabular}
-\caption{Notation used in the protocols.}
-\label{boss:tab:notation}
 \end{table}
 
 \subsubsection{Moderator setup}
 \label{boss:sub:moderator}
 
-At the beginning of every epoch, the moderators $\mods_0$, $\mods_1$ use secure 2-PC protocols to create a public signing key $\spk_\mods$ together with a secret shared signing key $(\ssk_{\mods_0},\ssk_{\mods_1})$ and a public encapsulation key for a key-encapsulation mechanism (KEM) $\kpk_\mods$ along with a secret shared decapsulation key $(\ksk_{\mods_0},\ksk_{\mods_1})$.  The moderators then register the public keys with $\Fkr$.  Details of this procedure are given in Protocol~\ref{boss:prot:init}.
+At the beginning of every epoch, the moderators $\mods_0$, $\mods_1$ use secure 2-PC protocols to create a public signing key $\spk_\mods$ together with a secret shared signing key $(\ssk_{\mods_0},\ssk_{\mods_1})$ and a public encapsulation key for a key-encapsulation mechanism (KEM) $\kpk_\mods$ along with a secret shared decapsulation key $(\ksk_{\mods_0},\ksk_{\mods_1})$.  The moderators than register the public keys with $\Fkr$.  Details of this procedure are given in Protocol~\ref{boss:prot:init} in \Cref{boss:app:modinit-clientregister}.
+
+
+ 
+
+\subsubsection{Client registration}
+\label{boss:sub:client-registration}
+
+In order to be able to issue complaints about messages sent in an epoch, each client $c$ must register with the moderators.  
+To do so, $c$ generates a signature key pair $(\spk_c,\ssk_c)$ and asks the moderators to produce a signature $\sspk{c}$ on $\spk_c$ 
+used to authenticate his signature verification key and a second signature $\sauth{c}$ on the tuple $(c,\spk_c)$ used to tie his identity to the verification key.  Client $c$ additionally generates a key pair $(\epk_c,\esk_c)$ for a public key encryption schemes, and then registers the public keys together with the moderators' signature with $\Fkr$.  Details are provided in Protocol~\ref{boss:prot:register} in \Cref{boss:app:modinit-clientregister}.
+
+
+
+
+\subsubsection{Initialization and Registration Protocols}
+\label{boss:app:modinit-clientregister}
+
+In this section, we provide the full specification of two protocols. First, we show the protocol for moderator setup from \Cref{boss:sub:moderator} in \Cref{boss:prot:init}.
+Second, we provide the protocol for client registration from \Cref{boss:sub:client-registration} in \Cref{boss:prot:register}.
 
 \begin{protocolbox}{Moderator initialization}{boss:prot:init}
 Moderators initializing an epoch.  Mods generate their keys that will be used for the duration of the epoch.
@@ -97,14 +118,6 @@ Moderators initializing an epoch.  Mods generate their keys that will be used fo
 \item Set $\initialized \gets \mathsf{complete}$ and send $(\sidinit,\initialized)$ to $\mods_0$.
 \end{protocolsteps}
 \end{protocolbox}
- 
-
-\subsubsection{Client registration}
-\label{boss:sub:client-registration}
-
-In order to be able to issue complaints about messages sent in an epoch, each client $c$ must register with the moderators.  
-To do so, $c$ generates a signature key pair $(\spk_c,\ssk_c)$ and asks the moderators to produce a signature $\sspk{c}$ on $\spk_c$ 
-used to authenticate his signature verification key and a second signature $\sauth{c}$ on the tuple $(c,\spk_c)$ used to tie his identity to the verification key.  Client $c$ additionally generates a key pair $(\epk_c,\esk_c)$ for a public key encryption schemes, and then registers the public keys together with the moderators' signature with $\Fkr$.  Details are provided in Protocol~\ref{boss:prot:register}.
 
 \begin{protocolbox}{Client registration}{boss:prot:register}
 Each client registers at the start of an epoch.
@@ -137,7 +150,6 @@ Each client registers at the start of an epoch.
 \item Send $(\sidregsig,(\sspk{c}, \sauth{c}))$ to $c$.
 \end{protocolsteps}
 \end{protocolbox}
-
 
 \subsubsection{Message structure}
 \label{boss:sub:message-structure}

@@ -13,10 +13,10 @@ is fairly straightforward:
     relevant $\Ftrack$ instance.
 \item For $\originate$ and $\forward$, the $\Pisys$ protocol calls
     $\createedge$ for each $\Ftrack$ instance specified in the $\tsids$ list,
-    then constructs a payload containing the original contents, each $\tsid$
-    and corresponding $\labeltext$, and transmits that as a single message to
+    then constructs a payload containing the original contents, each $\tsid$a
+    and corresponding $\labeltext$, and transmists that as a single message to
     the recipient via $\Fmsg$.
-\item For $\recv$, the $\Pisys$ protocol first uses $\Fmsg$ to retrieve a payload
+\item For $\recv$, the $\Pisys$ protocol first uses $\Fmsg$ to retreive a payload
     for the recipient, and if this fetches a contents along with $\tsids$ and
     $\labeltext$s, $\Pisys$ uses the respective $\Ftrack$ instances to check each $\labeltext$,
     simply discarding the invalid ones.
@@ -26,7 +26,17 @@ is fairly straightforward:
 \item To begin the $\bossAudit$, $\mods_0$ simply sends its collected $\report$s to $\Ftrack$.
 \end{itemize}
 
-The full protocol $\Pisys$ for the top-level $\Fsys$ functionality is in \cref{boss:fig:fmanager1}.
+The full details of $\Pisys$ are provided in \Cref{boss:sec:pisys}.
+
+A close inspection reveals that all of the ideal functionality in $\mathcal{F}_{\rm manager}$
+relies only on values set \emph{by the same client} in previous calls to the functionality.
+It therefore has a straightforward UC-realization in a protocol that simply follows the same
+instructions as the ideal functionality above.
+
+\subsubsection{$\Pisys$ protocol}\label{boss:sec:pisys}
+
+The full procol $\Pisys$ for the top-level $\Fsys$ functionality
+is in \cref{boss:fig:fmanager1}.
 
 \begin{protocolbox}{Messaging and Moderation Manager $\Pisys$}{boss:fig:fmanager1}
 The protocol $\Pisys$ uses sub-functionality $\Fmsg$ with session id $\msid$ and sub-functionality $\Ftrack$ with various tracking session ids $\tsid$.
@@ -112,9 +122,3 @@ Each client maintains initially-empty lists $\registered$ and $\received$, and e
 \item Output $(\auditresult, \reportedclients)$ to $\Z$.
 \end{protocolsteps}
 \end{protocolbox}
-
-
-A close inspection reveals that all of the ideal functionality in $\Fsys$
-relies only on values set \emph{by the same client} in previous calls to the functionality.
-It therefore has a straightforward UC-realization in a protocol that simply follows the same
-instructions as the ideal functionality above.

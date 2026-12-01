@@ -348,8 +348,13 @@ We note that we give another construction that relies on sub-linear
 1-out-of-$m$ oblivious transfer (OT), but requires computation that is
 exponential in the bit precision in Section~\ref{sec:ss-otl1}.  
 
-\paragraph{Securely realizing $\F_\bcoin$.}\label{sec:ss-bcoin} The secure construction for
-$\F_\bcoin$ is straightforward. We can securely realize $\mathcal{F}_{\mathsf{biasCoin}}$, by executing $\mathcal{F}_{2PC}$ for the
+\paragraph{Securely realizing $\F_\bcoin$.} The secure construction for
+$\F_\bcoin$ is straightforward and can be found in Section~\ref{sec:ss-bcoin}. 
+
+\subsubsection{Securely Realizing $\F_\bcoin$ with Semi-honest Security}
+\label{sec:ss-bcoin}
+
+We can securely realize $\mathcal{F}_{\mathsf{biasCoin}}$, by executing $\mathcal{F}_{2PC}$ for the
 following circuit $C_{\mathsf{coinflip}}$. Since we just execute $\mathcal{F}_{2PC}$ with
 a circuit, security of the protocol is immediate. 
 %
@@ -389,7 +394,7 @@ $1-2^{-\lambda}$.
 Finally, we have $\Pr[r_{j^*} \le s_1| r_{j^*} \le s] = \frac {s_1}{s} =
 p$.
 
-\subsubsection{Realizing $\F_\oslone$ with OT with less precision}
+\subsubsection{Realizing $\F_\oslone$ with OT with Less Precision}
 \label{sec:ss-otl1}
 We implement oblivious sampling using a 1-out-of-$m$ OT scheme. In
 particular, the receiver, as an OT receiver, chooses a random index from
@@ -448,7 +453,7 @@ $w'_i + \mu$ (which will still be close to $w_i$) until the $L_1$ norm
 of $\vec{w}'$ becomes 1. 
 
 In a situation where the low precision is acceptable, this OT-based
-solution could be more efficient. However, if one needs a higher level
+solutions could be more efficient. However, if one needs a higher level
 of precision, we recommend using the FHE-based solution \rvadapt{described in
 Section~\ref{sec:L1prot}}.  We also observe that by using an OT protocol with
 $O(\log m)$ communication~\cite[Theorem 2.2]{IMS+09}, we expect we could
@@ -524,18 +529,27 @@ semi-honest security model.
 \end{theorem} 
 
 
-The proof is found in \Cref{apx:pfOsampleOT}.
+\begin{proof}
+We first give the simulation of the sender. This is trivial in the OT-hybrid model, as the sender receives no messages in this protocol.  The simulator submits the sender's input to $\F_{\oslone}$, and recieves $\pi$ as output.  It places $\pi$ on the sender's random tape, accepts the sender's input to the OT functionality, and terminates.  
+
+Next, we give the simulation of the receiver.  The simulator submits input to $\F_{\oslone}$, and receives output $u$.  Upon receiving OT
+choice from the adversary, it feeds $u$ to the adversary as the OT
+output. 
+The simulation is perfect, since the view of the adversary contains nothing more than 
+$u$. 
+\end{proof}
 
 % place Protocol 11 within its own subsection, before the next heading
 \FloatBarrier
-\subsubsection{$L_1$ sampling protocol with secret shared output}
+\subsubsection{$L_1$ Sampling Protocol with Secret Shared Output}
 \label{sec:ss-ssl1}
-\rvadapt{Our $L_2$ sampling protocol (Section~\ref{sec:secure}) uses ideal functionality $\F_{L_1}^{ss}$, which works essentially the same as $\F_{L_1}$ except that the output index is secret shared among both parties.} We give a more formal description of the functionality $\F_{L_1}^{ss}$.
+ 
+We give a more formal description of the functionality $\F_{L_1}^{ss}$.
 
 \bbox
 {
 \begin{center}
- $\F_{L_1}^{ss}$:  Ideal functionality for two-party $L_1$ sampling
+ $\F_{L_1}$:  Ideal functionality for two-party $L_1$ sampling
 \end{center}
 
 The functionality has the following parameter:

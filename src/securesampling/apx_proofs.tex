@@ -94,16 +94,6 @@ to the receiver.
 The simulation is perfect. 
 
 
-\subsection{Proof of Theorem~\ref{thm:osample-ot}}\label{apx:pfOsampleOT}
-We first give the simulation of the sender. This is trivial in the OT-hybrid model, as the sender receives no messages in this protocol.  The simulator submits the sender's input to $\F_{\oslone}$, and receives $\pi$ as output.  It places $\pi$ on the sender's random tape, accepts the sender's input to the OT functionality, and terminates.  
-
-Next, we give the simulation of the receiver.  The simulator submits input to $\F_{\oslone}$, and receives output $u$.  Upon receiving OT
-choice from the adversary, it feeds $u$ to the adversary as the OT
-output. 
-The simulation is perfect, since the view of the adversary contains nothing more than 
-$u$.
-
-
 \subsection{Proof of Theorem~\ref{th:l2}} \label{apx:pfTheorem3}
 We describe the simulator $\Sim$ in the $\{\F_{L_1}^{ss}, \F_{2PC}\}$-hybrid model
 for the case that Party 1 is corrupted.

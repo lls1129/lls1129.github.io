@@ -94,7 +94,13 @@ of an ideal functionality with a trusted third party, then to present
 actual protocols which do not have any such trusted third party, but whose
 execution is indistinguishable from the ideal one by any outside observer.
 
-\paragraph{More info about the SUC model.}\label{boss:app:suc-description}
+We provide more detail on the SUC model in \Cref{boss:app:suc-description}.
+
+\subsubsection{More info about the SUC model}
+\label{boss:app:suc-description}
+
+This section continues the discussion about the SUC model from \Cref{boss:sec:suc-description}.
+%
 In the SUC model, the actors who communicate with each other, maintain state,
 and perform computations, consist of:
 \begin{itemize}
@@ -219,7 +225,7 @@ Note that we do \emph{not} say anything about what the moderators should do with
 they learn during an audit. Depending on the context and community preferences, some reasonable choices
 could be to publicize these parties, to throttle their sending privileges on the messaging platform,
 or to simply exclude them from this community in future. We treat these decisions as out of scope for
-this chapter, choosing instead to focus on how to provide such capabilities securely and
+the current paper, choosing instead to focus on how to provide such capabilities securely and
 respecting the privacy of other users.
 
 \subsubsection{Tracking system}
@@ -247,7 +253,7 @@ to recipient, and our privacy guarantees hold even if they are made public.
 
 Reports are treated similarly: when a client wishes to complain about a message that they
 received, the $\Ftrack$ protocol simply outputs a report string. No matter how $\Z$ sends this report
-to the first moderator $\mods_0$, if it makes it there intact,
+to the first moderator $\mods_0$, if it makes it there in tact,
 then it will be included in the audit at the end of the epoch.
 
 Notice that the leakage to $\A$ is minimal when only honest parties are involved:
@@ -319,7 +325,7 @@ $\Fmsg$ with an explicit protocol, but instead assume that some existing
 E2EE platform such as Signal or WhatsApp already satisfies this functionality for some arbitrary leakage
 function $\fleak$.
 
-\subsubsection{Additional SUC functionalities}
+\subsubsection{Additional SUC Functionalities}
 \label{boss:sec:hybrid}
 
 We provide the key registration functionality $\Fkr$ in \Cref{boss:func:kr} and the secure two-party computation functionality in \Cref{boss:func:2pc}.
