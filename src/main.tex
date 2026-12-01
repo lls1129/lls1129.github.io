@@ -676,7 +676,6 @@
 \newpage
 % Include your sub-files
 \input{collaborators}
-\input{aidisclosure}
 \clearpage
 \input{introduction}
 \clearpage
@@ -691,6 +690,9 @@
 \clearpage
 \ifdefined\pandoc
   \section{References}
+  % citeproc puts the reference list here, not at the end of the document,
+  % so the Use of Generative AI page can follow it
+  \hypertarget{refs}{}
 \fi
 \addcontentsline{toc}{section}{References}
 % \section*{References}
@@ -699,6 +701,10 @@
 % \bibliography{src/bib/CryptoBib/abbrev2.bib,src/bib/CryptoBib/abbrev1.bib,src/bib/CryptoBib/abbrev3.bib,src/bib/abbrev2.bib,src/bib/sampling/abbrev3.bib,src/bib/abbrev1.bib,src/bib/abbrev3.bib,src/bib/abbrev4.bib,src/bib/main.bib,src/bib/bib.bib,src/bib/CryptoBib/crypto.bib,src/bib/references.bib,src/bib/CryptoBib/abbrev0.bib,src/bib/crypto.bib,src/bib/sampling/refs.bib,src/bib/sampling/crypto.bib,src/bib/refs.bib,src/bib/abbrev0.bib}
 % \bibliography{bib/CryptoBib/abbrev2.bib,bib/CryptoBib/abbrev1.bib,bib/CryptoBib/abbrev3.bib,bib/abbrev2.bib,bib/sampling/abbrev3.bib,bib/abbrev1.bib,bib/abbrev3.bib,bib/abbrev4.bib,bib/main.bib,bib/bib.bib,bib/CryptoBib/crypto.bib,bib/references.bib,bib/CryptoBib/abbrev0.bib,bib/crypto.bib,bib/sampling/refs.bib,bib/sampling/crypto.bib,bib/refs.bib,bib/abbrev0.bib}
 \bibliography{refs.bib}
+
+% Use of Generative AI: the last page, after the references
+\clearpage
+\input{aidisclosure}
 
 % \bibliographystyle{plain}
 

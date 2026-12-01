@@ -4,7 +4,7 @@
 This section surveys existing literature relevant to the two primary lines of work. First, we discuss the foundational cryptographic primitives and protocols for \textbf{Secure Search, Secure Sampling, and Privacy-Preserving Set Similarity}. \rvadapt{Second, we review the literature relevant to our application to accountability in end-to-end encrypted messaging, \textbf{FACTS} and \textbf{BoSS}.}
 
 % --- LINE OF WORK 1 ---
-\subsection{Line 1: Secure Search, Sampling, and Similarity}
+\subsection{Secure Search, Sampling, and Similarity}
 This line of work focuses on optimizing privacy-preserving protocols for retrieving and analyzing data. We divide the literature into three interconnected domains: secure search, secure sampling, and set similarity.
 
 \paragraph{Differential privacy (DP).}
@@ -59,7 +59,7 @@ Secure approximation studies what functions can be securely approximated without
 Property-preserving hash (PPH) compresses large inputs into short digests enabling computation of a property from the digests alone, and adversarially robust PPH further requires correctness even when inputs are adaptively chosen after the hash is fixed~\cite{itcs:BoyLavVai19,EC:FleSim21,EC:FleLarSim22,C:HLTW22}. Related work on robust sketching similarly studies sketches that remain accurate under adaptive inputs~\cite{ITCS:ACSS23,JACM:BJWY22}. These works focus on robustness to adversarial inputs, whereas our focus is on privacy when the adversary additionally sees the hash functions or sketch randomness.
 
 % --- LINE OF WORK 2 ---
-\rvadapt{\subsection[Line 2: Accountability in End-to-End Encrypted Messaging\texorpdfstring{\newline}{ }(FACTS and BoSS)]{Line 2: Accountability in End-to-End Encrypted Messaging (FACTS and BoSS)}}
+\rvadapt{\subsection[Accountability in End-to-End Encrypted Messaging\texorpdfstring{\newline}{ }(FACTS and BoSS)]{Accountability in End-to-End Encrypted Messaging (FACTS and BoSS)}}
 Our second line of work shifts focus to a specific application: enabling accountability in end-to-end encrypted messaging systems. \rvnew{FACTS (\Cref{sec:facts-chapter}) reveals the originator of a viral, widely complained-about message, and BoSS (\Cref{sec:boss}) reveals the users who repeatedly spread such messages.}
 
 \paragraph{Message Franking.}
