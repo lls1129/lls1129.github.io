@@ -1,8 +1,8 @@
 \subsection{Instantiating FACTS}\label{sec:construction}
-We are now ready to present our construction of FACTS.  This construction is based on the collaborative counting Bloom filter (CCBF) data structure presented in Section~\ref{sec:ccbf} to obliviously count the number of complaints on each message.  It uses an underlying E2EE messaging system for sending end-to-end encrypted messages between users.
+We are now ready to present our construction of FACTS.  This construction is based on the collaborative counting Bloom filter (CCBF) data structure presented in Section~\ref{sec:ccbf} to obliviously count the number of complaints on each message.  It uses an underlying EEMS for sending end-to-end encrypted messages between users.
 
 \paragraph{Setup:}
-The setup procedure for FACTS first sets up the underlying E2EE messaging system.  For simplicity, we assume that there is a fixed number $c$ of users using the system.  Setup  generates all necessary keys for the server $S$ and all $c$ users and distributes the keys.  We note that if the messaging system is already setup, FACTS can simply leverage this for communication.  Additionally, the server initializes an empty CCBF data structure.
+The setup procedure for FACTS first sets up the underlying end-to-end encrypted messaging system (EEMS).  For simplicity, we assume that there is a fixed number $c$ of users using the system.  Setup  generates all necessary keys for the server $S$ and all $c$ users and distributes the keys.  We note that if the messaging system is already setup, FACTS can simply leverage this for communication.  Additionally, the server initializes an empty CCBF data structure.
 
 \paragraph{Sending and receiving messages:}
 We now describe how FACTS originates, forwards, and verifies messages.
@@ -27,7 +27,7 @@ Next, we describe the $\send$ protocol which makes use of the $\orig$ protocol t
     \item If $\tagg_x=\perp$, then $x$ is a new message $A$ wants to originate.  
     $A$ runs $\tagg_x \gets \orig(A,x)$.
     \item If $\tagg_x\neq \perp$ $x$ is a message that $A$ wants to forward.  $A$ runs $\tagg'_x \gets \orig(A,x)$ and discards the output.
-    \item $A$ sends $(\tagg_x,x)$ to $B$ using the E2E messaging platform's $\sendee$ protocol.
+    \item $A$ sends $(\tagg_x,x)$ to $B$ using the EEMS's $\sendee$ protocol.
 \end{enumerate}
 \caption{$\send(A,B,\tagg_x,x)$}
 \end{algorithm}

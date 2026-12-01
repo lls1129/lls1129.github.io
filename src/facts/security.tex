@@ -57,14 +57,14 @@ Concretely, we define the following game between an adversary $\A$ controlling t
 
 \begin{enumerate}
     \item[] \hspace{-2em} \underline{$\GameSP$:}
-    \item The challenger runs $\setup(c)$ to set up the E2EE messaging system with $c$ users.  He hands all keys corresponding to corrupted parties to $\A$
+    \item The challenger runs $\setup(c)$ to set up the EEMS with $c$ users.  He hands all keys corresponding to corrupted parties to $\A$
     \item $\A$ chooses a sequence of messages $((\mathrm{send},\allowbreak A_0,\allowbreak B_0,\allowbreak \tagg_{x_0},\allowbreak x_0),\allowbreak\ldots,\allowbreak(\mathrm{send},\allowbreak A_\ell,\allowbreak B_\ell,\allowbreak \tagg_{x_\ell},\allowbreak x_{\ell}))$\footnote{We note that since $S \in \A$, $\A$ can produce valid-looking tags for each of these messages by producing the necessary signatures.}, and a sequence of complaints  $((\mathrm{complain},\allowbreak C_0,\allowbreak \tagg_{x^c_0},\allowbreak x^c_0),\allowbreak \ldots,\allowbreak (\mathrm{complain},\allowbreak C_{\ell'},\allowbreak \tagg_{x^c_{\ell'}})$ and interleaves them arbitrarily. We require that none of the sending users ($A_i$), receiving users ($B_i$), or complainers ($C_i$) are controlled by $\A$.
     \item The challenger chooses $b \gets \bool$ and does the following:
     \begin{enumerate}
         \item If $b=0$, Run the $\send$ and $\complain$ protocols with inputs supplied by $\A$, giving $\A$ the resulting server view.
         \item If $b=1$, 
         \begin{itemize}
-            \item for each $\send$ command, choose $r \gets \bool^\secparam$ and send this to $S$.  Choose $x' \gets \bool^{|x|+|\tag_x|}$ and send $x'$ from $A_i$ to $B_i$ using the E2EE messaging system's $\sendee$.
+            \item for each $\send$ command, choose $r \gets \bool^\secparam$ and send this to $S$.  Choose $x' \gets \bool^{|x|+|\tag_x|}$ and send $x'$ from $A_i$ to $B_i$ using EEMS.$\sendee$.
             \item The challenger maintains a set $\USED \subseteq [s]$\footnote{Recall that $s$ is the size of the CCBF bit vector $T$}.  For each $\complain$ command, the challenger chooses $ind \gets [s] \setminus \USED$, sends $ind$ from $u_i$ to $S$, and adds $ind$ to $\USED$.
         \end{itemize}   
     \end{enumerate}
@@ -81,7 +81,7 @@ A FACTS scheme is \emph{private against a semi-honest server} if the adversary h
 \end{theorem}
 
 \begin{proofsketch}
-First, consider the server's view on a $\send$ command.  This view consists of a message $h = H(r||m)$ for $r \la \bool^\secparam$ and the leakage from the E2EE messaging system's $\sendee$, i.e., the identities $A$ and $B$, as well as $|(\tag_x,x)|$.  Since the challenger uses the same sender, receiver, and message length, the only thing left to prove is that $h$ is indistinguishable from random.  Since $r$ is chosen uniformly at random, and $H$ is a random oracle, $H(r||m)$ is uniformly random to $\A$ unless $\A$ queries $H(r||m)$.  However, since $\A$ makes at most $\poly(\secparam)$ queries to $H$, the probability that he makes this query is at most $\poly(\secparam)/2^{\secparam} \le \negl(\secparam)$.
+First, consider the server's view on a $\send$ command.  This view consists of a message $h = H(r||m)$ for $r \la \bool^\secparam$ and the leakage from EEMS.$\sendee$, i.e., the identities $A$ and $B$, as well as $|(\tag_x,x)|$.  Since the challenger uses the same sender, receiver, and message length, the only thing left to prove is that $h$ is indistinguishable from random.  Since $r$ is chosen uniformly at random, and $H$ is a random oracle, $H(r||m)$ is uniformly random to $\A$ unless $\A$ queries $H(r||m)$.  However, since $\A$ makes at most $\poly(\secparam)$ queries to $H$, the probability that he makes this query is at most $\poly(\secparam)/2^{\secparam} \le \negl(\secparam)$.
 
 Next, we consider the $\complain$ commands.  The server's view on a complaint consists of the complainer's ID $C$ and an index in the CCBF to flip to 1.  In a real execution of $\complain$, this index is chosen at random from the set $S_C \cap V_x$ where $S_C = \{i\in U_C \mid T[i] = 0\}$ and $V_x$ is the list of item locations for $x$.\footnote{Technically, the item used in the CCBF is the tag $\tagg_x$, but we use $x$ here for ease of notation.}  
 However, since $U_C$ and $V_x$ are chosen at random, we can equivalently sample a random 0-index in the bit vector $T$ and then choose $U_C$ and $V_x$ conditioned on them containing this location.  Hence the location sent to the server is uniformly random unless $\A$ makes the corresponding $H$ query, which only happens with $\negl(\secparam)$ probability.
@@ -141,7 +141,7 @@ Concretely, we define the following game between an adversary $\A$ controlling a
 
 \begin{enumerate}
     \item[] \hspace{-2em} \underline{$\GameCP$:}
-    \item The challenger runs $\setup(c)$ to set up the E2EE messaging system with $c$ users and gives all key material for the corrupted users to $\A$. Let $B \in \A$ be a user controlled by the adversary.
+    \item The challenger runs $\setup(c)$ to set up the EEMS with $c$ users and gives all key material for the corrupted users to $\A$. Let $B \in \A$ be a user controlled by the adversary.
     \item $\A$ chooses messages $x, x'$ s.t. $|x|= |x'|$ and honest users $O, A \notin \A$
     \item The challenger chooses $b \mid \bool$ and does the following:
     \begin{enumerate}
@@ -172,7 +172,7 @@ We begin by defining the following game between a challenger and an adversary $\
 
 \begin{enumerate}
     \item[] \hspace{-2em} \underline{$\GameUF$:}
-    \item The challenger runs $\setup(c)$ to set up the E2EE messaging system with $c$ users and gives all key material for the corrupted users to $\A$.
+    \item The challenger runs $\setup(c)$ to set up the EEMS with $c$ users and gives all key material for the corrupted users to $\A$.
     \item $\A$ requests $\send$ operations on messages of its choice both from honest and corrupted users. ($\A$ is given the view of corrupted users in all these executions consisting of $(\tagg_x,x)$.)
     \item $\A$ outputs a tag, message pair $(\tagg_y, y)$
     \item We say that $\A$ WINS if $\tagg_y$ is a valid tag for message $y$ with originator $O \notin \A$, and there has not been a prior command $\send(O,\cdot,\perp,y)$.
@@ -194,7 +194,7 @@ Specifically, we define the following game,
 
 \begin{enumerate}
     \item[] \hspace{-2em} \underline{$\GameND$:}
-    \item The challenger runs $\setup$ to set up the E2EE messaging system with $c$ users and gives all key material for the corrupted users to $\A$.
+    \item The challenger runs $\setup$ to set up the EEMS with $c$ users and gives all key material for the corrupted users to $\A$.
     \item $\A$ issues a single $\send(A,B,x)$ command with $A \in \A$ to produce $\tag_x$
     \item $\A$ outputs a list of $\complain$ commands with at most $n$ total complaints, of which at least $\ell$ are complaints on $\tag_x$.
     \item The challenger runs the specified complaint commands, and then runs $\audit(A,\tag_x,x)$
@@ -218,7 +218,7 @@ ability of a small number of malicious users to cause the audit of some message.
 
 \begin{enumerate}
     \item[] \hspace{-2em} \underline{$\GameNSU$:}
-    \item The challenger runs $\setup$ to set up the E2EE messaging system with $c$ users and gives all key material for the $\ell$ corrupted users to $\A$.
+    \item The challenger runs $\setup$ to set up the EEMS with $c$ users and gives all key material for the $\ell$ corrupted users to $\A$.
     \item The challenger runs a single $\send(A,B,x)$ command for $A \notin \A$ and $B \in \A$.
     \item $\A$ may issue at most $L$ $\complain$ commands per each user he controls.\footnote{Recall that FACTS enforces a limit of $L$ complaints per user per epoch.}
     \item The challenger runs the specified $\complain$ commands, and then runs $\audit(\cdot, \tagg_x,x)$.

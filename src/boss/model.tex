@@ -158,7 +158,7 @@ In our syntax, we emulate such pseudo-function calls by writing
 \subsubsection{$\Fsys$ for high-level messaging with multiple tracking communities}
 
 We define a system for originating, receiving, forwarding, and reporting messages,
-using an underlying E2EE messaging platform for message transmission between parties.
+using an underlying EEMS for message transmission between parties.
 
 To support our goal of \emph{decentralized} message tracking and reporting, we allow any
 given message to contain tags from zero or more \emph{tracking} functionalities.
@@ -322,7 +322,7 @@ with a much wider range of underlying messaging platforms.
 
 Note that we do not attempt to instantiate the platform functionality
 $\Fmsg$ with an explicit protocol, but instead assume that some existing
-E2EE platform such as Signal or WhatsApp already satisfies this functionality for some arbitrary leakage
+EEMS such as Signal or WhatsApp already satisfies this functionality for some arbitrary leakage
 function $\fleak$.
 
 \subsubsection{Additional SUC functionalities}

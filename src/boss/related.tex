@@ -23,7 +23,7 @@ tracing back through some or all of the message forwarding graph to find (e.g.) 
 or both \cite{USENIX:IssAlhVar22,ESORICS:KenTanWu22}.
 
 \paragraph{Threshold reporting.}
-The most relevant prior works to ours are two papers on E2EE content moderation with a large threshold, which was studied by Liu et al.~\cite{NDSS:LRTY22} in the single-server setting and by Bell and Eskandarian~\cite{PoPETS:BelEsk24} in the multi-server setting.
+The most relevant prior works to ours are two papers on EEMS content moderation with a large threshold, which was studied by Liu et al.~\cite{NDSS:LRTY22} in the single-server setting and by Bell and Eskandarian~\cite{PoPETS:BelEsk24} in the multi-server setting.
 As with heavy hitter protocols \cite{SP:BBCGI21,CCS:DSQGLH22,PoPETS:MouSarTso24,USENIX:LiNavTes24,PoPETS:MPDST25}, % EPRINT:EHBBG26
 they provide stronger privacy by only revealing reports that have been reported by multiple people.
 We note that both of these papers reveal the message contents and the original \emph{source} who authored the message.
@@ -31,8 +31,8 @@ By contrast, this work aims to unmask the superspreaders of viral unwanted conte
 
 \paragraph{Ethics and policy.}
 Any research that can reveal end-to-end encrypted content necessarily involves important ethical and policy questions.
-We stress that any decision to deploy E2EE content moderation should be taken with caution and care, and in consultation with all affected groups and communities.
-In other words: the ethical questions with E2EE moderation go beyond computer science; hence, prior works take a cross-disciplinary perspective
+We stress that any decision to deploy EEMS content moderation should be taken with caution and care, and in consultation with all affected groups and communities.
+In other words: the ethical questions with EEMS moderation go beyond computer science; hence, prior works take a cross-disciplinary perspective
 \cite{pfefferkorn2022content,CDT,PoPETS:SchMay23,SOUPS:WWWMZ23,CSLaw:SchMay24}.
 
 We believe that computer science research can inform the policy discussion by showing what is possible---in this work, showing how to detect superspreaders with \emph{more} privacy than the message franking systems in use, thanks to the large threshold before 
