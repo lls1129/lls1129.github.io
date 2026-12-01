@@ -1,12 +1,12 @@
 
-\section{\rvnew{BoSS: Identifying Supersharers of Unwanted Content}}
+\section{\rvnew{BoSS: Identifying Superspreaders of Unwanted Content}}
 \label{sec:boss}
 
 \rvnew{This chapter is based on joint work with Arkady Yerukhimovich, Daniel S.\ Roche, and Mayank Varia, ``The Bane of Super Spreaders (BoSS): Identifying Patterns of Unwanted Content in End-to-End Encrypted Messaging.''
 
 \paragraph{Relation to FACTS.}
 FACTS (\Cref{sec:facts-chapter}) reveals the \emph{originator} of a message once that message receives roughly a threshold number of complaints.
-This chapter turns from the originator to the \emph{supersharers}, that is, the accounts that repeatedly send or forward content that their (immediate or downstream) recipients complain about, and reveals them while revealing nothing about any account below the threshold.
+This chapter turns from the originator to the \emph{superspreaders}, that is, the accounts that repeatedly send or forward content that their (immediate or downstream) recipients complain about, and reveals them while revealing nothing about any account below the threshold.
 Unlike FACTS, which uses a single server and an approximate counting structure (the CCBF), BoSS uses two non-colluding servers, called \emph{moderators} in this chapter, and computes exact complaint tallies inside a maliciously secure two-party computation.
 Exact tallies also make small thresholds practical ($t = 10$ in our experiments), which FACTS leaves to future work (\Cref{sec:facts-limitations}).
 

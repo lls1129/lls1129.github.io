@@ -26,17 +26,17 @@ Prior threshold reporting schemes are designed to reveal the
 original source of messages that have gone viral and received many complaints \cite{NDSS:LRTY22,PoPETS:BelEsk24,EPRINT:BGHJK25}.
 Source tracking is most useful when originators propagate unwanted content to a large audience.
 
-\paragraph{Viral supersharers.}
+\paragraph{Viral superspreaders.}
 But studies have shown that in many settings, a different and potentially more potent group can be responsible for viral messages:
-supersharer
+superspreader
 accounts that repost and amplify other people's content rather than creating their own.
 This phenomenon has been observed for ordinary (wanted) messages that become viral organically. Studies of social media posts and reposts show that ``most of the influential source[s]\ldots
 are not influential 
-[supersharers]
+[superspreaders]
 (and vice versa)'' \cite{ICWSM:TsuWat23}
-and the supersharers are ``a small group of highly influential users [that] account for approximately half of the information flow within repost cascades'' \cite{niitsuma2025prestige}.
+and the superspreaders are ``a small group of highly influential users [that] account for approximately half of the information flow within repost cascades'' \cite{niitsuma2025prestige}.
 
-Supersharers have also been observed in several studies of unwanted content, where sharers may also have an incentive to promote the content of others \cite{arxiv:FFWX25}.
+Superspreaders have also been observed in several studies of unwanted content, where sharers may also have an incentive to promote the content of others \cite{arxiv:FFWX25}.
 With financial spam, Cresci et al.~\cite{ICWSM:CLRTT18} find that ``the large discussion spikes about low-value stocks are due to mass, synchronized retweets.''
 With low-credibility content, Baribi-Bartov et al.~\cite{SCIENCE:BSG24} show that ``[80\%] of fake news [was] shared by the supersharers (0.3\% of the population),'' who ``were highly active and persistent retweeters.''
 Additionally, Vosoughi et al.~\cite{vosoughi2018spread} find that ``falsehood reached more people at every depth of a [message forwarding tree] than the truth.''
@@ -89,22 +89,22 @@ Additionally, Vosoughi et al.~\cite{vosoughi2018spread} find that ``falsehood re
 \label{boss:fig:forwarding-example}
 \end{figure}
 
-\paragraph{Threshold reporting of supersharers.}
+\paragraph{Threshold reporting of superspreaders.}
 Hence, this work initiates the study of a new kind of threshold reporting mechanism---one that \emph{identifies repeated sharers of content that is later reported}.
 Concretely, a content moderator specifies a threshold $t$, and a party $P$'s identity is revealed to the moderator if and only if $t$ or more (immediate or downstream) recipients of $P$'s messages later complain about them. % as unwanted content.
 
-We emphasize that \emph{messages} are complained about by recipients as unwanted, whereas \emph{identities} are revealed to the moderator as supersharers.
+We emphasize that \emph{messages} are complained about by recipients as unwanted, whereas \emph{identities} are revealed to the moderator as superspreaders.
 Indeed, we never reveal message contents to the moderator, though this work could be combined with known methods to do so if desired \cite{fb-franking,C:GruLuRis17,C:DGRW18,C:TGLMR19,ICICS:LeoVau23,NDSS:GrePieEsk25,EPRINT:GreSchEsk26a,EPRINT:GreSchEsk26b,CCS:PeaEskBon21,USENIX:IssAlhVar22}.
-Note that our supersharer reporting is fundamentally different and more privacy-preserving than 
+Note that our superspreader reporting is fundamentally different and more privacy-preserving than 
 impact tracing \cite{NDSS:WXLCYMD25}, which reveals the sharers of a single reported message.
 
 Some care is required to define this threshold reporting mechanism in a way that is not game-able.
-First, the complaint tally for a party $P$ is incremented both by multiple reports by recipients of the same message and by reports on different messages. This rule stops a supersharer from evading our threshold by originating new messages for each recipient.
+First, the complaint tally for a party $P$ is incremented both by multiple reports by recipients of the same message and by reports on different messages. This rule stops a superspreader from evading our threshold by originating new messages for each recipient.
 Second, the tally for a party $P$ is only incremented once if there are multiple reports from the same subtree rooted at a single recipient.
 This rule ensures that receivers cannot run a sybil attack to game the complaint count, as shown in \cref{boss:fig:forwarding-example}.
 
 We also desire the usual security guarantees of reporting for encrypted messengers.
-Our integrity requirements are that true supersharers cannot keep their identity hidden or cast blame on others. Our confidentiality requirement is that the moderator cannot learn the identity of benign accounts who shared no or few pieces of unwanted content.
+Our integrity requirements are that true superspreaders cannot keep their identity hidden or cast blame on others. Our confidentiality requirement is that the moderator cannot learn the identity of benign accounts who shared no or few pieces of unwanted content.
 Our construction also maintains the privacy properties of the underlying messaging system for benign users.
 
 \paragraph{Protocol and participants.}
@@ -125,18 +125,18 @@ Malicious clients can truncate earlier tags when they forward a message of the f
 However, malicious clients cannot remove their own role in spreading the message: each report from an (immediate or downstream) recipient is guaranteed to implicate at least one malicious client. Moreover, because the tags are connected in a hash chain, malicious clients must leave intact a connected forwarding (sub)chain.
 
 While the adversary can collude with several clients, we assume that there is some limit to the number of client accounts that the adversary can create or compromise.
-In particular, because the tally is calculated per account, supersharer reporting is only viable if the adversary cannot simply create a new account for each message it sends.
+In particular, because the tally is calculated per account, superspreader reporting is only viable if the adversary cannot simply create a new account for each message it sends.
 We note that in practice, encrypted messaging services like Signal and WhatsApp require a telephone number during registration \cite{signal-register,whatsapp-register} in order to limit new account creation.
 
 \paragraph{Contributions.}
 In summary, we make three contributions.
 \begin{itemize}
-\item We formally specify the correctness and security requirements of supersharer complaint tracking ($\Ftrack$, \cref{boss:func:track}) and of an encrypted messaging system with 
-supersharer moderation ($\Fsys$, \cref{boss:fig:fsys})
+\item We formally specify the correctness and security requirements of superspreader complaint tracking ($\Ftrack$, \cref{boss:func:track}) and of an encrypted messaging system with 
+superspreader moderation ($\Fsys$, \cref{boss:fig:fsys})
 using the simplified UC security framework.
 
-\item We construct a supersharer moderation protocol $\Piboss$ in the two-server setting 
+\item We construct a superspreader moderation protocol $\Piboss$ in the two-server setting 
 and provide a modular security analysis that it realizes $\Ftrack$.
 
-\item We build a prototype of our supersharer moderation protocol and show that it is feasible (in time and cost) for a commercial encrypted messenger to operate.
+\item We build a prototype of our superspreader moderation protocol and show that it is feasible (in time and cost) for a commercial encrypted messenger to operate.
 \end{itemize}
