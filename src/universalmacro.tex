@@ -581,6 +581,17 @@ rline{Good}_{i-1}}}
   \fi
 \fi
 
+%%%%%%% Chapter headings ragged right (article.cls's \section plus \raggedright),
+% so long chapter titles wrap between words instead of being hyphenated.
+% PDF only. It lives here, not in main.tex: pandoc cannot load this file, and
+% pandoc ignores \ifdefined, reading both branches of every conditional.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\makeatother
+
 %%%%%%% FACTS specific commands
 \newcommand{\FACTS}{\textsf{FACTS}}
 

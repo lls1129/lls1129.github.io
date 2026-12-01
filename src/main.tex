@@ -192,15 +192,6 @@
   
   % 2. Set the rest of the document to "plain" (No header, just page num at bottom)
   \pagestyle{plain}
-
-  % 3. Chapter headings ragged right (article.cls's \section plus \raggedright),
-  %    so long chapter titles wrap between words instead of being hyphenated
-  \makeatletter
-  \renewcommand\section{\@startsection{section}{1}{\z@}%
-    {-3.5ex \@plus -1ex \@minus -.2ex}%
-    {2.3ex \@plus.2ex}%
-    {\normalfont\Large\bfseries\raggedright}}
-  \makeatother
 \fi
 
 \begin{document}
@@ -674,12 +665,15 @@
 % This automatically generates the "Jump" links on the website
 % \href{http://lls1129.github.io/}{HTML Version}
 
+% GWU SEAS order of front pages: ... acknowledgments, abstract, table of contents
+\clearpage
+\input{acknowledgments}
+\input{abstract}
 \clearpage
 \tableofcontents
 
 \newpage
 % Include your sub-files
-\input{abstract}
 \input{collaborators}
 \input{aidisclosure}
 \clearpage
