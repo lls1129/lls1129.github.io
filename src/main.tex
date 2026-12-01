@@ -22,7 +22,6 @@
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
 \usepackage{url}            % simple URL typesetting
 \usepackage{booktabs}       % professional-quality tables
-\usepackage{rotating}       % sidewaysfigure: FACTS accuracy figure on a landscape page
 \usepackage{amsfonts}       % blackboard math symbols
 \usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
@@ -579,8 +578,6 @@
   \newcommand{\htmlsplittable}{\end{table}\begin{table}}
   \newcommand{\htmlsplitfigure}{\end{figure}\begin{figure}}
   \newenvironment{fullwidthtabular}[1]{\begin{tabular}{#1}}{\end{tabular}}
-  % rotating's landscape float (FACTS accuracy figure) is an ordinary figure on the web
-  \newenvironment{sidewaysfigure}{\begin{figure}}{\end{figure}}
   % environment shortcuts, the same set as in universalmacro.tex. Without
   % them, lists written as \BEN ... \EEN or \BI ... \EI and definitions
   % written as \BD ... \ED lose their structure in the HTML version.
